@@ -50,6 +50,7 @@ export type ActivityMinAggregateOutputType = {
   oldPrice: number | null
   imageUrl: string | null
   status: string | null
+  rejectedReason: string | null
   hostId: string | null
   createdBy: string | null
   createdAt: Date | null
@@ -65,6 +66,7 @@ export type ActivityMaxAggregateOutputType = {
   oldPrice: number | null
   imageUrl: string | null
   status: string | null
+  rejectedReason: string | null
   hostId: string | null
   createdBy: string | null
   createdAt: Date | null
@@ -81,6 +83,7 @@ export type ActivityCountAggregateOutputType = {
   perks: number
   imageUrl: number
   status: number
+  rejectedReason: number
   hostId: number
   createdBy: number
   createdAt: number
@@ -112,6 +115,7 @@ export type ActivityMinAggregateInputType = {
   oldPrice?: true
   imageUrl?: true
   status?: true
+  rejectedReason?: true
   hostId?: true
   createdBy?: true
   createdAt?: true
@@ -127,6 +131,7 @@ export type ActivityMaxAggregateInputType = {
   oldPrice?: true
   imageUrl?: true
   status?: true
+  rejectedReason?: true
   hostId?: true
   createdBy?: true
   createdAt?: true
@@ -143,6 +148,7 @@ export type ActivityCountAggregateInputType = {
   perks?: true
   imageUrl?: true
   status?: true
+  rejectedReason?: true
   hostId?: true
   createdBy?: true
   createdAt?: true
@@ -246,6 +252,7 @@ export type ActivityGroupByOutputType = {
   perks: runtime.JsonValue
   imageUrl: string | null
   status: string
+  rejectedReason: string | null
   hostId: string | null
   createdBy: string
   createdAt: Date
@@ -285,6 +292,7 @@ export type ActivityWhereInput = {
   perks?: Prisma.JsonFilter<"Activity">
   imageUrl?: Prisma.StringNullableFilter<"Activity"> | string | null
   status?: Prisma.StringFilter<"Activity"> | string
+  rejectedReason?: Prisma.StringNullableFilter<"Activity"> | string | null
   hostId?: Prisma.StringNullableFilter<"Activity"> | string | null
   createdBy?: Prisma.StringFilter<"Activity"> | string
   createdAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
@@ -303,6 +311,7 @@ export type ActivityOrderByWithRelationInput = {
   perks?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  rejectedReason?: Prisma.SortOrderInput | Prisma.SortOrder
   hostId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -325,6 +334,7 @@ export type ActivityWhereUniqueInput = Prisma.AtLeast<{
   perks?: Prisma.JsonFilter<"Activity">
   imageUrl?: Prisma.StringNullableFilter<"Activity"> | string | null
   status?: Prisma.StringFilter<"Activity"> | string
+  rejectedReason?: Prisma.StringNullableFilter<"Activity"> | string | null
   hostId?: Prisma.StringNullableFilter<"Activity"> | string | null
   createdBy?: Prisma.StringFilter<"Activity"> | string
   createdAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
@@ -343,6 +353,7 @@ export type ActivityOrderByWithAggregationInput = {
   perks?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  rejectedReason?: Prisma.SortOrderInput | Prisma.SortOrder
   hostId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -367,6 +378,7 @@ export type ActivityScalarWhereWithAggregatesInput = {
   perks?: Prisma.JsonWithAggregatesFilter<"Activity">
   imageUrl?: Prisma.StringNullableWithAggregatesFilter<"Activity"> | string | null
   status?: Prisma.StringWithAggregatesFilter<"Activity"> | string
+  rejectedReason?: Prisma.StringNullableWithAggregatesFilter<"Activity"> | string | null
   hostId?: Prisma.StringNullableWithAggregatesFilter<"Activity"> | string | null
   createdBy?: Prisma.StringWithAggregatesFilter<"Activity"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Activity"> | Date | string
@@ -383,6 +395,7 @@ export type ActivityCreateInput = {
   perks: Prisma.JsonNullValueInput | runtime.InputJsonValue
   imageUrl?: string | null
   status?: string
+  rejectedReason?: string | null
   createdBy?: string
   createdAt?: Date | string
   host?: Prisma.HostProfileCreateNestedOneWithoutActivitiesInput
@@ -400,6 +413,7 @@ export type ActivityUncheckedCreateInput = {
   perks: Prisma.JsonNullValueInput | runtime.InputJsonValue
   imageUrl?: string | null
   status?: string
+  rejectedReason?: string | null
   hostId?: string | null
   createdBy?: string
   createdAt?: Date | string
@@ -417,6 +431,7 @@ export type ActivityUpdateInput = {
   perks?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejectedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   host?: Prisma.HostProfileUpdateOneWithoutActivitiesNestedInput
@@ -434,6 +449,7 @@ export type ActivityUncheckedUpdateInput = {
   perks?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejectedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hostId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -451,6 +467,7 @@ export type ActivityCreateManyInput = {
   perks: Prisma.JsonNullValueInput | runtime.InputJsonValue
   imageUrl?: string | null
   status?: string
+  rejectedReason?: string | null
   hostId?: string | null
   createdBy?: string
   createdAt?: Date | string
@@ -467,6 +484,7 @@ export type ActivityUpdateManyMutationInput = {
   perks?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejectedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -482,6 +500,7 @@ export type ActivityUncheckedUpdateManyInput = {
   perks?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejectedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hostId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -519,6 +538,7 @@ export type ActivityCountOrderByAggregateInput = {
   perks?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  rejectedReason?: Prisma.SortOrder
   hostId?: Prisma.SortOrder
   createdBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -541,6 +561,7 @@ export type ActivityMaxOrderByAggregateInput = {
   oldPrice?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  rejectedReason?: Prisma.SortOrder
   hostId?: Prisma.SortOrder
   createdBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -556,6 +577,7 @@ export type ActivityMinOrderByAggregateInput = {
   oldPrice?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  rejectedReason?: Prisma.SortOrder
   hostId?: Prisma.SortOrder
   createdBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -637,6 +659,7 @@ export type ActivityCreateWithoutHostInput = {
   perks: Prisma.JsonNullValueInput | runtime.InputJsonValue
   imageUrl?: string | null
   status?: string
+  rejectedReason?: string | null
   createdBy?: string
   createdAt?: Date | string
   bookings?: Prisma.BookingCreateNestedManyWithoutActivityInput
@@ -653,6 +676,7 @@ export type ActivityUncheckedCreateWithoutHostInput = {
   perks: Prisma.JsonNullValueInput | runtime.InputJsonValue
   imageUrl?: string | null
   status?: string
+  rejectedReason?: string | null
   createdBy?: string
   createdAt?: Date | string
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutActivityInput
@@ -698,6 +722,7 @@ export type ActivityScalarWhereInput = {
   perks?: Prisma.JsonFilter<"Activity">
   imageUrl?: Prisma.StringNullableFilter<"Activity"> | string | null
   status?: Prisma.StringFilter<"Activity"> | string
+  rejectedReason?: Prisma.StringNullableFilter<"Activity"> | string | null
   hostId?: Prisma.StringNullableFilter<"Activity"> | string | null
   createdBy?: Prisma.StringFilter<"Activity"> | string
   createdAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
@@ -714,6 +739,7 @@ export type ActivityCreateWithoutBookingsInput = {
   perks: Prisma.JsonNullValueInput | runtime.InputJsonValue
   imageUrl?: string | null
   status?: string
+  rejectedReason?: string | null
   createdBy?: string
   createdAt?: Date | string
   host?: Prisma.HostProfileCreateNestedOneWithoutActivitiesInput
@@ -730,6 +756,7 @@ export type ActivityUncheckedCreateWithoutBookingsInput = {
   perks: Prisma.JsonNullValueInput | runtime.InputJsonValue
   imageUrl?: string | null
   status?: string
+  rejectedReason?: string | null
   hostId?: string | null
   createdBy?: string
   createdAt?: Date | string
@@ -762,6 +789,7 @@ export type ActivityUpdateWithoutBookingsInput = {
   perks?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejectedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   host?: Prisma.HostProfileUpdateOneWithoutActivitiesNestedInput
@@ -778,6 +806,7 @@ export type ActivityUncheckedUpdateWithoutBookingsInput = {
   perks?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejectedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hostId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -794,6 +823,7 @@ export type ActivityCreateManyHostInput = {
   perks: Prisma.JsonNullValueInput | runtime.InputJsonValue
   imageUrl?: string | null
   status?: string
+  rejectedReason?: string | null
   createdBy?: string
   createdAt?: Date | string
 }
@@ -809,6 +839,7 @@ export type ActivityUpdateWithoutHostInput = {
   perks?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejectedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bookings?: Prisma.BookingUpdateManyWithoutActivityNestedInput
@@ -825,6 +856,7 @@ export type ActivityUncheckedUpdateWithoutHostInput = {
   perks?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejectedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutActivityNestedInput
@@ -841,6 +873,7 @@ export type ActivityUncheckedUpdateManyWithoutHostInput = {
   perks?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  rejectedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -887,6 +920,7 @@ export type ActivitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   perks?: boolean
   imageUrl?: boolean
   status?: boolean
+  rejectedReason?: boolean
   hostId?: boolean
   createdBy?: boolean
   createdAt?: boolean
@@ -908,12 +942,13 @@ export type ActivitySelectScalar = {
   perks?: boolean
   imageUrl?: boolean
   status?: boolean
+  rejectedReason?: boolean
   hostId?: boolean
   createdBy?: boolean
   createdAt?: boolean
 }
 
-export type ActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "rating" | "reviewCount" | "duration" | "pricePerPerson" | "oldPrice" | "perks" | "imageUrl" | "status" | "hostId" | "createdBy" | "createdAt", ExtArgs["result"]["activity"]>
+export type ActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "rating" | "reviewCount" | "duration" | "pricePerPerson" | "oldPrice" | "perks" | "imageUrl" | "status" | "rejectedReason" | "hostId" | "createdBy" | "createdAt", ExtArgs["result"]["activity"]>
 export type ActivityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   host?: boolean | Prisma.Activity$hostArgs<ExtArgs>
   bookings?: boolean | Prisma.Activity$bookingsArgs<ExtArgs>
@@ -937,6 +972,7 @@ export type $ActivityPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     perks: runtime.JsonValue
     imageUrl: string | null
     status: string
+    rejectedReason: string | null
     hostId: string | null
     createdBy: string
     createdAt: Date
@@ -1321,6 +1357,7 @@ export interface ActivityFieldRefs {
   readonly perks: Prisma.FieldRef<"Activity", 'Json'>
   readonly imageUrl: Prisma.FieldRef<"Activity", 'String'>
   readonly status: Prisma.FieldRef<"Activity", 'String'>
+  readonly rejectedReason: Prisma.FieldRef<"Activity", 'String'>
   readonly hostId: Prisma.FieldRef<"Activity", 'String'>
   readonly createdBy: Prisma.FieldRef<"Activity", 'String'>
   readonly createdAt: Prisma.FieldRef<"Activity", 'DateTime'>

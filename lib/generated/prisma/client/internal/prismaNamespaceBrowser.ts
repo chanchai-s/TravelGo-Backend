@@ -440,6 +440,7 @@ export const ActivityScalarFieldEnum = {
   perks: 'perks',
   imageUrl: 'imageUrl',
   status: 'status',
+  rejectedReason: 'rejectedReason',
   hostId: 'hostId',
   createdBy: 'createdBy',
   createdAt: 'createdAt'
@@ -1474,6 +1475,7 @@ export const ActivityOrderByRelevanceFieldEnum = {
   duration: 'duration',
   imageUrl: 'imageUrl',
   status: 'status',
+  rejectedReason: 'rejectedReason',
   hostId: 'hostId',
   createdBy: 'createdBy'
 } as const
