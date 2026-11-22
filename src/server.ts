@@ -1,4 +1,5 @@
 import express from "express";
+import type { NextFunction, Request, Response } from "express";
 import "dotenv/config";
 import cors from "cors";
 import path from "node:path";
@@ -35,7 +36,7 @@ const PORT = Number(process.env.PORT || 3000);
 
 app.use(cors({
   origin: ["http://localhost:5173", "http://localhost:3000", "http://localhost:3001"],
-  methods: ["GET", "POST", "PUT", "DELETE"],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   credentials: true,
 }));
 
@@ -67,6 +68,19 @@ app.use('/', rideRoutes);
 app.use('/driver', driverRoutes);
 app.use('/saved-addresses', savedAddressRoutes);
 app.use('/admin', adminRideRoutes);
+
+// ตอบ error เป็น JSON เสมอ เพื่อให้ front อ่าน message ไปแสดงได้ (เดิม Express ตอบเป็น HTML)
+app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
+  const status = Number(err?.status ?? err?.statusCode ?? 500);
+  const fallback = status >= 500 ? "เกิดข้อผิดพลาดภายในระบบ" : "คำขอไม่ถูกต้อง";
+  const message = String(err?.message ?? fallback) || fallback;
+
+  if (status >= 500) {
+    console.error("[server]", err);
+  }
+
+  res.status(status).json({ success: false, message });
+});
 
 startDraftCleanup();
 startUploadCleanup();

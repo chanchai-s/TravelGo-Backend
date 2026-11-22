@@ -455,6 +455,7 @@ model Activity {
   perks          Json
   imageUrl       String?
   status         String       @default("PUBLISHED")
+  rejectedReason String?
   hostId         String?
   host           HostProfile? @relation(fields: [hostId], references: [id])
   createdBy      String       @default("ADMIN")
