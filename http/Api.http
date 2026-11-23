@@ -56,6 +56,28 @@ Content-Type: application/json
   "picture": "https://via.placeholder.com/150"
 }
 
+### Facebook Login
+# ใส่ Facebook access token ที่ได้จากปุ่ม Login บนหน้าเว็บ
+POST http://localhost:4000/auth/social
+Content-Type: application/json
+
+{
+  "provider": "FACEBOOK",
+  "accessToken": "ใส่-facebook-access-token"
+}
+
+### LINE Login
+# ฝั่งเว็บส่ง code + redirectUri (ไม่ต้องส่ง id_token เอง)
+# redirectUri ต้องตรงกับที่ขอ authorize และที่ลงทะเบียนใน LINE console เป๊ะ ๆ
+POST http://localhost:4000/auth/social
+Content-Type: application/json
+
+{
+  "provider": "LINE",
+  "code": "ใส่-line-authorization-code",
+  "redirectUri": "http://localhost:3000/th/auth/callback/line"
+}
+
 ### find Destination 
 GET http://localhost:3000/rabit/destinations?query=Bangkok
 
