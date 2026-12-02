@@ -30,6 +30,7 @@ import { ensureUploadDir } from "./lib/upload";
 import { startDraftCleanup } from "./jobs/draftCleanup";
 import { startUploadCleanup } from "./jobs/uploadCleanup";
 import { startRideExpiry } from "./jobs/rideExpiry";
+import { startBookingCleanup } from "./jobs/bookingCleanup";
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -40,6 +41,7 @@ app.use(cors({
   credentials: true,
 }));
 
+app.use("/bookings/stripe/webhook", express.raw({ type: "application/json" }));
 app.use(express.json());
 
 // เสิร์ฟไฟล์ที่อัปโหลด (รูปที่พัก + เอกสารยืนยัน)
@@ -85,6 +87,7 @@ app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
 startDraftCleanup();
 startUploadCleanup();
 startRideExpiry();
+startBookingCleanup();
 
 // ใช้ http server ตรง ๆ เพื่อให้ Socket.IO (tracking + chat + SOS) ทำงานร่วมกัน
 const server = http.createServer(app);

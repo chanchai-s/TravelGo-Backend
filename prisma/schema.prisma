@@ -119,6 +119,14 @@ enum PaymentMethod {
   TRANSFER
 }
 
+enum BookingPaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUND_PENDING
+  REFUNDED
+}
+
 model User {
   id        String       @id @default(cuid())
   name      String
@@ -154,8 +162,8 @@ model User {
   vehiclePartner VehiclePartner? @relation("vehiclePartner")
 
   savedAddresses  SavedAddress[]
-  rideJobs        RideJob[]       @relation("RideJobRider")
-  driverJobs      RideJob[]       @relation("RideJobDriver")
+  rideJobs        RideJob[]        @relation("RideJobRider")
+  driverJobs      RideJob[]        @relation("RideJobDriver")
   driverVehicles  DriverVehicle[]
   driverDocuments DriverDocument[]
 }
@@ -363,32 +371,40 @@ model Flight {
 }
 
 model Booking {
-  id             String        @id @default(cuid())
-  ref            String        @unique
-  userId         String
-  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  type           BookingType
-  status         BookingStatus @default(UPCOMING)
-  totalPrice     Int
-  voucherId      String?
-  voucher        Voucher?      @relation(fields: [voucherId], references: [id])
-  discountAmount Int           @default(0)
-  travelDate     DateTime?
-  checkIn        DateTime?
-  checkOut       DateTime?
-  stayId         String?
-  stay           Stay?         @relation(fields: [stayId], references: [id])
-  flightId       String?
-  flight         Flight?       @relation(fields: [flightId], references: [id])
-  roomTypeId     String?
-  rooms          Int           @default(1)
-  guests         Int           @default(1)
-  activityId     String?
-  activity       Activity?     @relation(fields: [activityId], references: [id])
-  vehicleId      String?
-  vehicle        Vehicle?      @relation(fields: [vehicleId], references: [id])
-  createdAt      DateTime      @default(now())
-  updatedAt      DateTime      @updatedAt
+  id                    String               @id @default(cuid())
+  ref                   String               @unique
+  userId                String
+  user                  User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type                  BookingType
+  status                BookingStatus        @default(UPCOMING)
+  totalPrice            Int
+  voucherId             String?
+  voucher               Voucher?             @relation(fields: [voucherId], references: [id])
+  discountAmount        Int                  @default(0)
+  paymentStatus         BookingPaymentStatus @default(PENDING)
+  depositAmount         Int                  @default(0)
+  balanceAmount         Int                  @default(0)
+  stripeSessionId       String?              @unique
+  stripePaymentIntentId String?
+  stripeRefundId        String?
+  paidAt                DateTime?
+  refundedAt            DateTime?
+  travelDate            DateTime?
+  checkIn               DateTime?
+  checkOut              DateTime?
+  stayId                String?
+  stay                  Stay?                @relation(fields: [stayId], references: [id])
+  flightId              String?
+  flight                Flight?              @relation(fields: [flightId], references: [id])
+  roomTypeId            String?
+  rooms                 Int                  @default(1)
+  guests                Int                  @default(1)
+  activityId            String?
+  activity              Activity?            @relation(fields: [activityId], references: [id])
+  vehicleId             String?
+  vehicle               Vehicle?             @relation(fields: [vehicleId], references: [id])
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
 
   ownerEarnings OwnerEarning[]
   review        Review?
@@ -1093,28 +1109,28 @@ enum DriverDocStatus {
 
 // ชั้นราคา (tier) แยกจากชนิดรถ — คนขับลงทะเบียนได้หลาย tier
 model RideTier {
-  id           String          @id @default(cuid())
-  code         String          @unique
-  name         String
-  serviceType  RideServiceType
-  vehicleType  DriverVehicleType
-  seats        Int?
-  maxWeightKg  Int?
-  maxDimCm     String?
-  baseFare     Int             @default(0)
-  perKm        Int             @default(0)
-  perMin       Int             @default(0)
-  minFare      Int             @default(0)
-  flatFare     Int?
-  includedKm   Int?
-  description  String?
-  imageUrl     String?
-  isActive     Boolean         @default(true)
-  sortOrder    Int             @default(0)
-  createdAt    DateTime        @default(now())
-  updatedAt    DateTime        @default(now()) @updatedAt
+  id          String            @id @default(cuid())
+  code        String            @unique
+  name        String
+  serviceType RideServiceType
+  vehicleType DriverVehicleType
+  seats       Int?
+  maxWeightKg Int?
+  maxDimCm    String?
+  baseFare    Int               @default(0)
+  perKm       Int               @default(0)
+  perMin      Int               @default(0)
+  minFare     Int               @default(0)
+  flatFare    Int?
+  includedKm  Int?
+  description String?
+  imageUrl    String?
+  isActive    Boolean           @default(true)
+  sortOrder   Int               @default(0)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @default(now()) @updatedAt
 
-  jobs         RideJob[]
+  jobs RideJob[]
 
   @@index([serviceType, isActive, sortOrder])
 }
@@ -1167,58 +1183,58 @@ model SavedAddress {
 }
 
 model RideJob {
-  id            String          @id @default(cuid())
-  ref           String          @unique
-  riderId       String
-  rider         User            @relation("RideJobRider", fields: [riderId], references: [id])
-  driverId      String?
-  driver        User?           @relation("RideJobDriver", fields: [driverId], references: [id])
-  serviceType   RideServiceType
-  tierCode      String
-  tier          RideTier        @relation(fields: [tierCode], references: [code])
-  status        RideStatus      @default(REQUESTED)
+  id          String          @id @default(cuid())
+  ref         String          @unique
+  riderId     String
+  rider       User            @relation("RideJobRider", fields: [riderId], references: [id])
+  driverId    String?
+  driver      User?           @relation("RideJobDriver", fields: [driverId], references: [id])
+  serviceType RideServiceType
+  tierCode    String
+  tier        RideTier        @relation(fields: [tierCode], references: [code])
+  status      RideStatus      @default(REQUESTED)
 
   passengerCount Int?
-  pickupLat     Float
-  pickupLng     Float
-  pickupAddress String
-  dropoffLat    Float
-  dropoffLng    Float
+  pickupLat      Float
+  pickupLng      Float
+  pickupAddress  String
+  dropoffLat     Float
+  dropoffLng     Float
   dropoffAddress String
 
-  distanceKm    Float           @default(0)
-  durationMin   Int             @default(0)
+  distanceKm  Float @default(0)
+  durationMin Int   @default(0)
 
-  baseFare      Int             @default(0)
-  addonTotal    Int             @default(0)
-  vatAmount     Int             @default(0)
-  fareEstimate  Int             @default(0)
-  fareFinal     Int?
+  baseFare       Int  @default(0)
+  addonTotal     Int  @default(0)
+  vatAmount      Int  @default(0)
+  fareEstimate   Int  @default(0)
+  fareFinal      Int?
   commissionRate Int?
-  commission    Int             @default(0)
-  netToDriver   Int             @default(0)
+  commission     Int  @default(0)
+  netToDriver    Int  @default(0)
 
   paymentTiming PaymentTiming
   paymentMethod RidePaymentMethod
   paymentStatus RidePaymentStatus @default(PENDING)
 
-  requestedAt   DateTime        @default(now())
-  acceptedAt    DateTime?
-  arrivedAt     DateTime?
-  startedAt     DateTime?
-  completedAt   DateTime?
-  cancelledAt   DateTime?
-  cancelReason  String?
-  cancelBy      String?
+  requestedAt  DateTime  @default(now())
+  acceptedAt   DateTime?
+  arrivedAt    DateTime?
+  startedAt    DateTime?
+  completedAt  DateTime?
+  cancelledAt  DateTime?
+  cancelReason String?
+  cancelBy     String?
 
-  addons        RideAddon[]
-  parcel        ParcelDetail?
-  statusLogs    RideStatusLog[]
-  payments      RidePayment[]
-  earning       DriverEarning?
-  rating        RideRating?
-  messages      RideMessage[]
-  sosEvents     RideSosEvent[]
+  addons     RideAddon[]
+  parcel     ParcelDetail?
+  statusLogs RideStatusLog[]
+  payments   RidePayment[]
+  earning    DriverEarning?
+  rating     RideRating?
+  messages   RideMessage[]
+  sosEvents  RideSosEvent[]
 
   @@index([serviceType, status, requestedAt])
   @@index([driverId, status])
@@ -1239,11 +1255,11 @@ model RideAddon {
 }
 
 model ParcelDetail {
-  jobId         String  @id
-  job           RideJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  jobId         String         @id
+  job           RideJob        @relation(fields: [jobId], references: [id], onDelete: Cascade)
   weightKg      Float
   sizeTier      ParcelSizeTier
-  isFragile     Boolean @default(false)
+  isFragile     Boolean        @default(false)
   receiverName  String
   receiverPhone String
   note          String?
@@ -1251,7 +1267,7 @@ model ParcelDetail {
   deliveryOtp   String?
   proofPhotoUrl String?
   signatureUrl  String?
-  codAmount     Int     @default(0)
+  codAmount     Int            @default(0)
 }
 
 model RideStatusLog {
@@ -1300,16 +1316,16 @@ model RidePayment {
 }
 
 model DriverEarning {
-  id            String    @id @default(cuid())
-  jobId         String    @unique
-  job           RideJob   @relation(fields: [jobId], references: [id], onDelete: Cascade)
-  driverId      String
-  gross         Int
-  commission    Int
-  net           Int
-  status        String    @default("PENDING")
-  paidAt        DateTime?
-  createdAt     DateTime  @default(now())
+  id         String    @id @default(cuid())
+  jobId      String    @unique
+  job        RideJob   @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  driverId   String
+  gross      Int
+  commission Int
+  net        Int
+  status     String    @default("PENDING")
+  paidAt     DateTime?
+  createdAt  DateTime  @default(now())
 
   @@index([driverId, status])
 }
@@ -1341,9 +1357,9 @@ model RideMessage {
 }
 
 model RideSosEvent {
-  id        String       @id @default(cuid())
+  id        String        @id @default(cuid())
   jobId     String
-  job       RideJob      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  job       RideJob       @relation(fields: [jobId], references: [id], onDelete: Cascade)
   userId    String
   lat       Float?
   lng       Float?
@@ -1351,7 +1367,7 @@ model RideSosEvent {
   status    RideSosStatus @default(OPEN)
   handledBy String?
   handledAt DateTime?
-  createdAt DateTime     @default(now())
+  createdAt DateTime      @default(now())
 
   @@index([status, createdAt])
 }

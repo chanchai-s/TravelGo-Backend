@@ -9,6 +9,7 @@ import {
   listStayReviewsService,
 } from "../services/booking.services";
 import { availabilityForStay, availabilityCalendar } from "../lib/availability";
+import { createStayDepositCheckout, handleStayPaymentWebhook } from "../services/stayPayment.services";
 
 // ---------- การจอง ----------
 
@@ -51,16 +52,19 @@ export async function listMyBookings(req: Request, res: Response) {
   }
 }
 
-// ยกเลิกการจอง (ยังไม่มีระบบคืนเงิน — บอกผู้ใช้ให้ทราบตรงๆ)
+// ยกเลิกการจองและคืนมัดจำผ่าน Stripe ถ้าจ่ายแล้ว
 export async function cancelBooking(req: Request, res: Response) {
   const { id } = req.params as { id: string };
   try {
     const booking = await cancelBookingService(id, req.user?.id ?? "");
+    const refundAvailable = booking?.paymentStatus === "PAID" || booking?.paymentStatus === "REFUND_PENDING";
     return res.status(200).json({
       success: true,
-      message: "ยกเลิกการจองแล้ว (ระบบคืนเงินยังไม่ได้เชื่อมต่อ — กรุณาติดต่อเจ้าของที่พัก)",
+      message: refundAvailable
+        ? "ยกเลิกการจองแล้ว — ระบบกำลังคืนเงินมัดจำผ่าน Stripe"
+        : "ยกเลิกการจองแล้ว",
       data: booking,
-      refundAvailable: false,
+      refundAvailable,
     });
   } catch (error: any) {
     const code =
@@ -152,5 +156,34 @@ export async function createReview(req: Request, res: Response) {
     return res.status(200).json({ success: true, message: "ขอบคุณสำหรับรีวิว", data: review });
   } catch (error: any) {
     return res.status(400).json({ success: false, message: error.message });
+  }
+}
+
+// ---------- การชำระเงิน ----------
+
+export async function createStayDeposit(req: Request, res: Response) {
+  try {
+    const result = await createStayDepositCheckout(
+      req.user?.id ?? "",
+      String(req.params.id ?? ""),
+      req.body?.locale,
+    );
+    return res.status(200).json({ success: true, data: result });
+  } catch (error: any) {
+    return res.status(400).json({ success: false, message: error.message });
+  }
+}
+
+export async function stripeWebhook(req: Request, res: Response) {
+  const signature = req.headers["stripe-signature"];
+  if (typeof signature !== "string") {
+    return res.status(400).json({ message: "ไม่พบ Stripe signature" });
+  }
+  try {
+    const result = await handleStayPaymentWebhook(req.body as Buffer, signature);
+    return res.status(200).json(result);
+  } catch (error: any) {
+    console.error("[stripe webhook]", error.message);
+    return res.status(400).json({ message: error.message });
   }
 }

@@ -68,6 +68,13 @@ export async function availabilityForStay(stayId: string, checkIn: Date, checkOu
       stayId,
       type: "STAY",
       status: { not: "CANCELLED" },
+      OR: [
+        { paymentStatus: "PAID" },
+        {
+          paymentStatus: "PENDING",
+          createdAt: { gte: new Date(Date.now() - 30 * 60 * 1000) },
+        },
+      ],
       checkIn: { lt: checkOut },
       checkOut: { gt: checkIn },
     },

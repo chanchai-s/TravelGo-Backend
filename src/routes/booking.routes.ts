@@ -11,6 +11,8 @@ import {
   listReviews,
   stayAvailability,
   stayCalendar,
+  createStayDeposit,
+  stripeWebhook,
 } from "../controllers/booking.controllers";
 import {
   cancelMyRental,
@@ -28,6 +30,8 @@ bookingRouter.get("/stays/:id/availability", optionalAuth, stayAvailability);
 bookingRouter.get("/stays/:id/calendar", optionalAuth, stayCalendar);
 
 bookingRouter.get("/me", authCheck, listMyBookings);
+bookingRouter.post("/:id/deposit", authCheck, rateLimitFor("submit"), createStayDeposit);
+bookingRouter.post("/stripe/webhook", stripeWebhook);
 bookingRouter.post("/rental", authCheck, rateLimitFor("submit"), createRentalBooking);
 bookingRouter.post("/rental/:id/cancel", authCheck, cancelMyRental);
 bookingRouter.post("/", authCheck, rateLimitFor("submit"), createBooking);

@@ -5226,6 +5226,14 @@ export const BookingScalarFieldEnum = {
   totalPrice: 'totalPrice',
   voucherId: 'voucherId',
   discountAmount: 'discountAmount',
+  paymentStatus: 'paymentStatus',
+  depositAmount: 'depositAmount',
+  balanceAmount: 'balanceAmount',
+  stripeSessionId: 'stripeSessionId',
+  stripePaymentIntentId: 'stripePaymentIntentId',
+  stripeRefundId: 'stripeRefundId',
+  paidAt: 'paidAt',
+  refundedAt: 'refundedAt',
   travelDate: 'travelDate',
   checkIn: 'checkIn',
   checkOut: 'checkOut',
@@ -6284,6 +6292,9 @@ export const BookingOrderByRelevanceFieldEnum = {
   ref: 'ref',
   userId: 'userId',
   voucherId: 'voucherId',
+  stripeSessionId: 'stripeSessionId',
+  stripePaymentIntentId: 'stripePaymentIntentId',
+  stripeRefundId: 'stripeRefundId',
   stayId: 'stayId',
   flightId: 'flightId',
   roomTypeId: 'roomTypeId',
@@ -6979,6 +6990,13 @@ export type EnumBookingTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
  * Reference to a field of type 'BookingStatus'
  */
 export type EnumBookingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BookingStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'BookingPaymentStatus'
+ */
+export type EnumBookingPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BookingPaymentStatus'>
     
 
 

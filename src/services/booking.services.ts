@@ -1,6 +1,7 @@
 import prisma from "../lib/prismaClient";
 import { availabilityForStay, nightsBetween } from "../lib/availability";
-import { createEarningForBooking, voidEarningForBooking } from "./earning.services";
+import { getStripe } from "../lib/stripe";
+import { voidEarningForBooking } from "./earning.services";
 
 // ---------- การจอง ----------
 
@@ -119,9 +120,6 @@ export async function createStayBookingService(userId: string, data: any) {
     },
   });
 
-  // หักค่าคอมมิชชันทันที (ยอดขาย - คอมมิชชัน = สุทธิที่เจ้าของได้)
-  await createEarningForBooking(booking.id, stayId, totalPrice);
-
   return booking;
 }
 
@@ -228,14 +226,6 @@ export async function createPackageBookingService(userId: string, data: any) {
   // หักที่นั่งเที่ยวบิน
   await prisma.flight.update({ where: { id: flightId }, data: { seats: { decrement: flightPersons } } });
 
-  // หักค่าคอมมิชชันจากยอดรวม
-  await createEarningForBooking(booking.id, stayId, totalPrice);
-
-  // อัปเดต seats ของเที่ยวบินใน booking (เก็บจำนวนผู้โดยสารใน flightPersons)
-  // สามารถเก็บใน booking ด้วย field เพิ่มเติม หรือสร้างตารางแยก
-  // ตอนนี้เก็บใน booking โดยใช้ field guests สำหรับผู้เข้าพัก และ flightPersons ต้องเพิ่ม field
-  // สำหรับตอนนี้ใช้ totalPrice และ flightId แค่ reference
-
   return booking;
 }
 
@@ -255,11 +245,57 @@ export async function cancelBookingService(bookingId: string, userId: string) {
     throw new Error("การจองนี้ถูกยกเลิกไปแล้ว");
   }
 
-  await prisma.booking.update({ where: { id: bookingId }, data: { status: "CANCELLED" } });
-  // รายได้/คอมมิชชันของการจองนี้ต้องถูกยกเลิกตาม (ยังเก็บประวัติไว้)
-  await voidEarningForBooking(bookingId);
+  // คืนเงินก่อน แล้วค่อยเปลี่ยนสถานะ — ถ้าคืนเงินไม่สำเร็จ การจองต้องไม่ถูกยกเลิก
+  // (เดิมตั้ง CANCELLED ก่อน ทำให้ถ้า refund error การจองจะค้างเป็น CANCELLED + PAID)
+  let refundId: string | null = booking.stripeRefundId ?? null;
+  let refundSucceeded = false;
 
-  return await prisma.booking.findUnique({ where: { id: bookingId } });
+  if (booking.paymentStatus === "PAID") {
+    if (!booking.stripePaymentIntentId) {
+      throw new Error("ไม่พบข้อมูลการชำระเงิน (PaymentIntent) จึงคืนเงินไม่ได้");
+    }
+    const stripe = getStripe();
+    if (!stripe) {
+      throw new Error("ยังไม่ได้ตั้งค่า Stripe จึงคืนเงินไม่ได้");
+    }
+    try {
+      const refund = await stripe.refunds.create({
+        payment_intent: booking.stripePaymentIntentId,
+        amount: Math.round((booking.depositAmount || booking.totalPrice) * 100),
+        metadata: { bookingId, bookingRef: booking.ref },
+      });
+      refundId = refund.id;
+      // บัตรปกติคืนเงินสำเร็จทันที (บางช่องทางเป็น pending แล้วรอ webhook)
+      refundSucceeded = refund.status === "succeeded";
+    } catch (error: any) {
+      throw new Error(`คืนเงินผ่าน Stripe ไม่สำเร็จ: ${error?.message ?? "ไม่ทราบสาเหตุ"}`);
+    }
+  }
+
+  const cancelled = await prisma.booking.update({
+    where: { id: bookingId },
+    data: {
+      status: "CANCELLED",
+      ...(refundId
+        ? {
+            stripeRefundId: refundId,
+            paymentStatus: refundSucceeded ? ("REFUNDED" as const) : ("REFUND_PENDING" as const),
+            ...(refundSucceeded ? { refundedAt: new Date() } : {}),
+          }
+        : {}),
+    },
+  });
+
+  // คืนรายได้เจ้าของและที่นั่งเที่ยวบินของ Package
+  await voidEarningForBooking(bookingId);
+  if (booking.type === "PACKAGE" && booking.flightId) {
+    await prisma.flight.update({
+      where: { id: booking.flightId },
+      data: { seats: { increment: booking.guests } },
+    });
+  }
+
+  return cancelled;
 }
 
 /** เปลี่ยนวันเข้าออก — เช็คห้องว่างของช่วงใหม่ก่อนบันทึก */
@@ -354,6 +390,11 @@ export async function listMyBookingsService(userId: string) {
     type: booking.type,
     status: booking.type === "STAY" ? effectiveStatus(booking.status, booking.checkOut) : booking.status,
     totalPrice: booking.totalPrice,
+    paymentStatus: booking.paymentStatus,
+    depositAmount: booking.depositAmount,
+    balanceAmount: booking.balanceAmount,
+    paidAt: booking.paidAt,
+    refundedAt: booking.refundedAt,
     travelDate: booking.travelDate,
     checkIn: booking.checkIn,
     checkOut: booking.checkOut,

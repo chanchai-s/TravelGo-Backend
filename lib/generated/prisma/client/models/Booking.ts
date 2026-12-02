@@ -29,6 +29,8 @@ export type AggregateBooking = {
 export type BookingAvgAggregateOutputType = {
   totalPrice: number | null
   discountAmount: number | null
+  depositAmount: number | null
+  balanceAmount: number | null
   rooms: number | null
   guests: number | null
 }
@@ -36,6 +38,8 @@ export type BookingAvgAggregateOutputType = {
 export type BookingSumAggregateOutputType = {
   totalPrice: number | null
   discountAmount: number | null
+  depositAmount: number | null
+  balanceAmount: number | null
   rooms: number | null
   guests: number | null
 }
@@ -49,6 +53,14 @@ export type BookingMinAggregateOutputType = {
   totalPrice: number | null
   voucherId: string | null
   discountAmount: number | null
+  paymentStatus: $Enums.BookingPaymentStatus | null
+  depositAmount: number | null
+  balanceAmount: number | null
+  stripeSessionId: string | null
+  stripePaymentIntentId: string | null
+  stripeRefundId: string | null
+  paidAt: Date | null
+  refundedAt: Date | null
   travelDate: Date | null
   checkIn: Date | null
   checkOut: Date | null
@@ -72,6 +84,14 @@ export type BookingMaxAggregateOutputType = {
   totalPrice: number | null
   voucherId: string | null
   discountAmount: number | null
+  paymentStatus: $Enums.BookingPaymentStatus | null
+  depositAmount: number | null
+  balanceAmount: number | null
+  stripeSessionId: string | null
+  stripePaymentIntentId: string | null
+  stripeRefundId: string | null
+  paidAt: Date | null
+  refundedAt: Date | null
   travelDate: Date | null
   checkIn: Date | null
   checkOut: Date | null
@@ -95,6 +115,14 @@ export type BookingCountAggregateOutputType = {
   totalPrice: number
   voucherId: number
   discountAmount: number
+  paymentStatus: number
+  depositAmount: number
+  balanceAmount: number
+  stripeSessionId: number
+  stripePaymentIntentId: number
+  stripeRefundId: number
+  paidAt: number
+  refundedAt: number
   travelDate: number
   checkIn: number
   checkOut: number
@@ -114,6 +142,8 @@ export type BookingCountAggregateOutputType = {
 export type BookingAvgAggregateInputType = {
   totalPrice?: true
   discountAmount?: true
+  depositAmount?: true
+  balanceAmount?: true
   rooms?: true
   guests?: true
 }
@@ -121,6 +151,8 @@ export type BookingAvgAggregateInputType = {
 export type BookingSumAggregateInputType = {
   totalPrice?: true
   discountAmount?: true
+  depositAmount?: true
+  balanceAmount?: true
   rooms?: true
   guests?: true
 }
@@ -134,6 +166,14 @@ export type BookingMinAggregateInputType = {
   totalPrice?: true
   voucherId?: true
   discountAmount?: true
+  paymentStatus?: true
+  depositAmount?: true
+  balanceAmount?: true
+  stripeSessionId?: true
+  stripePaymentIntentId?: true
+  stripeRefundId?: true
+  paidAt?: true
+  refundedAt?: true
   travelDate?: true
   checkIn?: true
   checkOut?: true
@@ -157,6 +197,14 @@ export type BookingMaxAggregateInputType = {
   totalPrice?: true
   voucherId?: true
   discountAmount?: true
+  paymentStatus?: true
+  depositAmount?: true
+  balanceAmount?: true
+  stripeSessionId?: true
+  stripePaymentIntentId?: true
+  stripeRefundId?: true
+  paidAt?: true
+  refundedAt?: true
   travelDate?: true
   checkIn?: true
   checkOut?: true
@@ -180,6 +228,14 @@ export type BookingCountAggregateInputType = {
   totalPrice?: true
   voucherId?: true
   discountAmount?: true
+  paymentStatus?: true
+  depositAmount?: true
+  balanceAmount?: true
+  stripeSessionId?: true
+  stripePaymentIntentId?: true
+  stripeRefundId?: true
+  paidAt?: true
+  refundedAt?: true
   travelDate?: true
   checkIn?: true
   checkOut?: true
@@ -290,6 +346,14 @@ export type BookingGroupByOutputType = {
   totalPrice: number
   voucherId: string | null
   discountAmount: number
+  paymentStatus: $Enums.BookingPaymentStatus
+  depositAmount: number
+  balanceAmount: number
+  stripeSessionId: string | null
+  stripePaymentIntentId: string | null
+  stripeRefundId: string | null
+  paidAt: Date | null
+  refundedAt: Date | null
   travelDate: Date | null
   checkIn: Date | null
   checkOut: Date | null
@@ -336,6 +400,14 @@ export type BookingWhereInput = {
   totalPrice?: Prisma.IntFilter<"Booking"> | number
   voucherId?: Prisma.StringNullableFilter<"Booking"> | string | null
   discountAmount?: Prisma.IntFilter<"Booking"> | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFilter<"Booking"> | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFilter<"Booking"> | number
+  balanceAmount?: Prisma.IntFilter<"Booking"> | number
+  stripeSessionId?: Prisma.StringNullableFilter<"Booking"> | string | null
+  stripePaymentIntentId?: Prisma.StringNullableFilter<"Booking"> | string | null
+  stripeRefundId?: Prisma.StringNullableFilter<"Booking"> | string | null
+  paidAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
+  refundedAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   travelDate?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   checkIn?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   checkOut?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
@@ -368,6 +440,14 @@ export type BookingOrderByWithRelationInput = {
   totalPrice?: Prisma.SortOrder
   voucherId?: Prisma.SortOrderInput | Prisma.SortOrder
   discountAmount?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  depositAmount?: Prisma.SortOrder
+  balanceAmount?: Prisma.SortOrder
+  stripeSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripePaymentIntentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeRefundId?: Prisma.SortOrderInput | Prisma.SortOrder
+  paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   travelDate?: Prisma.SortOrderInput | Prisma.SortOrder
   checkIn?: Prisma.SortOrderInput | Prisma.SortOrder
   checkOut?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -395,6 +475,7 @@ export type BookingOrderByWithRelationInput = {
 export type BookingWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   ref?: string
+  stripeSessionId?: string
   AND?: Prisma.BookingWhereInput | Prisma.BookingWhereInput[]
   OR?: Prisma.BookingWhereInput[]
   NOT?: Prisma.BookingWhereInput | Prisma.BookingWhereInput[]
@@ -404,6 +485,13 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   totalPrice?: Prisma.IntFilter<"Booking"> | number
   voucherId?: Prisma.StringNullableFilter<"Booking"> | string | null
   discountAmount?: Prisma.IntFilter<"Booking"> | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFilter<"Booking"> | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFilter<"Booking"> | number
+  balanceAmount?: Prisma.IntFilter<"Booking"> | number
+  stripePaymentIntentId?: Prisma.StringNullableFilter<"Booking"> | string | null
+  stripeRefundId?: Prisma.StringNullableFilter<"Booking"> | string | null
+  paidAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
+  refundedAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   travelDate?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   checkIn?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   checkOut?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
@@ -425,7 +513,7 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   ownerEarnings?: Prisma.OwnerEarningListRelationFilter
   review?: Prisma.XOR<Prisma.ReviewNullableScalarRelationFilter, Prisma.ReviewWhereInput> | null
   rentalDetail?: Prisma.XOR<Prisma.RentalDetailNullableScalarRelationFilter, Prisma.RentalDetailWhereInput> | null
-}, "id" | "ref">
+}, "id" | "ref" | "stripeSessionId">
 
 export type BookingOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -436,6 +524,14 @@ export type BookingOrderByWithAggregationInput = {
   totalPrice?: Prisma.SortOrder
   voucherId?: Prisma.SortOrderInput | Prisma.SortOrder
   discountAmount?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  depositAmount?: Prisma.SortOrder
+  balanceAmount?: Prisma.SortOrder
+  stripeSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripePaymentIntentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeRefundId?: Prisma.SortOrderInput | Prisma.SortOrder
+  paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   travelDate?: Prisma.SortOrderInput | Prisma.SortOrder
   checkIn?: Prisma.SortOrderInput | Prisma.SortOrder
   checkOut?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -467,6 +563,14 @@ export type BookingScalarWhereWithAggregatesInput = {
   totalPrice?: Prisma.IntWithAggregatesFilter<"Booking"> | number
   voucherId?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
   discountAmount?: Prisma.IntWithAggregatesFilter<"Booking"> | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusWithAggregatesFilter<"Booking"> | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntWithAggregatesFilter<"Booking"> | number
+  balanceAmount?: Prisma.IntWithAggregatesFilter<"Booking"> | number
+  stripeSessionId?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
+  stripePaymentIntentId?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
+  stripeRefundId?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
+  paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Booking"> | Date | string | null
+  refundedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Booking"> | Date | string | null
   travelDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Booking"> | Date | string | null
   checkIn?: Prisma.DateTimeNullableWithAggregatesFilter<"Booking"> | Date | string | null
   checkOut?: Prisma.DateTimeNullableWithAggregatesFilter<"Booking"> | Date | string | null
@@ -488,6 +592,14 @@ export type BookingCreateInput = {
   status?: $Enums.BookingStatus
   totalPrice: number
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -516,6 +628,14 @@ export type BookingUncheckedCreateInput = {
   totalPrice: number
   voucherId?: string | null
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -540,6 +660,14 @@ export type BookingUpdateInput = {
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -568,6 +696,14 @@ export type BookingUncheckedUpdateInput = {
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -594,6 +730,14 @@ export type BookingCreateManyInput = {
   totalPrice: number
   voucherId?: string | null
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -615,6 +759,14 @@ export type BookingUpdateManyMutationInput = {
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -634,6 +786,14 @@ export type BookingUncheckedUpdateManyInput = {
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -673,6 +833,14 @@ export type BookingCountOrderByAggregateInput = {
   totalPrice?: Prisma.SortOrder
   voucherId?: Prisma.SortOrder
   discountAmount?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  depositAmount?: Prisma.SortOrder
+  balanceAmount?: Prisma.SortOrder
+  stripeSessionId?: Prisma.SortOrder
+  stripePaymentIntentId?: Prisma.SortOrder
+  stripeRefundId?: Prisma.SortOrder
+  paidAt?: Prisma.SortOrder
+  refundedAt?: Prisma.SortOrder
   travelDate?: Prisma.SortOrder
   checkIn?: Prisma.SortOrder
   checkOut?: Prisma.SortOrder
@@ -690,6 +858,8 @@ export type BookingCountOrderByAggregateInput = {
 export type BookingAvgOrderByAggregateInput = {
   totalPrice?: Prisma.SortOrder
   discountAmount?: Prisma.SortOrder
+  depositAmount?: Prisma.SortOrder
+  balanceAmount?: Prisma.SortOrder
   rooms?: Prisma.SortOrder
   guests?: Prisma.SortOrder
 }
@@ -703,6 +873,14 @@ export type BookingMaxOrderByAggregateInput = {
   totalPrice?: Prisma.SortOrder
   voucherId?: Prisma.SortOrder
   discountAmount?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  depositAmount?: Prisma.SortOrder
+  balanceAmount?: Prisma.SortOrder
+  stripeSessionId?: Prisma.SortOrder
+  stripePaymentIntentId?: Prisma.SortOrder
+  stripeRefundId?: Prisma.SortOrder
+  paidAt?: Prisma.SortOrder
+  refundedAt?: Prisma.SortOrder
   travelDate?: Prisma.SortOrder
   checkIn?: Prisma.SortOrder
   checkOut?: Prisma.SortOrder
@@ -726,6 +904,14 @@ export type BookingMinOrderByAggregateInput = {
   totalPrice?: Prisma.SortOrder
   voucherId?: Prisma.SortOrder
   discountAmount?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  depositAmount?: Prisma.SortOrder
+  balanceAmount?: Prisma.SortOrder
+  stripeSessionId?: Prisma.SortOrder
+  stripePaymentIntentId?: Prisma.SortOrder
+  stripeRefundId?: Prisma.SortOrder
+  paidAt?: Prisma.SortOrder
+  refundedAt?: Prisma.SortOrder
   travelDate?: Prisma.SortOrder
   checkIn?: Prisma.SortOrder
   checkOut?: Prisma.SortOrder
@@ -743,6 +929,8 @@ export type BookingMinOrderByAggregateInput = {
 export type BookingSumOrderByAggregateInput = {
   totalPrice?: Prisma.SortOrder
   discountAmount?: Prisma.SortOrder
+  depositAmount?: Prisma.SortOrder
+  balanceAmount?: Prisma.SortOrder
   rooms?: Prisma.SortOrder
   guests?: Prisma.SortOrder
 }
@@ -884,6 +1072,10 @@ export type EnumBookingTypeFieldUpdateOperationsInput = {
 
 export type EnumBookingStatusFieldUpdateOperationsInput = {
   set?: $Enums.BookingStatus
+}
+
+export type EnumBookingPaymentStatusFieldUpdateOperationsInput = {
+  set?: $Enums.BookingPaymentStatus
 }
 
 export type BookingCreateNestedManyWithoutVoucherInput = {
@@ -1061,6 +1253,14 @@ export type BookingCreateWithoutUserInput = {
   status?: $Enums.BookingStatus
   totalPrice: number
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1087,6 +1287,14 @@ export type BookingUncheckedCreateWithoutUserInput = {
   totalPrice: number
   voucherId?: string | null
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1142,6 +1350,14 @@ export type BookingScalarWhereInput = {
   totalPrice?: Prisma.IntFilter<"Booking"> | number
   voucherId?: Prisma.StringNullableFilter<"Booking"> | string | null
   discountAmount?: Prisma.IntFilter<"Booking"> | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFilter<"Booking"> | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFilter<"Booking"> | number
+  balanceAmount?: Prisma.IntFilter<"Booking"> | number
+  stripeSessionId?: Prisma.StringNullableFilter<"Booking"> | string | null
+  stripePaymentIntentId?: Prisma.StringNullableFilter<"Booking"> | string | null
+  stripeRefundId?: Prisma.StringNullableFilter<"Booking"> | string | null
+  paidAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
+  refundedAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   travelDate?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   checkIn?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   checkOut?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
@@ -1163,6 +1379,14 @@ export type BookingCreateWithoutStayInput = {
   status?: $Enums.BookingStatus
   totalPrice: number
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1190,6 +1414,14 @@ export type BookingUncheckedCreateWithoutStayInput = {
   totalPrice: number
   voucherId?: string | null
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1239,6 +1471,14 @@ export type BookingCreateWithoutFlightInput = {
   status?: $Enums.BookingStatus
   totalPrice: number
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1266,6 +1506,14 @@ export type BookingUncheckedCreateWithoutFlightInput = {
   totalPrice: number
   voucherId?: string | null
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1315,6 +1563,14 @@ export type BookingCreateWithoutVoucherInput = {
   status?: $Enums.BookingStatus
   totalPrice: number
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1341,6 +1597,14 @@ export type BookingUncheckedCreateWithoutVoucherInput = {
   status?: $Enums.BookingStatus
   totalPrice: number
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1391,6 +1655,14 @@ export type BookingCreateWithoutActivityInput = {
   status?: $Enums.BookingStatus
   totalPrice: number
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1418,6 +1690,14 @@ export type BookingUncheckedCreateWithoutActivityInput = {
   totalPrice: number
   voucherId?: string | null
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1467,6 +1747,14 @@ export type BookingCreateWithoutVehicleInput = {
   status?: $Enums.BookingStatus
   totalPrice: number
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1494,6 +1782,14 @@ export type BookingUncheckedCreateWithoutVehicleInput = {
   totalPrice: number
   voucherId?: string | null
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1543,6 +1839,14 @@ export type BookingCreateWithoutOwnerEarningsInput = {
   status?: $Enums.BookingStatus
   totalPrice: number
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1570,6 +1874,14 @@ export type BookingUncheckedCreateWithoutOwnerEarningsInput = {
   totalPrice: number
   voucherId?: string | null
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1609,6 +1921,14 @@ export type BookingUpdateWithoutOwnerEarningsInput = {
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1636,6 +1956,14 @@ export type BookingUncheckedUpdateWithoutOwnerEarningsInput = {
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1659,6 +1987,14 @@ export type BookingCreateWithoutReviewInput = {
   status?: $Enums.BookingStatus
   totalPrice: number
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1686,6 +2022,14 @@ export type BookingUncheckedCreateWithoutReviewInput = {
   totalPrice: number
   voucherId?: string | null
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1725,6 +2069,14 @@ export type BookingUpdateWithoutReviewInput = {
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1752,6 +2104,14 @@ export type BookingUncheckedUpdateWithoutReviewInput = {
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1775,6 +2135,14 @@ export type BookingCreateWithoutRentalDetailInput = {
   status?: $Enums.BookingStatus
   totalPrice: number
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1802,6 +2170,14 @@ export type BookingUncheckedCreateWithoutRentalDetailInput = {
   totalPrice: number
   voucherId?: string | null
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1841,6 +2217,14 @@ export type BookingUpdateWithoutRentalDetailInput = {
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1868,6 +2252,14 @@ export type BookingUncheckedUpdateWithoutRentalDetailInput = {
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1892,6 +2284,14 @@ export type BookingCreateManyUserInput = {
   totalPrice: number
   voucherId?: string | null
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -1913,6 +2313,14 @@ export type BookingUpdateWithoutUserInput = {
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1939,6 +2347,14 @@ export type BookingUncheckedUpdateWithoutUserInput = {
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1964,6 +2380,14 @@ export type BookingUncheckedUpdateManyWithoutUserInput = {
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1987,6 +2411,14 @@ export type BookingCreateManyStayInput = {
   totalPrice: number
   voucherId?: string | null
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -2007,6 +2439,14 @@ export type BookingUpdateWithoutStayInput = {
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2034,6 +2474,14 @@ export type BookingUncheckedUpdateWithoutStayInput = {
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2059,6 +2507,14 @@ export type BookingUncheckedUpdateManyWithoutStayInput = {
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2081,6 +2537,14 @@ export type BookingCreateManyFlightInput = {
   totalPrice: number
   voucherId?: string | null
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -2101,6 +2565,14 @@ export type BookingUpdateWithoutFlightInput = {
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2128,6 +2600,14 @@ export type BookingUncheckedUpdateWithoutFlightInput = {
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2153,6 +2633,14 @@ export type BookingUncheckedUpdateManyWithoutFlightInput = {
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2174,6 +2662,14 @@ export type BookingCreateManyVoucherInput = {
   status?: $Enums.BookingStatus
   totalPrice: number
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -2195,6 +2691,14 @@ export type BookingUpdateWithoutVoucherInput = {
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2221,6 +2725,14 @@ export type BookingUncheckedUpdateWithoutVoucherInput = {
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2246,6 +2758,14 @@ export type BookingUncheckedUpdateManyWithoutVoucherInput = {
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2269,6 +2789,14 @@ export type BookingCreateManyActivityInput = {
   totalPrice: number
   voucherId?: string | null
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -2289,6 +2817,14 @@ export type BookingUpdateWithoutActivityInput = {
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2316,6 +2852,14 @@ export type BookingUncheckedUpdateWithoutActivityInput = {
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2341,6 +2885,14 @@ export type BookingUncheckedUpdateManyWithoutActivityInput = {
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2363,6 +2915,14 @@ export type BookingCreateManyVehicleInput = {
   totalPrice: number
   voucherId?: string | null
   discountAmount?: number
+  paymentStatus?: $Enums.BookingPaymentStatus
+  depositAmount?: number
+  balanceAmount?: number
+  stripeSessionId?: string | null
+  stripePaymentIntentId?: string | null
+  stripeRefundId?: string | null
+  paidAt?: Date | string | null
+  refundedAt?: Date | string | null
   travelDate?: Date | string | null
   checkIn?: Date | string | null
   checkOut?: Date | string | null
@@ -2383,6 +2943,14 @@ export type BookingUpdateWithoutVehicleInput = {
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2410,6 +2978,14 @@ export type BookingUncheckedUpdateWithoutVehicleInput = {
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2435,6 +3011,14 @@ export type BookingUncheckedUpdateManyWithoutVehicleInput = {
   totalPrice?: Prisma.IntFieldUpdateOperationsInput | number
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentStatus?: Prisma.EnumBookingPaymentStatusFieldUpdateOperationsInput | $Enums.BookingPaymentStatus
+  depositAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   travelDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkIn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkOut?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2488,6 +3072,14 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   totalPrice?: boolean
   voucherId?: boolean
   discountAmount?: boolean
+  paymentStatus?: boolean
+  depositAmount?: boolean
+  balanceAmount?: boolean
+  stripeSessionId?: boolean
+  stripePaymentIntentId?: boolean
+  stripeRefundId?: boolean
+  paidAt?: boolean
+  refundedAt?: boolean
   travelDate?: boolean
   checkIn?: boolean
   checkOut?: boolean
@@ -2523,6 +3115,14 @@ export type BookingSelectScalar = {
   totalPrice?: boolean
   voucherId?: boolean
   discountAmount?: boolean
+  paymentStatus?: boolean
+  depositAmount?: boolean
+  balanceAmount?: boolean
+  stripeSessionId?: boolean
+  stripePaymentIntentId?: boolean
+  stripeRefundId?: boolean
+  paidAt?: boolean
+  refundedAt?: boolean
   travelDate?: boolean
   checkIn?: boolean
   checkOut?: boolean
@@ -2537,7 +3137,7 @@ export type BookingSelectScalar = {
   updatedAt?: boolean
 }
 
-export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ref" | "userId" | "type" | "status" | "totalPrice" | "voucherId" | "discountAmount" | "travelDate" | "checkIn" | "checkOut" | "stayId" | "flightId" | "roomTypeId" | "rooms" | "guests" | "activityId" | "vehicleId" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
+export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ref" | "userId" | "type" | "status" | "totalPrice" | "voucherId" | "discountAmount" | "paymentStatus" | "depositAmount" | "balanceAmount" | "stripeSessionId" | "stripePaymentIntentId" | "stripeRefundId" | "paidAt" | "refundedAt" | "travelDate" | "checkIn" | "checkOut" | "stayId" | "flightId" | "roomTypeId" | "rooms" | "guests" | "activityId" | "vehicleId" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
 export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   voucher?: boolean | Prisma.Booking$voucherArgs<ExtArgs>
@@ -2573,6 +3173,14 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     totalPrice: number
     voucherId: string | null
     discountAmount: number
+    paymentStatus: $Enums.BookingPaymentStatus
+    depositAmount: number
+    balanceAmount: number
+    stripeSessionId: string | null
+    stripePaymentIntentId: string | null
+    stripeRefundId: string | null
+    paidAt: Date | null
+    refundedAt: Date | null
     travelDate: Date | null
     checkIn: Date | null
     checkOut: Date | null
@@ -2971,6 +3579,14 @@ export interface BookingFieldRefs {
   readonly totalPrice: Prisma.FieldRef<"Booking", 'Int'>
   readonly voucherId: Prisma.FieldRef<"Booking", 'String'>
   readonly discountAmount: Prisma.FieldRef<"Booking", 'Int'>
+  readonly paymentStatus: Prisma.FieldRef<"Booking", 'BookingPaymentStatus'>
+  readonly depositAmount: Prisma.FieldRef<"Booking", 'Int'>
+  readonly balanceAmount: Prisma.FieldRef<"Booking", 'Int'>
+  readonly stripeSessionId: Prisma.FieldRef<"Booking", 'String'>
+  readonly stripePaymentIntentId: Prisma.FieldRef<"Booking", 'String'>
+  readonly stripeRefundId: Prisma.FieldRef<"Booking", 'String'>
+  readonly paidAt: Prisma.FieldRef<"Booking", 'DateTime'>
+  readonly refundedAt: Prisma.FieldRef<"Booking", 'DateTime'>
   readonly travelDate: Prisma.FieldRef<"Booking", 'DateTime'>
   readonly checkIn: Prisma.FieldRef<"Booking", 'DateTime'>
   readonly checkOut: Prisma.FieldRef<"Booking", 'DateTime'>

@@ -260,15 +260,38 @@ export async function listHostPayoutsService(userId: string) {
 
 /** ลิงก์เชื่อมบัญชี Stripe Connect (คืน null ถ้ายังไม่ตั้ง key) */
 export async function connectOnboardingService(userId: string) {
-  const host = await prisma.hostProfile.findUnique({ where: { userId } });
+  const host = await prisma.hostProfile.findUnique({
+    where: { userId },
+    include: { payoutAccount: true },
+  });
   if (!host) {
     throw new Error("ยังไม่ได้สมัครเป็นเจ้าของที่พัก");
   }
-  const url = await createConnectOnboardingLink(userId);
-  if (url === null) {
+
+  // ใช้บัญชี Connect เดิมถ้ามีอยู่แล้ว — ไม่สร้างใหม่ทุกครั้งที่กดเชื่อม
+  const result = await createConnectOnboardingLink(
+    userId,
+    host.payoutAccount?.stripeAccountId ?? null,
+  );
+  if (result === null) {
     throw new Error("ยังไม่ได้ตั้งค่า Stripe (STRIPE_SECRET_KEY)");
   }
-  return url;
+
+  // เก็บ account id ไว้ใช้ตอนโอนเงิน (และให้หน้าเจ้าของเห็นว่าเชื่อมแล้ว)
+  await prisma.payoutAccount.upsert({
+    where: { hostId: host.id },
+    update: { stripeAccountId: result.accountId },
+    create: {
+      hostId: host.id,
+      bankName: "",
+      accountHolder: "",
+      accountNumber: "",
+      status: "PENDING",
+      stripeAccountId: result.accountId,
+    },
+  });
+
+  return result.url;
 }
 
 /** แอดมินบันทึกเลขบัญชี Stripe Connect ของเจ้าของ */
@@ -314,11 +337,9 @@ export async function sendPayoutService(payoutId: string) {
   );
 
   if (!result.ok) {
-    await prisma.payout.update({
-      where: { id: payoutId },
-      data: { status: "REJECTED", processedAt: new Date() },
-    });
-    throw new Error(result.message ?? "โอนเงินไม่สำเร็จ");
+    // ล้มเหลวชั่วคราว (เช่น บัญชี Connect ยังไม่พร้อม / เครือข่าย) — คงสถานะ PENDING
+    // เพื่อให้แอดมินแก้แล้วกดส่งซ้ำได้ ไม่ปิดรายการเป็น REJECTED ถาวร
+    throw new Error(result.message ?? "โอนเงินไม่สำเร็จ — ลองส่งซ้ำได้");
   }
 
   const paid = await prisma.payout.update({

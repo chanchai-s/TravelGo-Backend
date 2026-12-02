@@ -1,0 +1,10 @@
+ALTER TABLE `Booking`
+  ADD COLUMN `paymentStatus` ENUM('PENDING','PAID','FAILED','REFUND_PENDING','REFUNDED') NOT NULL DEFAULT 'PENDING',
+  ADD COLUMN `depositAmount` INT NOT NULL DEFAULT 0,
+  ADD COLUMN `balanceAmount` INT NOT NULL DEFAULT 0,
+  ADD COLUMN `stripeSessionId` VARCHAR(191) NULL,
+  ADD COLUMN `stripePaymentIntentId` VARCHAR(191) NULL,
+  ADD COLUMN `stripeRefundId` VARCHAR(191) NULL,
+  ADD COLUMN `paidAt` DATETIME(3) NULL,
+  ADD COLUMN `refundedAt` DATETIME(3) NULL,
+  ADD UNIQUE INDEX `Booking_stripeSessionId_key` (`stripeSessionId`);
