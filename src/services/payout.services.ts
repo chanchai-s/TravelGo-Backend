@@ -302,13 +302,60 @@ export async function saveStripeAccountService(hostId: string, stripeAccountId: 
   });
 }
 
-/** แอดมินดูคิวจ่ายทั้งหมด */
+/** แอดมินดูคิวจ่ายทั้งหมด (พร้อมข้อมูลเจ้าของ/บัญชี/รายการจอง) */
 export async function listAllPayoutsService(status: string) {
-  return await prisma.payout.findMany({
+  const payouts = await prisma.payout.findMany({
     where: status === "ALL" ? {} : { status: status as any },
     orderBy: { requestedAt: "desc" },
-    include: { items: { select: { id: true, amount: true } } },
+    include: {
+      host: {
+        select: {
+          id: true,
+          displayName: true,
+          contactPhone: true,
+          user: { select: { name: true, email: true } },
+          payoutAccount: {
+            select: {
+              bankName: true,
+              accountHolder: true,
+              accountNumber: true,
+              status: true,
+              stripeAccountId: true,
+            },
+          },
+        },
+      },
+      items: { select: { id: true, amount: true, bookingId: true } },
+    },
   });
+
+  // PayoutItem ไม่มีความสัมพันธ์กับ Booking — ดึงเลขอ้างอิงการจองมาแสดงเพิ่ม
+  const bookingIds = payouts.flatMap((payout) => payout.items.map((item) => item.bookingId));
+  const bookings = bookingIds.length
+    ? await prisma.booking.findMany({
+        where: { id: { in: bookingIds } },
+        select: { id: true, ref: true, status: true, checkOut: true, totalPrice: true },
+      })
+    : [];
+  const bookingById = new Map(bookings.map((booking) => [booking.id, booking]));
+
+  return payouts.map((payout) => ({
+    ...payout,
+    host: {
+      ...payout.host,
+      payoutAccount: payout.host.payoutAccount
+        ? {
+            ...payout.host.payoutAccount,
+            accountNumberMasked: maskAccount(payout.host.payoutAccount.accountNumber),
+            stripeReady: Boolean(payout.host.payoutAccount.stripeAccountId),
+          }
+        : null,
+    },
+    items: payout.items.map((item) => ({
+      ...item,
+      booking: bookingById.get(item.bookingId) ?? null,
+    })),
+  }));
 }
 
 /**
@@ -329,6 +376,19 @@ export async function sendPayoutService(payoutId: string) {
   }
 
   const accountId = payout.host.payoutAccount?.stripeAccountId ?? null;
+
+  // โหมด Stripe จริง: ต้องมีบัญชีที่ผ่านการตรวจและเชื่อม Connect ก่อน
+  if (stripeEnabled()) {
+    if (!payout.host.payoutAccount) {
+      throw new Error("เจ้าของยังไม่ได้บันทึกบัญชีรับเงิน");
+    }
+    if (payout.host.payoutAccount.status !== "VERIFIED") {
+      throw new Error("บัญชีรับเงินของเจ้าของยังไม่ผ่านการตรวจ");
+    }
+    if (!accountId) {
+      throw new Error("เจ้าของยังไม่ได้เชื่อมบัญชี Stripe Connect");
+    }
+  }
 
   const result = await transferToHost(
     payout.amount,

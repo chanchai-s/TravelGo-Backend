@@ -6,7 +6,9 @@ import { notifyHost } from "./mailer";
 
 // ลิสต์ประกาศตามสถานะ + แบ่งหน้า (คิวตรวจของแอดมิน)
 export async function listStaysForReview(status: string, page: number, size: number) {
-  const where = status === "ALL" ? {} : { status: status as any };
+  // front ใช้ชื่อคิวว่า PENDING_REVIEW แต่ในฐานข้อมูลสถานะรอตรวจคือ PENDING
+  const normalized = status === "PENDING_REVIEW" ? "PENDING" : status;
+  const where = normalized === "ALL" ? {} : { status: normalized as any };
   const skip = (page - 1) * size;
 
   const [items, total] = await Promise.all([
@@ -37,19 +39,25 @@ export async function listStaysForReview(status: string, page: number, size: num
 
 // ดูประกาศเต็มก่อนตัดสินใจ (ร่างก็อ่านได้ ไม่ต้อง PUBLISHED)
 export async function getStayForReview(stayId: string) {
-  return await prisma.stay.findUnique({
+  const stay = await prisma.stay.findUnique({
     where: { id: stayId },
     include: {
       photos: true,
       roomTypes: { include: { beds: true } },
       amenities: true,
-      policy: true,
+      policies: true,
       nearby: true,
       wholeProperty: true,
-      uniqueDetail: true,
+      uniqueDetails: true,
       host: { select: { id: true, userId: true, displayName: true, status: true, accountType: true, user: { select: { name: true, email: true } } } },
     },
   });
+  if (!stay) {
+    return null;
+  }
+  // front ใช้ชื่อ policy — relation ในฐานข้อมูลชื่อ policies
+  const { policies, ...rest } = stay;
+  return { ...rest, policy: policies };
 }
 
 // เงื่อนไขขั้นต่ำของประกาศ (ใช้ตอนอนุมัติ รวมถึงปุ่มอนุมัติทั้งหมด)

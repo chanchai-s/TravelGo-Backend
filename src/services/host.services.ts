@@ -279,13 +279,13 @@ export async function getPropertyByIdService(propertyId: string, userId: string,
       host: true,
       photos: true,
       amenities: true,
-      policy: true,
+      policies: true,
       nearby: true,
       roomTypes: {
         include: { beds: true, inventories: true }
       },
       wholeProperty: true,
-      uniqueDetail: true,
+      uniqueDetails: true,
     },
   });
 
@@ -293,19 +293,23 @@ export async function getPropertyByIdService(propertyId: string, userId: string,
     throw new Error('Property not found');
   }
 
+  // front ใช้ชื่อ policy — relation ในฐานข้อมูลชื่อ policies
+  const { policies, ...rest } = property;
+  const mapped = { ...rest, policy: policies };
+
   // ร่างที่ยังไม่มีเจ้าของ ต้องมี draftKey ที่ตรงกัน (ป้องกันคนอื่นแอบดู/แก้)
   if (!property.hostId) {
     if (!draftKey || draftKey !== property.draftKey) {
       throw new Error('Invalid draft key');
     }
-    return property;
+    return mapped;
   }
 
   if (property.host?.userId !== userId) {
     throw new Error('Not your property');
   }
 
-  return property;
+  return mapped;
 }
 
 /**

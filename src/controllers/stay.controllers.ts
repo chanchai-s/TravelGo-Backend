@@ -127,18 +127,20 @@ export const getStayById = async (req: Request, res: Response) => {
       include: {
         photos: true,
         amenities: true,
-        policy: true,
+        policies: true,
         nearby: true,
         roomTypes: { include: { beds: true } },
         wholeProperty: true,
-        uniqueDetail: true,
+        uniqueDetails: true,
       },
     });
 
     if (!stay) {
       return res.status(404).json({ success: false, message: "Stay not found" });
     }
-    return res.status(200).json({ success: true, data: stay });
+    // front ใช้ชื่อ policy — relation ในฐานข้อมูลชื่อ policies
+    const { policies, ...rest } = stay;
+    return res.status(200).json({ success: true, data: { ...rest, policy: policies } });
   } catch (error: any) {
     console.error("Error fetching stay:", error.message);
     return res.status(500).json({ success: false, message: "Failed to fetch stay" });
