@@ -802,7 +802,9 @@ async function finishJob(driverId: string, jobId: string, options: FinishOptions
   }
 
   const now = new Date();
-  const driverAlreadyHasCash = job.paymentTiming === "POSTPAY" && job.paymentMethod !== "CARD";
+  // POSTPAY ปกติต้องให้คนขับกดยืนยันรับเงินแยกอีกขั้น (collect-payment)
+  // ยกเว้นงานเก็บเงินปลายทาง (COD) ที่ยืนยันตอนส่งมอบแล้วว่าได้รับเงินจริง
+  const driverAlreadyHasCash = job.paymentTiming === "POSTPAY" && codAmount > 0 && codCollected;
 
   const updated = await prisma.$transaction(async (tx) => {
     if (job.parcel) {
@@ -911,25 +913,31 @@ export async function confirmDeliveryService(driverId: string, jobId: string, op
   return finishJob(driverId, jobId, options);
 }
 
-/** เน€เธเนเธเน€เธเธดเธเธเธฅเธฒเธขเธ—เธฒเธ/POSTPAY โ€” เธเธเธเธฑเธเธเธ”เธขเธทเธเธขเธฑเธเธงเนเธฒเนเธ”เนเธฃเธฑเธเน€เธเธดเธเนเธฅเนเธง */
+/** เก็บเงินปลายทาง/POSTPAY — คนขับยืนยันว่าได้รับเงินแล้ว */
 export async function collectPaymentService(driverId: string, jobId: string, input: any) {
   const job = await loadJob(jobId);
   if (job.driverId !== driverId) {
-    throw new Error("เนเธกเนเนเธเนเธเธเธเธฑเธเธเธญเธเธเธฒเธเธเธตเน");
+    throw new Error("ไม่ใช่คนขับของงานนี้");
   }
   if (job.paymentTiming !== "POSTPAY") {
-    throw new Error("เธเธฒเธเธเธตเนเธเนเธฒเธขเธฅเนเธงเธเธซเธเนเธฒเนเธฅเนเธง");
+    throw new Error("งานนี้จ่ายล่วงหน้าแล้ว");
   }
   if (job.paymentStatus === "PAID") {
-    throw new Error("เธเธฑเธเธ—เธถเธเธเธฒเธฃเธฃเธฑเธเน€เธเธดเธเนเธฅเนเธง");
+    throw new Error("บันทึกการรับเงินแล้ว");
+  }
+  if (job.status !== "COMPLETED") {
+    throw new Error("ต้องจบงานก่อนจึงจะยืนยันรับเงินได้");
   }
 
   const method = parsePaymentMethod(input?.method, job.paymentMethod as PaymentMethod);
+  if (!["CASH", "TRANSFER"].includes(method)) {
+    throw new Error("งานเก็บเงินปลายทางรับได้เฉพาะเงินสดหรือโอนเงิน");
+  }
   const now = new Date();
 
   const updated = await prisma.$transaction(async (tx) => {
     await tx.ridePayment.updateMany({
-      where: { jobId: job.id, status: "PENDING" as any },
+      where: { jobId: job.id, timing: "POSTPAY" as any, status: "PENDING" as any },
       data: { status: "PAID" as any, method: method as any, paidAt: now },
     });
     await tx.rideJob.update({
