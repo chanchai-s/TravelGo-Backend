@@ -10,7 +10,7 @@ import {
   listRideMessages,
   listRideSos,
   listRideTiers,
-  payRideJob,
+  createRideCheckoutSession,
   quoteRide,
   rateRideJob,
   sendRideMessage,
@@ -34,7 +34,7 @@ rideRouter.get("/rides/jobs", listMyRideJobs);
 rideRouter.post("/rides/jobs", createRideJob);
 rideRouter.get("/rides/jobs/:id", getRideJob);
 rideRouter.post("/rides/jobs/:id/cancel", cancelRideJob);
-rideRouter.post("/rides/jobs/:id/pay", payRideJob);
+rideRouter.post("/rides/jobs/:id/checkout", createRideCheckoutSession);
 rideRouter.post("/rides/jobs/:id/rate", rateRideJob);
 
 // แชท (rider + driver ใช้ร่วมกัน)

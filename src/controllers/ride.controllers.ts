@@ -10,9 +10,9 @@ import {
   createRideJobService,
   getRideJobService,
   listRiderJobsService,
-  payRideJobService,
   rateRideJobService,
 } from "../services/rideJob.services";
+import { createRideCheckout } from "../services/ridePayment.services";
 import { listJobMessagesService, sendJobMessageService } from "../services/rideChat.services";
 import { createSosService, listJobSosService } from "../services/rideSos.services";
 import { fail, listOptions, paramOf } from "../lib/rideHttp";
@@ -105,10 +105,14 @@ export async function cancelRideJob(req: Request, res: Response) {
   }
 }
 
-export async function payRideJob(req: Request, res: Response) {
+export async function createRideCheckoutSession(req: Request, res: Response) {
   try {
-    const data = await payRideJobService(paramOf(req.params.id), req.user?.id ?? "", req.body ?? {});
-    return res.status(200).json({ success: true, message: "ชำระเงินสำเร็จ", data });
+    const data = await createRideCheckout(
+      req.user?.id ?? "",
+      paramOf(req.params.id),
+      req.body?.locale,
+    );
+    return res.status(200).json({ success: true, data });
   } catch (error: any) {
     return fail(res, error);
   }

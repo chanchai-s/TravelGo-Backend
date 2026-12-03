@@ -9,7 +9,8 @@ import {
   listStayReviewsService,
 } from "../services/booking.services";
 import { availabilityForStay, availabilityCalendar } from "../lib/availability";
-import { createStayDepositCheckout, handleStayPaymentWebhook } from "../services/stayPayment.services";
+import { createStayDepositCheckout } from "../services/stayPayment.services";
+import { handleStripeWebhook } from "../services/stripeWebhook.services";
 
 // ---------- การจอง ----------
 
@@ -180,7 +181,7 @@ export async function stripeWebhook(req: Request, res: Response) {
     return res.status(400).json({ message: "ไม่พบ Stripe signature" });
   }
   try {
-    const result = await handleStayPaymentWebhook(req.body as Buffer, signature);
+    const result = await handleStripeWebhook(req.body as Buffer, signature);
     return res.status(200).json(result);
   } catch (error: any) {
     console.error("[stripe webhook]", error.message);

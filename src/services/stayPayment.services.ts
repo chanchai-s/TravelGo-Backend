@@ -1,18 +1,14 @@
 import prisma from "../lib/prismaClient";
 import { getStripe } from "../lib/stripe";
+import {
+  frontUrl,
+  normalizeLocale,
+  type PaymentLocale,
+} from "../lib/stripeEventLog";
+import type Stripe from "stripe";
 import { createEarningForBooking } from "./earning.services";
 
-// ภาษาที่รองรับใน URL ปลายทางหลังจ่ายเงิน (ต้องตรงกับ locale ที่ front ใช้)
-export type PaymentLocale = "en" | "th";
-
-function normalizeLocale(value: unknown): PaymentLocale {
-  const text = String(value ?? "").trim().toLowerCase();
-  return text.startsWith("en") ? "en" : "th";
-}
-
-function frontUrl(): string {
-  return (process.env.FRONT_URL ?? "http://localhost:3000").replace(/\/+$/, "");
-}
+export type { PaymentLocale };
 
 export async function createStayDepositCheckout(
   userId: string,
@@ -101,50 +97,10 @@ export async function createStayDepositCheckout(
 }
 
 /**
- * กัน webhook ซ้ำด้วย event.id — เก็บใน PlatformSetting (ไม่ต้องเพิ่มตาราง/แก้ schema)
- * ถ้าเคยประมวลผลแล้วจะคืน true เพื่อข้ามงานที่ไม่ควรทำซ้ำ
+ * จัดการ event ของ Stripe ที่เกี่ยวกับการจ่ายเงินมัดจำที่พัก
+ * (ผู้เรียกต้อง construct event และกัน event ซ้ำมาแล้ว)
  */
-async function alreadyProcessed(eventId: string): Promise<boolean> {
-  const key = `stripe_event:${eventId}`;
-  const found = await prisma.platformSetting.findUnique({ where: { key } });
-  return found !== null;
-}
-
-async function markProcessed(eventId: string, eventType: string): Promise<void> {
-  const key = `stripe_event:${eventId}`;
-  await prisma.platformSetting
-    .create({ data: { key, value: eventType } })
-    .catch(() => {
-      // มีอยู่แล้ว (ส่งซ้ำพร้อมกัน) — ถือว่าจบ
-    });
-
-  // ล้าง event เก่าเป็นครั้งคราว ไม่ให้ตารางโตไม่มีที่สิ้นสุด
-  if (Math.random() < 0.05) {
-    await prisma.platformSetting
-      .deleteMany({
-        where: {
-          key: { startsWith: "stripe_event:" },
-          updatedAt: { lt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) },
-        },
-      })
-      .catch(() => {});
-  }
-}
-
-export async function handleStayPaymentWebhook(rawBody: Buffer, signature: string) {
-  const stripe = getStripe();
-  if (!stripe) throw new Error("ยังไม่ได้ตั้งค่า STRIPE_SECRET_KEY");
-
-  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
-  if (!webhookSecret) throw new Error("ยังไม่ได้ตั้งค่า STRIPE_WEBHOOK_SECRET");
-
-  const event = await stripe.webhooks.constructEventAsync(rawBody, signature, webhookSecret);
-
-  // event เดิมที่ Stripe ส่งซ้ำ → ไม่ต้องทำอะไรอีก
-  if (await alreadyProcessed(event.id)) {
-    return { received: true, duplicate: true };
-  }
-
+export async function handleStayPaymentEvent(event: Stripe.Event) {
   if (
     event.type === "checkout.session.completed" ||
     event.type === "checkout.session.async_payment_succeeded"
@@ -246,7 +202,4 @@ export async function handleStayPaymentWebhook(rawBody: Buffer, signature: strin
       });
     }
   }
-
-  await markProcessed(event.id, event.type);
-  return { received: true };
 }
