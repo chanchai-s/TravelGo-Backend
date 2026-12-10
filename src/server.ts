@@ -4,6 +4,8 @@ import "dotenv/config";
 import cors from "cors";
 import path from "node:path";
 import http from "node:http";
+import { randomUUID } from "node:crypto";
+import prisma from "./lib/prismaClient";
 import authRoutes from "./routes/auth.routes";
 import googleRoutes from "./routes/google.routes";
 import rabitRoutes from "./routes/rabit.routes"; 
@@ -34,13 +36,66 @@ import { startRideExpiry } from "./jobs/rideExpiry";
 import { startBookingCleanup } from "./jobs/bookingCleanup";
 
 const app = express();
-const PORT = Number(process.env.PORT || 3000);
+const PORT = Number(process.env.PORT || 4000);
+const isProd = process.env.NODE_ENV === "production";
 
-app.use(cors({
-  origin: ["http://localhost:5173", "http://localhost:3000", "http://localhost:3001"],
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
-  credentials: true,
-}));
+// อยู่หลัง reverse proxy (Railway/Render/Nginx) ต้องเชื่อ X-Forwarded-For 1 ชั้น
+// เพื่อให้ rate limit / log ได้ IP จริง และไม่เปิดช่องให้ปลอม IP
+app.set("trust proxy", 1);
+
+// origin ที่อนุญาต อ่านจาก env เพื่อใช้ได้ทั้ง dev และ production
+function allowedOrigins(): string[] {
+  const list = (process.env.CORS_ORIGINS ?? "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter((value) => value !== "");
+
+  if (process.env.FRONT_URL) {
+    list.push(process.env.FRONT_URL.trim());
+  }
+
+  if (!isProd) {
+    list.push("http://localhost:3000", "http://localhost:3001", "http://localhost:5173");
+  }
+
+  return Array.from(new Set(list));
+}
+
+const CORS_ORIGINS = allowedOrigins();
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      // ไม่มี Origin = การเรียกจาก server/curl/mobile app → ปล่อยผ่าน
+      if (!origin) {
+        callback(null, true);
+        return;
+      }
+      callback(null, CORS_ORIGINS.includes(origin));
+    },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    credentials: true,
+  }),
+);
+
+// health check สำหรับ load balancer / uptime monitor
+app.get("/health", (_req, res) => {
+  res.json({
+    status: "ok",
+    uptime: Math.round(process.uptime()),
+    timestamp: new Date().toISOString(),
+  });
+});
+
+// readiness = ต่อฐานข้อมูลได้จริง
+app.get("/health/ready", async (_req, res) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+    res.json({ status: "ready", db: "up" });
+  } catch {
+    res.status(503).json({ status: "unavailable", db: "down" });
+  }
+});
 
 app.use("/bookings/stripe/webhook", express.raw({ type: "application/json" }));
 app.use(express.json());
@@ -74,16 +129,31 @@ app.use('/admin', adminRideRoutes);
 app.use('/commerce', commerceRoutes);
 
 // ตอบ error เป็น JSON เสมอ เพื่อให้ front อ่าน message ไปแสดงได้ (เดิม Express ตอบเป็น HTML)
-app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
+app.use((err: any, req: Request, res: Response, _next: NextFunction) => {
   const status = Number(err?.status ?? err?.statusCode ?? 500);
-  const fallback = status >= 500 ? "เกิดข้อผิดพลาดภายในระบบ" : "คำขอไม่ถูกต้อง";
-  const message = String(err?.message ?? fallback) || fallback;
+  const requestId = randomUUID();
 
+  res.setHeader("x-request-id", requestId);
+
+  // 5xx = ความผิดฝั่งเรา ห้ามส่งรายละเอียดภายใน (SQL/stack) ออกไปให้ client
   if (status >= 500) {
-    console.error("[server]", err);
+    console.error(`[server][${requestId}]`, err);
+    res.status(status).json({
+      success: false,
+      message: "เกิดข้อผิดพลาดภายในระบบ กรุณาลองใหม่อีกครั้ง",
+      requestId,
+    });
+    return;
   }
 
-  res.status(status).json({ success: false, message });
+  const fallback = "คำขอไม่ถูกต้อง";
+  const message = String(err?.message ?? fallback) || fallback;
+  res.status(status).json({ success: false, message, requestId });
+});
+
+// path ที่ไม่มีอยู่จริงให้ตอบ JSON ไม่ใช่ HTML
+app.use((_req: Request, res: Response) => {
+  res.status(404).json({ success: false, message: "ไม่พบเส้นทางที่ร้องขอ" });
 });
 
 startDraftCleanup();

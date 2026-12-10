@@ -15,13 +15,20 @@ export interface FlightResponse {
 }
 
 export async function searchDestination(query: string) {
+  const apiKey = process.env.RAPIDAPI_KEY;
+  const apiHost = process.env.RAPIDAPI_HOST ?? "booking-com15.p.rapidapi.com";
+
+  if (!apiKey) {
+    throw new Error("ยังไม่ได้ตั้งค่า RAPIDAPI_KEY ใน environment");
+  }
+
   const options = {
     method: 'GET',
-    url: 'https://booking-com15.p.rapidapi.com/api/v1/flights/searchDestination',
+    url: `https://${apiHost}/api/v1/flights/searchDestination`,
     params: { query: query },
     headers: {
-      'x-rapidapi-key': 'd3137d4345msh110fbcb51e3c0c5p1861e6jsne0393e4a1671',
-      'x-rapidapi-host': 'booking-com15.p.rapidapi.com'
+      'x-rapidapi-key': apiKey,
+      'x-rapidapi-host': apiHost
     }
   };
 
