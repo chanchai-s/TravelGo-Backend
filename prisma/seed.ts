@@ -46,6 +46,71 @@ const IMAGES = [
   "https://lh3.googleusercontent.com/aida-public/AB6AXuBXxLcPg2UuN9vQ6UsOreSX7tH1xsoleKLSEpE_U_P2Abz46zhQOIOCrwssIktyGQ0LAkSNHQE0KCmvmx6PlPgKzKLR8UpxRwfugi0TcjAvgchb9zAiNPh1ht6lqGGImGDKnm7i_tcpy5-amshXkF0-7wSDNXopapKF6PA8wfok-pJ8qQE4J-aBfKv7wXYiM9UuebuuhPPltm8fr-To7TKggAXtQ9oygrvnSNuO0HxKogZvvRfURVUbJA",
 ];
 
+// คูปองสาธารณะที่ผู้ใช้ทั่วไปเก็บได้ (หน้า /promotions)
+// หมายเหตุ: ใช้ category ให้ตรงกับ chip ในหน้าเว็บ (STAYS / FLIGHTS / ACTIVITIES / TRANSPORT)
+const PUBLIC_VOUCHERS = [
+  {
+    code: "WANDERSTAY20",
+    title: "ที่พักสุดชิล ลด 20%",
+    type: "PERCENT",
+    value: 20,
+    minSpend: 1500,
+    maxDiscount: 800,
+    category: "STAYS",
+    condition: "ส่วนลดสูงสุด ฿800 • ยอดขั้นต่ำ ฿1,500",
+    days: 90,
+    usageLimit: 500,
+  },
+  {
+    code: "ESCAPE500",
+    title: "รีสอร์ทและที่พัก ลดทันที ฿500",
+    type: "FIXED",
+    value: 500,
+    minSpend: 4000,
+    maxDiscount: null,
+    category: "STAYS",
+    condition: "ยอดขั้นต่ำ ฿4,000 • ใช้ได้ทุกที่พัก",
+    days: 60,
+    usageLimit: 200,
+  },
+  {
+    code: "FLYNOW300",
+    title: "ตั๋วเครื่องบิน ลด ฿300",
+    type: "FIXED",
+    value: 300,
+    minSpend: 2500,
+    maxDiscount: null,
+    category: "FLIGHTS",
+    condition: "ยอดขั้นต่ำ ฿2,500 • สายการบินในประเทศ",
+    days: 45,
+    usageLimit: 300,
+  },
+  {
+    code: "TOUR15",
+    title: "กิจกรรมและทัวร์ ลด 15%",
+    type: "PERCENT",
+    value: 15,
+    minSpend: 0,
+    maxDiscount: 600,
+    category: "ACTIVITIES",
+    condition: "ไม่มีขั้นต่ำ • ลดสูงสุด ฿600",
+    days: 75,
+    usageLimit: 400,
+  },
+  {
+    code: "ROADTRIP10",
+    title: "รถเช่าและเดินทาง ลด 10%",
+    type: "PERCENT",
+    value: 10,
+    minSpend: 800,
+    maxDiscount: 400,
+    category: "TRANSPORT",
+    condition: "ยอดขั้นต่ำ ฿800 • ลดสูงสุด ฿400",
+    days: 120,
+    usageLimit: 250,
+  },
+];
+
 type RideTierSeed = {
   code: string;
   name: string;
@@ -287,6 +352,33 @@ async function main() {
     });
   }
 
+  for (const voucher of PUBLIC_VOUCHERS) {
+    const { days, ...fields } = voucher;
+    const expiresAt = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
+    await prisma.voucher.upsert({
+      where: { code: voucher.code },
+      create: {
+        ...fields,
+        scope: "ALL",
+        restricted: false,
+        status: "APPROVED",
+        expiresAt,
+      },
+      // ไม่แตะ usedCount/status เดิม เพื่อไม่ให้ seed ทับการใช้งานจริง
+      update: {
+        title: fields.title,
+        type: fields.type,
+        value: fields.value,
+        minSpend: fields.minSpend,
+        maxDiscount: fields.maxDiscount,
+        category: fields.category,
+        condition: fields.condition,
+        usageLimit: fields.usageLimit,
+        expiresAt,
+      },
+    });
+  }
+
   const counts = {
     categories: await prisma.vehicleCategory.count(),
     partners: await prisma.vehiclePartner.count(),
@@ -294,6 +386,7 @@ async function main() {
     vehicles: await prisma.vehicle.count(),
     settings: await prisma.platformSetting.count(),
     rideTiers: await prisma.rideTier.count(),
+    vouchers: await prisma.voucher.count(),
   };
 
   console.log("Seed completed:", counts);

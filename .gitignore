@@ -1,12 +1,18 @@
 # dependencies
 /node_modules
 
-# next.js
-/.next/
-/out/
+# build output
+/dist/
+*.log
+/dev-run.log
+/dev-verify.log
+
+# uploaded files (เก็บนอก repo)
+/uploads/
 
 # env files (ห้าม commit คีย์จริง)
 /.env*
+!/.env.example
 
 # typescript
 *.tsbuildinfo

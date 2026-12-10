@@ -25,6 +25,7 @@ import rideRoutes from "./routes/ride.routes";
 import driverRoutes from "./routes/driver.routes";
 import adminRideRoutes from "./routes/adminRide.routes";
 import savedAddressRoutes from "./routes/savedAddress.routes";
+import commerceRoutes from "./routes/commerce.routes";
 import { initRideSocket } from "./lib/rideRealtime";
 import { ensureUploadDir } from "./lib/upload";
 import { startDraftCleanup } from "./jobs/draftCleanup";
@@ -70,6 +71,7 @@ app.use('/', rideRoutes);
 app.use('/driver', driverRoutes);
 app.use('/saved-addresses', savedAddressRoutes);
 app.use('/admin', adminRideRoutes);
+app.use('/commerce', commerceRoutes);
 
 // ตอบ error เป็น JSON เสมอ เพื่อให้ front อ่าน message ไปแสดงได้ (เดิม Express ตอบเป็น HTML)
 app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {

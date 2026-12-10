@@ -6,6 +6,54 @@ export const adminListVouchers = async (req: Request, res: Response) => {
   return res.status(200).json({ success: true, data });
 };
 
+/**
+ * GET /vouchers — รายการคูปองสาธารณะที่ผู้ใช้ทั่วไปเก็บได้
+ * เงื่อนไข: อนุมัติแล้ว, ไม่ใช่คูปองเฉพาะบุคคล, ยังไม่หมดอายุ, โควต้ายังเหลือ
+ */
+export const listPublicVouchers = async (req: Request, res: Response) => {
+  try {
+    const category = String(req.query.category ?? "").trim().toUpperCase();
+    const now = new Date();
+
+    const rows = await prisma.voucher.findMany({
+      where: {
+        status: "APPROVED",
+        restricted: false,
+        ...(category !== "" ? { category } : {}),
+        OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
+      },
+      orderBy: { createdAt: "desc" },
+      select: {
+        id: true,
+        code: true,
+        title: true,
+        type: true,
+        value: true,
+        minSpend: true,
+        maxDiscount: true,
+        category: true,
+        condition: true,
+        scope: true,
+        expiresAt: true,
+        usageLimit: true,
+        usedCount: true,
+      },
+    });
+
+    const data = rows
+      .filter((v) => v.usageLimit === 0 || v.usedCount < v.usageLimit)
+      .map(({ usageLimit, usedCount, ...rest }) => ({
+        ...rest,
+        remaining: usageLimit === 0 ? null : usageLimit - usedCount,
+      }));
+
+    return res.status(200).json({ success: true, data });
+  } catch (error: any) {
+    console.error("[vouchers] listPublicVouchers:", error?.message);
+    return res.status(500).json({ success: false, message: "โหลดรายการคูปองไม่สำเร็จ" });
+  }
+};
+
 export const adminCreateVoucher = async (req: Request, res: Response) => {
   try {
     const { code, title, type, value, minSpend, maxDiscount, category, condition, scope, stayId, hostId, restricted, tier, usageLimit, expiresAt, userIds } = req.body;
@@ -45,7 +93,8 @@ export const validateVoucher = async (req: Request, res: Response) => {
     if (v.status !== "APPROVED") return res.status(400).json({ success: false, message: "คูปองยังไม่ได้รับการอนุมัติ" });
     if (v.expiresAt && v.expiresAt < new Date()) return res.status(400).json({ success: false, message: "หมดอายุ" });
     if (v.usageLimit > 0 && v.usedCount >= v.usageLimit) return res.status(400).json({ success: false, message: "ใช้ครบแล้ว" });
-    if (v.minSpend > 0 && (amount || 0) < v.minSpend) return res.status(400).json({ success: false, message: "ยอดไม่ถึงขั้นต่ำ" });
+    // ตรวจยอดขั้นต่ำเฉพาะตอนที่ส่งยอดมา (หน้า promo code แค่เช็กว่าโค้ดใช้ได้หรือไม่)
+    if (v.minSpend > 0 && typeof amount === "number" && amount < v.minSpend) return res.status(400).json({ success: false, message: "ยอดไม่ถึงขั้นต่ำ" });
     if (v.scope === "STAY" && v.stayId && v.stayId !== stayId) return res.status(400).json({ success: false, message: "ไม่ใช่ที่พักนี้" });
     if (v.restricted && userId) {
       const a = await prisma.voucherAssignment.findUnique({ where: { voucherId_userId: { voucherId: v.id, userId } } });
@@ -67,14 +116,39 @@ export const claimVoucher = async (req: Request, res: Response) => {
   const userId = (req as any).user?.id;
   if (!userId) return res.status(401).json({ success: false, message: "Login required" });
   const { code } = req.body;
-  const v = await prisma.voucher.findUnique({ where: { code } });
-  if (!v) return res.status(404).json({ success: false, message: "ไม่พบคูปอง" });
-  if (v.restricted) {
-    const a = await prisma.voucherAssignment.findUnique({ where: { voucherId_userId: { voucherId: v.id, userId } } });
-    if (!a) return res.status(403).json({ success: false, message: "คูปองนี้ไม่ได้สำหรับคุณ" });
+  if (typeof code !== "string" || code.trim() === "") {
+    return res.status(400).json({ success: false, message: "กรุณาระบุโค้ดคูปอง" });
   }
-  await prisma.voucherWallet.create({ data: { userId, voucherId: v.id } }).catch(() => {});
-  return res.status(200).json({ success: true, data: v });
+  try {
+    const raw = code.trim();
+    const v =
+      (await prisma.voucher.findUnique({ where: { code: raw } })) ??
+      (raw !== raw.toUpperCase()
+        ? await prisma.voucher.findUnique({ where: { code: raw.toUpperCase() } })
+        : null);
+    if (!v) return res.status(404).json({ success: false, message: "ไม่พบคูปอง" });
+    if (v.status !== "APPROVED") return res.status(400).json({ success: false, message: "คูปองยังไม่เปิดให้เก็บ" });
+    if (v.expiresAt && v.expiresAt < new Date()) return res.status(400).json({ success: false, message: "คูปองหมดอายุแล้ว" });
+    if (v.usageLimit > 0 && v.usedCount >= v.usageLimit) return res.status(400).json({ success: false, message: "คูปองถูกรับครบแล้ว" });
+    if (v.restricted) {
+      const a = await prisma.voucherAssignment.findUnique({ where: { voucherId_userId: { voucherId: v.id, userId } } });
+      if (!a) return res.status(403).json({ success: false, message: "คูปองนี้ไม่ได้สำหรับคุณ" });
+    }
+
+    // เก็บซ้ำ = ไม่สร้างซ้ำ แค่บอกว่าเก็บไว้แล้ว
+    const existing = await prisma.voucherWallet.findUnique({
+      where: { userId_voucherId: { userId, voucherId: v.id } },
+    });
+    if (existing) {
+      return res.status(200).json({ success: true, data: v, alreadyClaimed: true });
+    }
+
+    await prisma.voucherWallet.create({ data: { userId, voucherId: v.id } });
+    return res.status(200).json({ success: true, data: v, alreadyClaimed: false });
+  } catch (error: any) {
+    console.error("[vouchers] claimVoucher:", error?.message);
+    return res.status(500).json({ success: false, message: "เก็บคูปองไม่สำเร็จ" });
+  }
 };
 
 export const hostCreateVoucher = async (req: Request, res: Response) => {
