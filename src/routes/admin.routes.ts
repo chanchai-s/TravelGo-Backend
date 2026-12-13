@@ -30,6 +30,13 @@ import {
   listVehiclesForReview,
   rejectVehicle,
 } from "../controllers/partnerVehicle.controllers";
+import {
+  listPostsForModeration,
+  listReports,
+  resolveReport,
+  setCommentStatus,
+  setPostStatus,
+} from "../controllers/moderation.controllers";
 
 const adminRouter = Router();
 
@@ -66,5 +73,12 @@ adminRouter.get("/payouts", listPayouts);
 adminRouter.post("/payouts/:id/send", sendPayout);
 adminRouter.post("/payouts/:id/reject", rejectPayoutRequest);
 adminRouter.post("/hosts/:id/stripe-account", saveStripeAccount);
+
+// UGC moderation
+adminRouter.get("/reports", listReports);
+adminRouter.post("/reports/:id/resolve", resolveReport);
+adminRouter.get("/posts", listPostsForModeration);
+adminRouter.post("/posts/:id/status", setPostStatus);
+adminRouter.post("/comments/:id/status", setCommentStatus);
 
 export default adminRouter;

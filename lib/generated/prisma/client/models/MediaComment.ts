@@ -29,6 +29,7 @@ export type MediaCommentMinAggregateOutputType = {
   postId: string | null
   userId: string | null
   text: string | null
+  status: string | null
   createdAt: Date | null
 }
 
@@ -37,6 +38,7 @@ export type MediaCommentMaxAggregateOutputType = {
   postId: string | null
   userId: string | null
   text: string | null
+  status: string | null
   createdAt: Date | null
 }
 
@@ -45,6 +47,7 @@ export type MediaCommentCountAggregateOutputType = {
   postId: number
   userId: number
   text: number
+  status: number
   createdAt: number
   _all: number
 }
@@ -55,6 +58,7 @@ export type MediaCommentMinAggregateInputType = {
   postId?: true
   userId?: true
   text?: true
+  status?: true
   createdAt?: true
 }
 
@@ -63,6 +67,7 @@ export type MediaCommentMaxAggregateInputType = {
   postId?: true
   userId?: true
   text?: true
+  status?: true
   createdAt?: true
 }
 
@@ -71,6 +76,7 @@ export type MediaCommentCountAggregateInputType = {
   postId?: true
   userId?: true
   text?: true
+  status?: true
   createdAt?: true
   _all?: true
 }
@@ -152,6 +158,7 @@ export type MediaCommentGroupByOutputType = {
   postId: string
   userId: string
   text: string
+  status: string
   createdAt: Date
   _count: MediaCommentCountAggregateOutputType | null
   _min: MediaCommentMinAggregateOutputType | null
@@ -181,6 +188,7 @@ export type MediaCommentWhereInput = {
   postId?: Prisma.StringFilter<"MediaComment"> | string
   userId?: Prisma.StringFilter<"MediaComment"> | string
   text?: Prisma.StringFilter<"MediaComment"> | string
+  status?: Prisma.StringFilter<"MediaComment"> | string
   createdAt?: Prisma.DateTimeFilter<"MediaComment"> | Date | string
   post?: Prisma.XOR<Prisma.UserPostScalarRelationFilter, Prisma.UserPostWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -191,6 +199,7 @@ export type MediaCommentOrderByWithRelationInput = {
   postId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   text?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   post?: Prisma.UserPostOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
@@ -205,6 +214,7 @@ export type MediaCommentWhereUniqueInput = Prisma.AtLeast<{
   postId?: Prisma.StringFilter<"MediaComment"> | string
   userId?: Prisma.StringFilter<"MediaComment"> | string
   text?: Prisma.StringFilter<"MediaComment"> | string
+  status?: Prisma.StringFilter<"MediaComment"> | string
   createdAt?: Prisma.DateTimeFilter<"MediaComment"> | Date | string
   post?: Prisma.XOR<Prisma.UserPostScalarRelationFilter, Prisma.UserPostWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -215,6 +225,7 @@ export type MediaCommentOrderByWithAggregationInput = {
   postId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   text?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.MediaCommentCountOrderByAggregateInput
   _max?: Prisma.MediaCommentMaxOrderByAggregateInput
@@ -229,12 +240,14 @@ export type MediaCommentScalarWhereWithAggregatesInput = {
   postId?: Prisma.StringWithAggregatesFilter<"MediaComment"> | string
   userId?: Prisma.StringWithAggregatesFilter<"MediaComment"> | string
   text?: Prisma.StringWithAggregatesFilter<"MediaComment"> | string
+  status?: Prisma.StringWithAggregatesFilter<"MediaComment"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"MediaComment"> | Date | string
 }
 
 export type MediaCommentCreateInput = {
   id?: string
   text: string
+  status?: string
   createdAt?: Date | string
   post: Prisma.UserPostCreateNestedOneWithoutCommentsInput
   user: Prisma.UserCreateNestedOneWithoutMediaCommentsInput
@@ -245,12 +258,14 @@ export type MediaCommentUncheckedCreateInput = {
   postId: string
   userId: string
   text: string
+  status?: string
   createdAt?: Date | string
 }
 
 export type MediaCommentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   post?: Prisma.UserPostUpdateOneRequiredWithoutCommentsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutMediaCommentsNestedInput
@@ -261,6 +276,7 @@ export type MediaCommentUncheckedUpdateInput = {
   postId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -269,12 +285,14 @@ export type MediaCommentCreateManyInput = {
   postId: string
   userId: string
   text: string
+  status?: string
   createdAt?: Date | string
 }
 
 export type MediaCommentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -283,6 +301,7 @@ export type MediaCommentUncheckedUpdateManyInput = {
   postId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -307,6 +326,7 @@ export type MediaCommentCountOrderByAggregateInput = {
   postId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   text?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -315,6 +335,7 @@ export type MediaCommentMaxOrderByAggregateInput = {
   postId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   text?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -323,6 +344,7 @@ export type MediaCommentMinOrderByAggregateInput = {
   postId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   text?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -413,6 +435,7 @@ export type MediaCommentUncheckedUpdateManyWithoutPostNestedInput = {
 export type MediaCommentCreateWithoutUserInput = {
   id?: string
   text: string
+  status?: string
   createdAt?: Date | string
   post: Prisma.UserPostCreateNestedOneWithoutCommentsInput
 }
@@ -421,6 +444,7 @@ export type MediaCommentUncheckedCreateWithoutUserInput = {
   id?: string
   postId: string
   text: string
+  status?: string
   createdAt?: Date | string
 }
 
@@ -458,12 +482,14 @@ export type MediaCommentScalarWhereInput = {
   postId?: Prisma.StringFilter<"MediaComment"> | string
   userId?: Prisma.StringFilter<"MediaComment"> | string
   text?: Prisma.StringFilter<"MediaComment"> | string
+  status?: Prisma.StringFilter<"MediaComment"> | string
   createdAt?: Prisma.DateTimeFilter<"MediaComment"> | Date | string
 }
 
 export type MediaCommentCreateWithoutPostInput = {
   id?: string
   text: string
+  status?: string
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutMediaCommentsInput
 }
@@ -472,6 +498,7 @@ export type MediaCommentUncheckedCreateWithoutPostInput = {
   id?: string
   userId: string
   text: string
+  status?: string
   createdAt?: Date | string
 }
 
@@ -505,12 +532,14 @@ export type MediaCommentCreateManyUserInput = {
   id?: string
   postId: string
   text: string
+  status?: string
   createdAt?: Date | string
 }
 
 export type MediaCommentUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   post?: Prisma.UserPostUpdateOneRequiredWithoutCommentsNestedInput
 }
@@ -519,6 +548,7 @@ export type MediaCommentUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   postId?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -526,6 +556,7 @@ export type MediaCommentUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   postId?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -533,12 +564,14 @@ export type MediaCommentCreateManyPostInput = {
   id?: string
   userId: string
   text: string
+  status?: string
   createdAt?: Date | string
 }
 
 export type MediaCommentUpdateWithoutPostInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutMediaCommentsNestedInput
 }
@@ -547,6 +580,7 @@ export type MediaCommentUncheckedUpdateWithoutPostInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -554,6 +588,7 @@ export type MediaCommentUncheckedUpdateManyWithoutPostInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -564,6 +599,7 @@ export type MediaCommentSelect<ExtArgs extends runtime.Types.Extensions.Internal
   postId?: boolean
   userId?: boolean
   text?: boolean
+  status?: boolean
   createdAt?: boolean
   post?: boolean | Prisma.UserPostDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -576,10 +612,11 @@ export type MediaCommentSelectScalar = {
   postId?: boolean
   userId?: boolean
   text?: boolean
+  status?: boolean
   createdAt?: boolean
 }
 
-export type MediaCommentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "postId" | "userId" | "text" | "createdAt", ExtArgs["result"]["mediaComment"]>
+export type MediaCommentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "postId" | "userId" | "text" | "status" | "createdAt", ExtArgs["result"]["mediaComment"]>
 export type MediaCommentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   post?: boolean | Prisma.UserPostDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -596,6 +633,7 @@ export type $MediaCommentPayload<ExtArgs extends runtime.Types.Extensions.Intern
     postId: string
     userId: string
     text: string
+    status: string
     createdAt: Date
   }, ExtArgs["result"]["mediaComment"]>
   composites: {}
@@ -972,6 +1010,7 @@ export interface MediaCommentFieldRefs {
   readonly postId: Prisma.FieldRef<"MediaComment", 'String'>
   readonly userId: Prisma.FieldRef<"MediaComment", 'String'>
   readonly text: Prisma.FieldRef<"MediaComment", 'String'>
+  readonly status: Prisma.FieldRef<"MediaComment", 'String'>
   readonly createdAt: Prisma.FieldRef<"MediaComment", 'DateTime'>
 }
     

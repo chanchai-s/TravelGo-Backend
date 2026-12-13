@@ -118,7 +118,8 @@ export const ModelName = {
   DriverEarning: 'DriverEarning',
   RideRating: 'RideRating',
   RideMessage: 'RideMessage',
-  RideSosEvent: 'RideSosEvent'
+  RideSosEvent: 'RideSosEvent',
+  Report: 'Report'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -670,7 +671,12 @@ export const UserPostScalarFieldEnum = {
   userId: 'userId',
   caption: 'caption',
   mediaUrl: 'mediaUrl',
+  type: 'type',
   likes: 'likes',
+  commentCount: 'commentCount',
+  status: 'status',
+  stayId: 'stayId',
+  mediaId: 'mediaId',
   createdAt: 'createdAt'
 } as const
 
@@ -692,6 +698,7 @@ export const MediaCommentScalarFieldEnum = {
   postId: 'postId',
   userId: 'userId',
   text: 'text',
+  status: 'status',
   createdAt: 'createdAt'
 } as const
 
@@ -748,6 +755,12 @@ export const MediaScalarFieldEnum = {
   url: 'url',
   type: 'type',
   caption: 'caption',
+  publicId: 'publicId',
+  bytes: 'bytes',
+  width: 'width',
+  height: 'height',
+  duration: 'duration',
+  status: 'status',
   createdAt: 'createdAt'
 } as const
 
@@ -1210,6 +1223,22 @@ export const RideSosEventScalarFieldEnum = {
 export type RideSosEventScalarFieldEnum = (typeof RideSosEventScalarFieldEnum)[keyof typeof RideSosEventScalarFieldEnum]
 
 
+export const ReportScalarFieldEnum = {
+  id: 'id',
+  targetType: 'targetType',
+  targetId: 'targetId',
+  reporterId: 'reporterId',
+  reason: 'reason',
+  detail: 'detail',
+  status: 'status',
+  handledBy: 'handledBy',
+  handledAt: 'handledAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ReportScalarFieldEnum = (typeof ReportScalarFieldEnum)[keyof typeof ReportScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1661,7 +1690,11 @@ export const UserPostOrderByRelevanceFieldEnum = {
   id: 'id',
   userId: 'userId',
   caption: 'caption',
-  mediaUrl: 'mediaUrl'
+  mediaUrl: 'mediaUrl',
+  type: 'type',
+  status: 'status',
+  stayId: 'stayId',
+  mediaId: 'mediaId'
 } as const
 
 export type UserPostOrderByRelevanceFieldEnum = (typeof UserPostOrderByRelevanceFieldEnum)[keyof typeof UserPostOrderByRelevanceFieldEnum]
@@ -1680,7 +1713,8 @@ export const MediaCommentOrderByRelevanceFieldEnum = {
   id: 'id',
   postId: 'postId',
   userId: 'userId',
-  text: 'text'
+  text: 'text',
+  status: 'status'
 } as const
 
 export type MediaCommentOrderByRelevanceFieldEnum = (typeof MediaCommentOrderByRelevanceFieldEnum)[keyof typeof MediaCommentOrderByRelevanceFieldEnum]
@@ -1722,7 +1756,9 @@ export const MediaOrderByRelevanceFieldEnum = {
   userId: 'userId',
   url: 'url',
   type: 'type',
-  caption: 'caption'
+  caption: 'caption',
+  publicId: 'publicId',
+  status: 'status'
 } as const
 
 export type MediaOrderByRelevanceFieldEnum = (typeof MediaOrderByRelevanceFieldEnum)[keyof typeof MediaOrderByRelevanceFieldEnum]
@@ -2026,4 +2062,18 @@ export const RideSosEventOrderByRelevanceFieldEnum = {
 } as const
 
 export type RideSosEventOrderByRelevanceFieldEnum = (typeof RideSosEventOrderByRelevanceFieldEnum)[keyof typeof RideSosEventOrderByRelevanceFieldEnum]
+
+
+export const ReportOrderByRelevanceFieldEnum = {
+  id: 'id',
+  targetType: 'targetType',
+  targetId: 'targetId',
+  reporterId: 'reporterId',
+  reason: 'reason',
+  detail: 'detail',
+  status: 'status',
+  handledBy: 'handledBy'
+} as const
+
+export type ReportOrderByRelevanceFieldEnum = (typeof ReportOrderByRelevanceFieldEnum)[keyof typeof ReportOrderByRelevanceFieldEnum]
 

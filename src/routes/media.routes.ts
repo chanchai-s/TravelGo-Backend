@@ -1,21 +1,24 @@
 import express from "express";
-import { uploadMedia, getMediaFeed, toggleMediaLike, getMediaComments, addMediaComment } from "../controllers/media.controllers";
+import { uploadMedia, getMediaFeed, getMediaById } from "../controllers/media.controllers";
+import { togglePostLike, listPostComments, addPostComment } from "../controllers/posts.controllers";
 import { upload } from "../middleware/multer.middleware";
-import authCheck from "../middleware/error.middleware";
+import authCheck, { optionalAuth } from "../middleware/error.middleware";
+import { rateLimitFor } from "../middleware/rateLimit.middleware";
 
 const mediaRoutes = express.Router();
 
-// อัปโหลดวิดีโอ/รูปภาพ (ต้องล็อกอิน)
-mediaRoutes.post("/upload", authCheck, upload.single("file"), uploadMedia);
+// อัปโหลดรูป/วิดีโอ (ต้องล็อกอิน + จำกัดความถี่)
+mediaRoutes.post("/upload", authCheck, rateLimitFor("upload"), upload.single("file"), uploadMedia);
 
-// ดึงรายการวิดีโอทั้งหมด (สำหรับหน้า feed)
-mediaRoutes.get("/feed", getMediaFeed);
+// ฟีดรวม (โพสต์ที่เผยแพร่เท่านั้น)
+mediaRoutes.get("/feed", optionalAuth, getMediaFeed);
 
-mediaRoutes.post("/:id/like", authCheck, toggleMediaLike);
-mediaRoutes.get("/:id/comments", getMediaComments);
-mediaRoutes.post("/:id/comments", authCheck, addMediaComment);
+// like/comment ใช้ UserPost เป็นเจ้าของ — path เดิมยังคงใช้ได้
+mediaRoutes.post("/:id/like", authCheck, rateLimitFor("submit"), togglePostLike);
+mediaRoutes.get("/:id/comments", optionalAuth, listPostComments);
+mediaRoutes.post("/:id/comments", authCheck, rateLimitFor("submit"), addPostComment);
 
-// ดูวิดีโอเดี่ยว
-mediaRoutes.get("/:id", getMediaFeed);
+// ดูโพสต์เดี่ยว
+mediaRoutes.get("/:id", optionalAuth, getMediaById);
 
 export default mediaRoutes;

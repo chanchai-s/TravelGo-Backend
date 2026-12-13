@@ -135,7 +135,7 @@ model User {
   password  String?
   role      PlatformRole @default(USER)
   tier      String       @default("BRONZE")
-  avatarUrl String?
+  avatarUrl String?      @db.VarChar(512)
   createdAt DateTime     @default(now())
   updatedAt DateTime     @updatedAt
 
@@ -156,6 +156,7 @@ model User {
   voucherAssignments VoucherAssignment[]
   hostStaff          HostStaff[]         @relation("hostStaff")
   media              Media[]             @relation("media")
+  reports            Report[]            @relation("reporter")
 
   hostProfile    HostProfile?    @relation("hostProfile")
   driverProfile  DriverProfile?  @relation("driverProfile")
@@ -255,6 +256,7 @@ model Stay {
   reviews       Review[]
   inventories   RoomInventory[]
   nearbyPlaces  StayNearby[]          @relation("StayNearbyPlaces")
+  posts         UserPost[]            @relation("StayPosts")
 }
 
 model StayPhoto {
@@ -688,16 +690,27 @@ model TripPlanItem {
 }
 
 model UserPost {
-  id         String         @id @default(cuid())
-  userId     String
-  user       User           @relation(fields: [userId], references: [id])
-  caption    String?
-  mediaUrl   String?
-  likes      Int            @default(0)
-  comments   MediaComment[] @relation("mediaComments")
-  postLikes  UserPostLike[] @relation("postLikes")
-  mediaLikes MediaLike[]    @relation("mediaLikes")
-  createdAt  DateTime       @default(now())
+  id           String         @id @default(cuid())
+  userId       String
+  user         User           @relation(fields: [userId], references: [id])
+  caption      String?        @db.Text
+  mediaUrl     String?
+  type         String         @default("image")
+  likes        Int            @default(0)
+  commentCount Int            @default(0)
+  status       String         @default("PUBLISHED")
+  stayId       String?
+  stay         Stay?          @relation("StayPosts", fields: [stayId], references: [id], onDelete: SetNull)
+  mediaId      String?        @unique
+  media        Media?         @relation(fields: [mediaId], references: [id], onDelete: SetNull)
+  comments     MediaComment[] @relation("mediaComments")
+  postLikes    UserPostLike[] @relation("postLikes")
+  mediaLikes   MediaLike[]    @relation("mediaLikes")
+  createdAt    DateTime       @default(now())
+
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
+  @@index([stayId])
 }
 
 model MediaLike {
@@ -717,8 +730,11 @@ model MediaComment {
   post      UserPost @relation("mediaComments", fields: [postId], references: [id], onDelete: Cascade)
   userId    String
   user      User     @relation("mediaComments", fields: [userId], references: [id])
-  text      String
+  text      String   @db.Text
+  status    String   @default("PUBLISHED")
   createdAt DateTime @default(now())
+
+  @@index([postId, createdAt])
 }
 
 model UserPostLike {
@@ -765,10 +781,20 @@ model Media {
   id        String   @id @default(cuid())
   userId    String
   user      User     @relation("media", fields: [userId], references: [id])
-  url       String
+  url       String   @db.VarChar(1024)
   type      String
-  caption   String?
+  caption   String?  @db.Text
+  publicId  String?  @db.VarChar(255)
+  bytes     Int?
+  width     Int?
+  height    Int?
+  duration  Int?
+  status    String   @default("ACTIVE")
   createdAt DateTime @default(now())
+
+  post UserPost?
+
+  @@index([userId, createdAt])
 }
 
 // ---------------------------------------------------------------------------
@@ -1370,4 +1396,26 @@ model RideSosEvent {
   createdAt DateTime      @default(now())
 
   @@index([status, createdAt])
+}
+
+// ============================================================
+// UGC — รายงานเนื้อหา (โพสต์/คอมเมนต์)
+// ============================================================
+
+model Report {
+  id         String   @id @default(cuid())
+  targetType String // POST | COMMENT
+  targetId   String
+  reporterId String
+  reporter   User     @relation("reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  reason     String
+  detail     String?  @db.Text
+  status     String   @default("OPEN") // OPEN | RESOLVED | DISMISSED
+  handledBy  String?
+  handledAt  DateTime?
+  createdAt  DateTime @default(now())
+
+  @@unique([reporterId, targetType, targetId])
+  @@index([status, createdAt])
+  @@index([targetType, targetId])
 }

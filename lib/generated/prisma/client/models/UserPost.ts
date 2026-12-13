@@ -28,10 +28,12 @@ export type AggregateUserPost = {
 
 export type UserPostAvgAggregateOutputType = {
   likes: number | null
+  commentCount: number | null
 }
 
 export type UserPostSumAggregateOutputType = {
   likes: number | null
+  commentCount: number | null
 }
 
 export type UserPostMinAggregateOutputType = {
@@ -39,7 +41,12 @@ export type UserPostMinAggregateOutputType = {
   userId: string | null
   caption: string | null
   mediaUrl: string | null
+  type: string | null
   likes: number | null
+  commentCount: number | null
+  status: string | null
+  stayId: string | null
+  mediaId: string | null
   createdAt: Date | null
 }
 
@@ -48,7 +55,12 @@ export type UserPostMaxAggregateOutputType = {
   userId: string | null
   caption: string | null
   mediaUrl: string | null
+  type: string | null
   likes: number | null
+  commentCount: number | null
+  status: string | null
+  stayId: string | null
+  mediaId: string | null
   createdAt: Date | null
 }
 
@@ -57,7 +69,12 @@ export type UserPostCountAggregateOutputType = {
   userId: number
   caption: number
   mediaUrl: number
+  type: number
   likes: number
+  commentCount: number
+  status: number
+  stayId: number
+  mediaId: number
   createdAt: number
   _all: number
 }
@@ -65,10 +82,12 @@ export type UserPostCountAggregateOutputType = {
 
 export type UserPostAvgAggregateInputType = {
   likes?: true
+  commentCount?: true
 }
 
 export type UserPostSumAggregateInputType = {
   likes?: true
+  commentCount?: true
 }
 
 export type UserPostMinAggregateInputType = {
@@ -76,7 +95,12 @@ export type UserPostMinAggregateInputType = {
   userId?: true
   caption?: true
   mediaUrl?: true
+  type?: true
   likes?: true
+  commentCount?: true
+  status?: true
+  stayId?: true
+  mediaId?: true
   createdAt?: true
 }
 
@@ -85,7 +109,12 @@ export type UserPostMaxAggregateInputType = {
   userId?: true
   caption?: true
   mediaUrl?: true
+  type?: true
   likes?: true
+  commentCount?: true
+  status?: true
+  stayId?: true
+  mediaId?: true
   createdAt?: true
 }
 
@@ -94,7 +123,12 @@ export type UserPostCountAggregateInputType = {
   userId?: true
   caption?: true
   mediaUrl?: true
+  type?: true
   likes?: true
+  commentCount?: true
+  status?: true
+  stayId?: true
+  mediaId?: true
   createdAt?: true
   _all?: true
 }
@@ -190,7 +224,12 @@ export type UserPostGroupByOutputType = {
   userId: string
   caption: string | null
   mediaUrl: string | null
+  type: string
   likes: number
+  commentCount: number
+  status: string
+  stayId: string | null
+  mediaId: string | null
   createdAt: Date
   _count: UserPostCountAggregateOutputType | null
   _avg: UserPostAvgAggregateOutputType | null
@@ -222,9 +261,16 @@ export type UserPostWhereInput = {
   userId?: Prisma.StringFilter<"UserPost"> | string
   caption?: Prisma.StringNullableFilter<"UserPost"> | string | null
   mediaUrl?: Prisma.StringNullableFilter<"UserPost"> | string | null
+  type?: Prisma.StringFilter<"UserPost"> | string
   likes?: Prisma.IntFilter<"UserPost"> | number
+  commentCount?: Prisma.IntFilter<"UserPost"> | number
+  status?: Prisma.StringFilter<"UserPost"> | string
+  stayId?: Prisma.StringNullableFilter<"UserPost"> | string | null
+  mediaId?: Prisma.StringNullableFilter<"UserPost"> | string | null
   createdAt?: Prisma.DateTimeFilter<"UserPost"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  stay?: Prisma.XOR<Prisma.StayNullableScalarRelationFilter, Prisma.StayWhereInput> | null
+  media?: Prisma.XOR<Prisma.MediaNullableScalarRelationFilter, Prisma.MediaWhereInput> | null
   comments?: Prisma.MediaCommentListRelationFilter
   postLikes?: Prisma.UserPostLikeListRelationFilter
   mediaLikes?: Prisma.MediaLikeListRelationFilter
@@ -235,9 +281,16 @@ export type UserPostOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   caption?: Prisma.SortOrderInput | Prisma.SortOrder
   mediaUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  type?: Prisma.SortOrder
   likes?: Prisma.SortOrder
+  commentCount?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  stayId?: Prisma.SortOrderInput | Prisma.SortOrder
+  mediaId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  stay?: Prisma.StayOrderByWithRelationInput
+  media?: Prisma.MediaOrderByWithRelationInput
   comments?: Prisma.MediaCommentOrderByRelationAggregateInput
   postLikes?: Prisma.UserPostLikeOrderByRelationAggregateInput
   mediaLikes?: Prisma.MediaLikeOrderByRelationAggregateInput
@@ -246,26 +299,38 @@ export type UserPostOrderByWithRelationInput = {
 
 export type UserPostWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  mediaId?: string
   AND?: Prisma.UserPostWhereInput | Prisma.UserPostWhereInput[]
   OR?: Prisma.UserPostWhereInput[]
   NOT?: Prisma.UserPostWhereInput | Prisma.UserPostWhereInput[]
   userId?: Prisma.StringFilter<"UserPost"> | string
   caption?: Prisma.StringNullableFilter<"UserPost"> | string | null
   mediaUrl?: Prisma.StringNullableFilter<"UserPost"> | string | null
+  type?: Prisma.StringFilter<"UserPost"> | string
   likes?: Prisma.IntFilter<"UserPost"> | number
+  commentCount?: Prisma.IntFilter<"UserPost"> | number
+  status?: Prisma.StringFilter<"UserPost"> | string
+  stayId?: Prisma.StringNullableFilter<"UserPost"> | string | null
   createdAt?: Prisma.DateTimeFilter<"UserPost"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  stay?: Prisma.XOR<Prisma.StayNullableScalarRelationFilter, Prisma.StayWhereInput> | null
+  media?: Prisma.XOR<Prisma.MediaNullableScalarRelationFilter, Prisma.MediaWhereInput> | null
   comments?: Prisma.MediaCommentListRelationFilter
   postLikes?: Prisma.UserPostLikeListRelationFilter
   mediaLikes?: Prisma.MediaLikeListRelationFilter
-}, "id">
+}, "id" | "mediaId">
 
 export type UserPostOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   caption?: Prisma.SortOrderInput | Prisma.SortOrder
   mediaUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  type?: Prisma.SortOrder
   likes?: Prisma.SortOrder
+  commentCount?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  stayId?: Prisma.SortOrderInput | Prisma.SortOrder
+  mediaId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.UserPostCountOrderByAggregateInput
   _avg?: Prisma.UserPostAvgOrderByAggregateInput
@@ -282,7 +347,12 @@ export type UserPostScalarWhereWithAggregatesInput = {
   userId?: Prisma.StringWithAggregatesFilter<"UserPost"> | string
   caption?: Prisma.StringNullableWithAggregatesFilter<"UserPost"> | string | null
   mediaUrl?: Prisma.StringNullableWithAggregatesFilter<"UserPost"> | string | null
+  type?: Prisma.StringWithAggregatesFilter<"UserPost"> | string
   likes?: Prisma.IntWithAggregatesFilter<"UserPost"> | number
+  commentCount?: Prisma.IntWithAggregatesFilter<"UserPost"> | number
+  status?: Prisma.StringWithAggregatesFilter<"UserPost"> | string
+  stayId?: Prisma.StringNullableWithAggregatesFilter<"UserPost"> | string | null
+  mediaId?: Prisma.StringNullableWithAggregatesFilter<"UserPost"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"UserPost"> | Date | string
 }
 
@@ -290,9 +360,14 @@ export type UserPostCreateInput = {
   id?: string
   caption?: string | null
   mediaUrl?: string | null
+  type?: string
   likes?: number
+  commentCount?: number
+  status?: string
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutUserPostsInput
+  stay?: Prisma.StayCreateNestedOneWithoutPostsInput
+  media?: Prisma.MediaCreateNestedOneWithoutPostInput
   comments?: Prisma.MediaCommentCreateNestedManyWithoutPostInput
   postLikes?: Prisma.UserPostLikeCreateNestedManyWithoutPostInput
   mediaLikes?: Prisma.MediaLikeCreateNestedManyWithoutPostInput
@@ -303,7 +378,12 @@ export type UserPostUncheckedCreateInput = {
   userId: string
   caption?: string | null
   mediaUrl?: string | null
+  type?: string
   likes?: number
+  commentCount?: number
+  status?: string
+  stayId?: string | null
+  mediaId?: string | null
   createdAt?: Date | string
   comments?: Prisma.MediaCommentUncheckedCreateNestedManyWithoutPostInput
   postLikes?: Prisma.UserPostLikeUncheckedCreateNestedManyWithoutPostInput
@@ -314,9 +394,14 @@ export type UserPostUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutUserPostsNestedInput
+  stay?: Prisma.StayUpdateOneWithoutPostsNestedInput
+  media?: Prisma.MediaUpdateOneWithoutPostNestedInput
   comments?: Prisma.MediaCommentUpdateManyWithoutPostNestedInput
   postLikes?: Prisma.UserPostLikeUpdateManyWithoutPostNestedInput
   mediaLikes?: Prisma.MediaLikeUpdateManyWithoutPostNestedInput
@@ -327,7 +412,12 @@ export type UserPostUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  stayId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comments?: Prisma.MediaCommentUncheckedUpdateManyWithoutPostNestedInput
   postLikes?: Prisma.UserPostLikeUncheckedUpdateManyWithoutPostNestedInput
@@ -339,7 +429,12 @@ export type UserPostCreateManyInput = {
   userId: string
   caption?: string | null
   mediaUrl?: string | null
+  type?: string
   likes?: number
+  commentCount?: number
+  status?: string
+  stayId?: string | null
+  mediaId?: string | null
   createdAt?: Date | string
 }
 
@@ -347,7 +442,10 @@ export type UserPostUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -356,7 +454,12 @@ export type UserPostUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  stayId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -381,12 +484,18 @@ export type UserPostCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   caption?: Prisma.SortOrder
   mediaUrl?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   likes?: Prisma.SortOrder
+  commentCount?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  stayId?: Prisma.SortOrder
+  mediaId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type UserPostAvgOrderByAggregateInput = {
   likes?: Prisma.SortOrder
+  commentCount?: Prisma.SortOrder
 }
 
 export type UserPostMaxOrderByAggregateInput = {
@@ -394,7 +503,12 @@ export type UserPostMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   caption?: Prisma.SortOrder
   mediaUrl?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   likes?: Prisma.SortOrder
+  commentCount?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  stayId?: Prisma.SortOrder
+  mediaId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -403,17 +517,28 @@ export type UserPostMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   caption?: Prisma.SortOrder
   mediaUrl?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   likes?: Prisma.SortOrder
+  commentCount?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  stayId?: Prisma.SortOrder
+  mediaId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type UserPostSumOrderByAggregateInput = {
   likes?: Prisma.SortOrder
+  commentCount?: Prisma.SortOrder
 }
 
 export type UserPostScalarRelationFilter = {
   is?: Prisma.UserPostWhereInput
   isNot?: Prisma.UserPostWhereInput
+}
+
+export type UserPostNullableScalarRelationFilter = {
+  is?: Prisma.UserPostWhereInput | null
+  isNot?: Prisma.UserPostWhereInput | null
 }
 
 export type UserPostCreateNestedManyWithoutUserInput = {
@@ -455,6 +580,48 @@ export type UserPostUncheckedUpdateManyWithoutUserNestedInput = {
   connect?: Prisma.UserPostWhereUniqueInput | Prisma.UserPostWhereUniqueInput[]
   update?: Prisma.UserPostUpdateWithWhereUniqueWithoutUserInput | Prisma.UserPostUpdateWithWhereUniqueWithoutUserInput[]
   updateMany?: Prisma.UserPostUpdateManyWithWhereWithoutUserInput | Prisma.UserPostUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.UserPostScalarWhereInput | Prisma.UserPostScalarWhereInput[]
+}
+
+export type UserPostCreateNestedManyWithoutStayInput = {
+  create?: Prisma.XOR<Prisma.UserPostCreateWithoutStayInput, Prisma.UserPostUncheckedCreateWithoutStayInput> | Prisma.UserPostCreateWithoutStayInput[] | Prisma.UserPostUncheckedCreateWithoutStayInput[]
+  connectOrCreate?: Prisma.UserPostCreateOrConnectWithoutStayInput | Prisma.UserPostCreateOrConnectWithoutStayInput[]
+  createMany?: Prisma.UserPostCreateManyStayInputEnvelope
+  connect?: Prisma.UserPostWhereUniqueInput | Prisma.UserPostWhereUniqueInput[]
+}
+
+export type UserPostUncheckedCreateNestedManyWithoutStayInput = {
+  create?: Prisma.XOR<Prisma.UserPostCreateWithoutStayInput, Prisma.UserPostUncheckedCreateWithoutStayInput> | Prisma.UserPostCreateWithoutStayInput[] | Prisma.UserPostUncheckedCreateWithoutStayInput[]
+  connectOrCreate?: Prisma.UserPostCreateOrConnectWithoutStayInput | Prisma.UserPostCreateOrConnectWithoutStayInput[]
+  createMany?: Prisma.UserPostCreateManyStayInputEnvelope
+  connect?: Prisma.UserPostWhereUniqueInput | Prisma.UserPostWhereUniqueInput[]
+}
+
+export type UserPostUpdateManyWithoutStayNestedInput = {
+  create?: Prisma.XOR<Prisma.UserPostCreateWithoutStayInput, Prisma.UserPostUncheckedCreateWithoutStayInput> | Prisma.UserPostCreateWithoutStayInput[] | Prisma.UserPostUncheckedCreateWithoutStayInput[]
+  connectOrCreate?: Prisma.UserPostCreateOrConnectWithoutStayInput | Prisma.UserPostCreateOrConnectWithoutStayInput[]
+  upsert?: Prisma.UserPostUpsertWithWhereUniqueWithoutStayInput | Prisma.UserPostUpsertWithWhereUniqueWithoutStayInput[]
+  createMany?: Prisma.UserPostCreateManyStayInputEnvelope
+  set?: Prisma.UserPostWhereUniqueInput | Prisma.UserPostWhereUniqueInput[]
+  disconnect?: Prisma.UserPostWhereUniqueInput | Prisma.UserPostWhereUniqueInput[]
+  delete?: Prisma.UserPostWhereUniqueInput | Prisma.UserPostWhereUniqueInput[]
+  connect?: Prisma.UserPostWhereUniqueInput | Prisma.UserPostWhereUniqueInput[]
+  update?: Prisma.UserPostUpdateWithWhereUniqueWithoutStayInput | Prisma.UserPostUpdateWithWhereUniqueWithoutStayInput[]
+  updateMany?: Prisma.UserPostUpdateManyWithWhereWithoutStayInput | Prisma.UserPostUpdateManyWithWhereWithoutStayInput[]
+  deleteMany?: Prisma.UserPostScalarWhereInput | Prisma.UserPostScalarWhereInput[]
+}
+
+export type UserPostUncheckedUpdateManyWithoutStayNestedInput = {
+  create?: Prisma.XOR<Prisma.UserPostCreateWithoutStayInput, Prisma.UserPostUncheckedCreateWithoutStayInput> | Prisma.UserPostCreateWithoutStayInput[] | Prisma.UserPostUncheckedCreateWithoutStayInput[]
+  connectOrCreate?: Prisma.UserPostCreateOrConnectWithoutStayInput | Prisma.UserPostCreateOrConnectWithoutStayInput[]
+  upsert?: Prisma.UserPostUpsertWithWhereUniqueWithoutStayInput | Prisma.UserPostUpsertWithWhereUniqueWithoutStayInput[]
+  createMany?: Prisma.UserPostCreateManyStayInputEnvelope
+  set?: Prisma.UserPostWhereUniqueInput | Prisma.UserPostWhereUniqueInput[]
+  disconnect?: Prisma.UserPostWhereUniqueInput | Prisma.UserPostWhereUniqueInput[]
+  delete?: Prisma.UserPostWhereUniqueInput | Prisma.UserPostWhereUniqueInput[]
+  connect?: Prisma.UserPostWhereUniqueInput | Prisma.UserPostWhereUniqueInput[]
+  update?: Prisma.UserPostUpdateWithWhereUniqueWithoutStayInput | Prisma.UserPostUpdateWithWhereUniqueWithoutStayInput[]
+  updateMany?: Prisma.UserPostUpdateManyWithWhereWithoutStayInput | Prisma.UserPostUpdateManyWithWhereWithoutStayInput[]
   deleteMany?: Prisma.UserPostScalarWhereInput | Prisma.UserPostScalarWhereInput[]
 }
 
@@ -500,12 +667,49 @@ export type UserPostUpdateOneRequiredWithoutPostLikesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserPostUpdateToOneWithWhereWithoutPostLikesInput, Prisma.UserPostUpdateWithoutPostLikesInput>, Prisma.UserPostUncheckedUpdateWithoutPostLikesInput>
 }
 
+export type UserPostCreateNestedOneWithoutMediaInput = {
+  create?: Prisma.XOR<Prisma.UserPostCreateWithoutMediaInput, Prisma.UserPostUncheckedCreateWithoutMediaInput>
+  connectOrCreate?: Prisma.UserPostCreateOrConnectWithoutMediaInput
+  connect?: Prisma.UserPostWhereUniqueInput
+}
+
+export type UserPostUncheckedCreateNestedOneWithoutMediaInput = {
+  create?: Prisma.XOR<Prisma.UserPostCreateWithoutMediaInput, Prisma.UserPostUncheckedCreateWithoutMediaInput>
+  connectOrCreate?: Prisma.UserPostCreateOrConnectWithoutMediaInput
+  connect?: Prisma.UserPostWhereUniqueInput
+}
+
+export type UserPostUpdateOneWithoutMediaNestedInput = {
+  create?: Prisma.XOR<Prisma.UserPostCreateWithoutMediaInput, Prisma.UserPostUncheckedCreateWithoutMediaInput>
+  connectOrCreate?: Prisma.UserPostCreateOrConnectWithoutMediaInput
+  upsert?: Prisma.UserPostUpsertWithoutMediaInput
+  disconnect?: Prisma.UserPostWhereInput | boolean
+  delete?: Prisma.UserPostWhereInput | boolean
+  connect?: Prisma.UserPostWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserPostUpdateToOneWithWhereWithoutMediaInput, Prisma.UserPostUpdateWithoutMediaInput>, Prisma.UserPostUncheckedUpdateWithoutMediaInput>
+}
+
+export type UserPostUncheckedUpdateOneWithoutMediaNestedInput = {
+  create?: Prisma.XOR<Prisma.UserPostCreateWithoutMediaInput, Prisma.UserPostUncheckedCreateWithoutMediaInput>
+  connectOrCreate?: Prisma.UserPostCreateOrConnectWithoutMediaInput
+  upsert?: Prisma.UserPostUpsertWithoutMediaInput
+  disconnect?: Prisma.UserPostWhereInput | boolean
+  delete?: Prisma.UserPostWhereInput | boolean
+  connect?: Prisma.UserPostWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserPostUpdateToOneWithWhereWithoutMediaInput, Prisma.UserPostUpdateWithoutMediaInput>, Prisma.UserPostUncheckedUpdateWithoutMediaInput>
+}
+
 export type UserPostCreateWithoutUserInput = {
   id?: string
   caption?: string | null
   mediaUrl?: string | null
+  type?: string
   likes?: number
+  commentCount?: number
+  status?: string
   createdAt?: Date | string
+  stay?: Prisma.StayCreateNestedOneWithoutPostsInput
+  media?: Prisma.MediaCreateNestedOneWithoutPostInput
   comments?: Prisma.MediaCommentCreateNestedManyWithoutPostInput
   postLikes?: Prisma.UserPostLikeCreateNestedManyWithoutPostInput
   mediaLikes?: Prisma.MediaLikeCreateNestedManyWithoutPostInput
@@ -515,7 +719,12 @@ export type UserPostUncheckedCreateWithoutUserInput = {
   id?: string
   caption?: string | null
   mediaUrl?: string | null
+  type?: string
   likes?: number
+  commentCount?: number
+  status?: string
+  stayId?: string | null
+  mediaId?: string | null
   createdAt?: Date | string
   comments?: Prisma.MediaCommentUncheckedCreateNestedManyWithoutPostInput
   postLikes?: Prisma.UserPostLikeUncheckedCreateNestedManyWithoutPostInput
@@ -556,17 +765,85 @@ export type UserPostScalarWhereInput = {
   userId?: Prisma.StringFilter<"UserPost"> | string
   caption?: Prisma.StringNullableFilter<"UserPost"> | string | null
   mediaUrl?: Prisma.StringNullableFilter<"UserPost"> | string | null
+  type?: Prisma.StringFilter<"UserPost"> | string
   likes?: Prisma.IntFilter<"UserPost"> | number
+  commentCount?: Prisma.IntFilter<"UserPost"> | number
+  status?: Prisma.StringFilter<"UserPost"> | string
+  stayId?: Prisma.StringNullableFilter<"UserPost"> | string | null
+  mediaId?: Prisma.StringNullableFilter<"UserPost"> | string | null
   createdAt?: Prisma.DateTimeFilter<"UserPost"> | Date | string
+}
+
+export type UserPostCreateWithoutStayInput = {
+  id?: string
+  caption?: string | null
+  mediaUrl?: string | null
+  type?: string
+  likes?: number
+  commentCount?: number
+  status?: string
+  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutUserPostsInput
+  media?: Prisma.MediaCreateNestedOneWithoutPostInput
+  comments?: Prisma.MediaCommentCreateNestedManyWithoutPostInput
+  postLikes?: Prisma.UserPostLikeCreateNestedManyWithoutPostInput
+  mediaLikes?: Prisma.MediaLikeCreateNestedManyWithoutPostInput
+}
+
+export type UserPostUncheckedCreateWithoutStayInput = {
+  id?: string
+  userId: string
+  caption?: string | null
+  mediaUrl?: string | null
+  type?: string
+  likes?: number
+  commentCount?: number
+  status?: string
+  mediaId?: string | null
+  createdAt?: Date | string
+  comments?: Prisma.MediaCommentUncheckedCreateNestedManyWithoutPostInput
+  postLikes?: Prisma.UserPostLikeUncheckedCreateNestedManyWithoutPostInput
+  mediaLikes?: Prisma.MediaLikeUncheckedCreateNestedManyWithoutPostInput
+}
+
+export type UserPostCreateOrConnectWithoutStayInput = {
+  where: Prisma.UserPostWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserPostCreateWithoutStayInput, Prisma.UserPostUncheckedCreateWithoutStayInput>
+}
+
+export type UserPostCreateManyStayInputEnvelope = {
+  data: Prisma.UserPostCreateManyStayInput | Prisma.UserPostCreateManyStayInput[]
+  skipDuplicates?: boolean
+}
+
+export type UserPostUpsertWithWhereUniqueWithoutStayInput = {
+  where: Prisma.UserPostWhereUniqueInput
+  update: Prisma.XOR<Prisma.UserPostUpdateWithoutStayInput, Prisma.UserPostUncheckedUpdateWithoutStayInput>
+  create: Prisma.XOR<Prisma.UserPostCreateWithoutStayInput, Prisma.UserPostUncheckedCreateWithoutStayInput>
+}
+
+export type UserPostUpdateWithWhereUniqueWithoutStayInput = {
+  where: Prisma.UserPostWhereUniqueInput
+  data: Prisma.XOR<Prisma.UserPostUpdateWithoutStayInput, Prisma.UserPostUncheckedUpdateWithoutStayInput>
+}
+
+export type UserPostUpdateManyWithWhereWithoutStayInput = {
+  where: Prisma.UserPostScalarWhereInput
+  data: Prisma.XOR<Prisma.UserPostUpdateManyMutationInput, Prisma.UserPostUncheckedUpdateManyWithoutStayInput>
 }
 
 export type UserPostCreateWithoutMediaLikesInput = {
   id?: string
   caption?: string | null
   mediaUrl?: string | null
+  type?: string
   likes?: number
+  commentCount?: number
+  status?: string
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutUserPostsInput
+  stay?: Prisma.StayCreateNestedOneWithoutPostsInput
+  media?: Prisma.MediaCreateNestedOneWithoutPostInput
   comments?: Prisma.MediaCommentCreateNestedManyWithoutPostInput
   postLikes?: Prisma.UserPostLikeCreateNestedManyWithoutPostInput
 }
@@ -576,7 +853,12 @@ export type UserPostUncheckedCreateWithoutMediaLikesInput = {
   userId: string
   caption?: string | null
   mediaUrl?: string | null
+  type?: string
   likes?: number
+  commentCount?: number
+  status?: string
+  stayId?: string | null
+  mediaId?: string | null
   createdAt?: Date | string
   comments?: Prisma.MediaCommentUncheckedCreateNestedManyWithoutPostInput
   postLikes?: Prisma.UserPostLikeUncheckedCreateNestedManyWithoutPostInput
@@ -602,9 +884,14 @@ export type UserPostUpdateWithoutMediaLikesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutUserPostsNestedInput
+  stay?: Prisma.StayUpdateOneWithoutPostsNestedInput
+  media?: Prisma.MediaUpdateOneWithoutPostNestedInput
   comments?: Prisma.MediaCommentUpdateManyWithoutPostNestedInput
   postLikes?: Prisma.UserPostLikeUpdateManyWithoutPostNestedInput
 }
@@ -614,7 +901,12 @@ export type UserPostUncheckedUpdateWithoutMediaLikesInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  stayId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comments?: Prisma.MediaCommentUncheckedUpdateManyWithoutPostNestedInput
   postLikes?: Prisma.UserPostLikeUncheckedUpdateManyWithoutPostNestedInput
@@ -624,9 +916,14 @@ export type UserPostCreateWithoutCommentsInput = {
   id?: string
   caption?: string | null
   mediaUrl?: string | null
+  type?: string
   likes?: number
+  commentCount?: number
+  status?: string
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutUserPostsInput
+  stay?: Prisma.StayCreateNestedOneWithoutPostsInput
+  media?: Prisma.MediaCreateNestedOneWithoutPostInput
   postLikes?: Prisma.UserPostLikeCreateNestedManyWithoutPostInput
   mediaLikes?: Prisma.MediaLikeCreateNestedManyWithoutPostInput
 }
@@ -636,7 +933,12 @@ export type UserPostUncheckedCreateWithoutCommentsInput = {
   userId: string
   caption?: string | null
   mediaUrl?: string | null
+  type?: string
   likes?: number
+  commentCount?: number
+  status?: string
+  stayId?: string | null
+  mediaId?: string | null
   createdAt?: Date | string
   postLikes?: Prisma.UserPostLikeUncheckedCreateNestedManyWithoutPostInput
   mediaLikes?: Prisma.MediaLikeUncheckedCreateNestedManyWithoutPostInput
@@ -662,9 +964,14 @@ export type UserPostUpdateWithoutCommentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutUserPostsNestedInput
+  stay?: Prisma.StayUpdateOneWithoutPostsNestedInput
+  media?: Prisma.MediaUpdateOneWithoutPostNestedInput
   postLikes?: Prisma.UserPostLikeUpdateManyWithoutPostNestedInput
   mediaLikes?: Prisma.MediaLikeUpdateManyWithoutPostNestedInput
 }
@@ -674,7 +981,12 @@ export type UserPostUncheckedUpdateWithoutCommentsInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  stayId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   postLikes?: Prisma.UserPostLikeUncheckedUpdateManyWithoutPostNestedInput
   mediaLikes?: Prisma.MediaLikeUncheckedUpdateManyWithoutPostNestedInput
@@ -684,9 +996,14 @@ export type UserPostCreateWithoutPostLikesInput = {
   id?: string
   caption?: string | null
   mediaUrl?: string | null
+  type?: string
   likes?: number
+  commentCount?: number
+  status?: string
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutUserPostsInput
+  stay?: Prisma.StayCreateNestedOneWithoutPostsInput
+  media?: Prisma.MediaCreateNestedOneWithoutPostInput
   comments?: Prisma.MediaCommentCreateNestedManyWithoutPostInput
   mediaLikes?: Prisma.MediaLikeCreateNestedManyWithoutPostInput
 }
@@ -696,7 +1013,12 @@ export type UserPostUncheckedCreateWithoutPostLikesInput = {
   userId: string
   caption?: string | null
   mediaUrl?: string | null
+  type?: string
   likes?: number
+  commentCount?: number
+  status?: string
+  stayId?: string | null
+  mediaId?: string | null
   createdAt?: Date | string
   comments?: Prisma.MediaCommentUncheckedCreateNestedManyWithoutPostInput
   mediaLikes?: Prisma.MediaLikeUncheckedCreateNestedManyWithoutPostInput
@@ -722,9 +1044,14 @@ export type UserPostUpdateWithoutPostLikesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutUserPostsNestedInput
+  stay?: Prisma.StayUpdateOneWithoutPostsNestedInput
+  media?: Prisma.MediaUpdateOneWithoutPostNestedInput
   comments?: Prisma.MediaCommentUpdateManyWithoutPostNestedInput
   mediaLikes?: Prisma.MediaLikeUpdateManyWithoutPostNestedInput
 }
@@ -734,9 +1061,94 @@ export type UserPostUncheckedUpdateWithoutPostLikesInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  stayId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comments?: Prisma.MediaCommentUncheckedUpdateManyWithoutPostNestedInput
+  mediaLikes?: Prisma.MediaLikeUncheckedUpdateManyWithoutPostNestedInput
+}
+
+export type UserPostCreateWithoutMediaInput = {
+  id?: string
+  caption?: string | null
+  mediaUrl?: string | null
+  type?: string
+  likes?: number
+  commentCount?: number
+  status?: string
+  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutUserPostsInput
+  stay?: Prisma.StayCreateNestedOneWithoutPostsInput
+  comments?: Prisma.MediaCommentCreateNestedManyWithoutPostInput
+  postLikes?: Prisma.UserPostLikeCreateNestedManyWithoutPostInput
+  mediaLikes?: Prisma.MediaLikeCreateNestedManyWithoutPostInput
+}
+
+export type UserPostUncheckedCreateWithoutMediaInput = {
+  id?: string
+  userId: string
+  caption?: string | null
+  mediaUrl?: string | null
+  type?: string
+  likes?: number
+  commentCount?: number
+  status?: string
+  stayId?: string | null
+  createdAt?: Date | string
+  comments?: Prisma.MediaCommentUncheckedCreateNestedManyWithoutPostInput
+  postLikes?: Prisma.UserPostLikeUncheckedCreateNestedManyWithoutPostInput
+  mediaLikes?: Prisma.MediaLikeUncheckedCreateNestedManyWithoutPostInput
+}
+
+export type UserPostCreateOrConnectWithoutMediaInput = {
+  where: Prisma.UserPostWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserPostCreateWithoutMediaInput, Prisma.UserPostUncheckedCreateWithoutMediaInput>
+}
+
+export type UserPostUpsertWithoutMediaInput = {
+  update: Prisma.XOR<Prisma.UserPostUpdateWithoutMediaInput, Prisma.UserPostUncheckedUpdateWithoutMediaInput>
+  create: Prisma.XOR<Prisma.UserPostCreateWithoutMediaInput, Prisma.UserPostUncheckedCreateWithoutMediaInput>
+  where?: Prisma.UserPostWhereInput
+}
+
+export type UserPostUpdateToOneWithWhereWithoutMediaInput = {
+  where?: Prisma.UserPostWhereInput
+  data: Prisma.XOR<Prisma.UserPostUpdateWithoutMediaInput, Prisma.UserPostUncheckedUpdateWithoutMediaInput>
+}
+
+export type UserPostUpdateWithoutMediaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutUserPostsNestedInput
+  stay?: Prisma.StayUpdateOneWithoutPostsNestedInput
+  comments?: Prisma.MediaCommentUpdateManyWithoutPostNestedInput
+  postLikes?: Prisma.UserPostLikeUpdateManyWithoutPostNestedInput
+  mediaLikes?: Prisma.MediaLikeUpdateManyWithoutPostNestedInput
+}
+
+export type UserPostUncheckedUpdateWithoutMediaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  stayId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  comments?: Prisma.MediaCommentUncheckedUpdateManyWithoutPostNestedInput
+  postLikes?: Prisma.UserPostLikeUncheckedUpdateManyWithoutPostNestedInput
   mediaLikes?: Prisma.MediaLikeUncheckedUpdateManyWithoutPostNestedInput
 }
 
@@ -744,7 +1156,12 @@ export type UserPostCreateManyUserInput = {
   id?: string
   caption?: string | null
   mediaUrl?: string | null
+  type?: string
   likes?: number
+  commentCount?: number
+  status?: string
+  stayId?: string | null
+  mediaId?: string | null
   createdAt?: Date | string
 }
 
@@ -752,8 +1169,13 @@ export type UserPostUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stay?: Prisma.StayUpdateOneWithoutPostsNestedInput
+  media?: Prisma.MediaUpdateOneWithoutPostNestedInput
   comments?: Prisma.MediaCommentUpdateManyWithoutPostNestedInput
   postLikes?: Prisma.UserPostLikeUpdateManyWithoutPostNestedInput
   mediaLikes?: Prisma.MediaLikeUpdateManyWithoutPostNestedInput
@@ -763,7 +1185,12 @@ export type UserPostUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  stayId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comments?: Prisma.MediaCommentUncheckedUpdateManyWithoutPostNestedInput
   postLikes?: Prisma.UserPostLikeUncheckedUpdateManyWithoutPostNestedInput
@@ -774,7 +1201,70 @@ export type UserPostUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  stayId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type UserPostCreateManyStayInput = {
+  id?: string
+  userId: string
+  caption?: string | null
+  mediaUrl?: string | null
+  type?: string
+  likes?: number
+  commentCount?: number
+  status?: string
+  mediaId?: string | null
+  createdAt?: Date | string
+}
+
+export type UserPostUpdateWithoutStayInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutUserPostsNestedInput
+  media?: Prisma.MediaUpdateOneWithoutPostNestedInput
+  comments?: Prisma.MediaCommentUpdateManyWithoutPostNestedInput
+  postLikes?: Prisma.UserPostLikeUpdateManyWithoutPostNestedInput
+  mediaLikes?: Prisma.MediaLikeUpdateManyWithoutPostNestedInput
+}
+
+export type UserPostUncheckedUpdateWithoutStayInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  comments?: Prisma.MediaCommentUncheckedUpdateManyWithoutPostNestedInput
+  postLikes?: Prisma.UserPostLikeUncheckedUpdateManyWithoutPostNestedInput
+  mediaLikes?: Prisma.MediaLikeUncheckedUpdateManyWithoutPostNestedInput
+}
+
+export type UserPostUncheckedUpdateManyWithoutStayInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  likes?: Prisma.IntFieldUpdateOperationsInput | number
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -832,9 +1322,16 @@ export type UserPostSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   userId?: boolean
   caption?: boolean
   mediaUrl?: boolean
+  type?: boolean
   likes?: boolean
+  commentCount?: boolean
+  status?: boolean
+  stayId?: boolean
+  mediaId?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  stay?: boolean | Prisma.UserPost$stayArgs<ExtArgs>
+  media?: boolean | Prisma.UserPost$mediaArgs<ExtArgs>
   comments?: boolean | Prisma.UserPost$commentsArgs<ExtArgs>
   postLikes?: boolean | Prisma.UserPost$postLikesArgs<ExtArgs>
   mediaLikes?: boolean | Prisma.UserPost$mediaLikesArgs<ExtArgs>
@@ -848,13 +1345,20 @@ export type UserPostSelectScalar = {
   userId?: boolean
   caption?: boolean
   mediaUrl?: boolean
+  type?: boolean
   likes?: boolean
+  commentCount?: boolean
+  status?: boolean
+  stayId?: boolean
+  mediaId?: boolean
   createdAt?: boolean
 }
 
-export type UserPostOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "caption" | "mediaUrl" | "likes" | "createdAt", ExtArgs["result"]["userPost"]>
+export type UserPostOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "caption" | "mediaUrl" | "type" | "likes" | "commentCount" | "status" | "stayId" | "mediaId" | "createdAt", ExtArgs["result"]["userPost"]>
 export type UserPostInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  stay?: boolean | Prisma.UserPost$stayArgs<ExtArgs>
+  media?: boolean | Prisma.UserPost$mediaArgs<ExtArgs>
   comments?: boolean | Prisma.UserPost$commentsArgs<ExtArgs>
   postLikes?: boolean | Prisma.UserPost$postLikesArgs<ExtArgs>
   mediaLikes?: boolean | Prisma.UserPost$mediaLikesArgs<ExtArgs>
@@ -865,6 +1369,8 @@ export type $UserPostPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   name: "UserPost"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    stay: Prisma.$StayPayload<ExtArgs> | null
+    media: Prisma.$MediaPayload<ExtArgs> | null
     comments: Prisma.$MediaCommentPayload<ExtArgs>[]
     postLikes: Prisma.$UserPostLikePayload<ExtArgs>[]
     mediaLikes: Prisma.$MediaLikePayload<ExtArgs>[]
@@ -874,7 +1380,12 @@ export type $UserPostPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     userId: string
     caption: string | null
     mediaUrl: string | null
+    type: string
     likes: number
+    commentCount: number
+    status: string
+    stayId: string | null
+    mediaId: string | null
     createdAt: Date
   }, ExtArgs["result"]["userPost"]>
   composites: {}
@@ -1217,6 +1728,8 @@ readonly fields: UserPostFieldRefs;
 export interface Prisma__UserPostClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  stay<T extends Prisma.UserPost$stayArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserPost$stayArgs<ExtArgs>>): Prisma.Prisma__StayClient<runtime.Types.Result.GetResult<Prisma.$StayPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  media<T extends Prisma.UserPost$mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserPost$mediaArgs<ExtArgs>>): Prisma.Prisma__MediaClient<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   comments<T extends Prisma.UserPost$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserPost$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MediaCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   postLikes<T extends Prisma.UserPost$postLikesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserPost$postLikesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPostLikePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   mediaLikes<T extends Prisma.UserPost$mediaLikesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserPost$mediaLikesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MediaLikePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1253,7 +1766,12 @@ export interface UserPostFieldRefs {
   readonly userId: Prisma.FieldRef<"UserPost", 'String'>
   readonly caption: Prisma.FieldRef<"UserPost", 'String'>
   readonly mediaUrl: Prisma.FieldRef<"UserPost", 'String'>
+  readonly type: Prisma.FieldRef<"UserPost", 'String'>
   readonly likes: Prisma.FieldRef<"UserPost", 'Int'>
+  readonly commentCount: Prisma.FieldRef<"UserPost", 'Int'>
+  readonly status: Prisma.FieldRef<"UserPost", 'String'>
+  readonly stayId: Prisma.FieldRef<"UserPost", 'String'>
+  readonly mediaId: Prisma.FieldRef<"UserPost", 'String'>
   readonly createdAt: Prisma.FieldRef<"UserPost", 'DateTime'>
 }
     
@@ -1595,6 +2113,44 @@ export type UserPostDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many UserPosts to delete.
    */
   limit?: number
+}
+
+/**
+ * UserPost.stay
+ */
+export type UserPost$stayArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Stay
+   */
+  select?: Prisma.StaySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Stay
+   */
+  omit?: Prisma.StayOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StayInclude<ExtArgs> | null
+  where?: Prisma.StayWhereInput
+}
+
+/**
+ * UserPost.media
+ */
+export type UserPost$mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Media
+   */
+  select?: Prisma.MediaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Media
+   */
+  omit?: Prisma.MediaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MediaInclude<ExtArgs> | null
+  where?: Prisma.MediaWhereInput
 }
 
 /**

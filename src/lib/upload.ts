@@ -4,11 +4,21 @@ import path from "node:path";
 // เก็บไฟล์ไว้ใน back/uploads (dev) — ถ้าขึ้นโปรดูจริงค่อยเปลี่ยนเป็น S3/Cloudinary
 export const UPLOAD_DIR = path.resolve(process.cwd(), "uploads");
 
+// เอกสารยืนยันตัวตน (KYC) ต้องไม่อยู่ในโฟลเดอร์ที่เสิร์ฟแบบ public
+export const PRIVATE_UPLOAD_DIR = path.resolve(process.cwd(), "private_uploads");
+
 export function ensureUploadDir(): string {
   if (!fs.existsSync(UPLOAD_DIR)) {
     fs.mkdirSync(UPLOAD_DIR, { recursive: true });
   }
   return UPLOAD_DIR;
+}
+
+export function ensurePrivateUploadDir(): string {
+  if (!fs.existsSync(PRIVATE_UPLOAD_DIR)) {
+    fs.mkdirSync(PRIVATE_UPLOAD_DIR, { recursive: true });
+  }
+  return PRIVATE_UPLOAD_DIR;
 }
 
 // แปลงชื่อไฟล์ให้สุ่ม + เก็บนามสกุลเดิม (กันชื่อชนและ path traversal)

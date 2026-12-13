@@ -20,8 +20,24 @@ export type MediaModel = runtime.Types.Result.DefaultSelection<Prisma.$MediaPayl
 
 export type AggregateMedia = {
   _count: MediaCountAggregateOutputType | null
+  _avg: MediaAvgAggregateOutputType | null
+  _sum: MediaSumAggregateOutputType | null
   _min: MediaMinAggregateOutputType | null
   _max: MediaMaxAggregateOutputType | null
+}
+
+export type MediaAvgAggregateOutputType = {
+  bytes: number | null
+  width: number | null
+  height: number | null
+  duration: number | null
+}
+
+export type MediaSumAggregateOutputType = {
+  bytes: number | null
+  width: number | null
+  height: number | null
+  duration: number | null
 }
 
 export type MediaMinAggregateOutputType = {
@@ -30,6 +46,12 @@ export type MediaMinAggregateOutputType = {
   url: string | null
   type: string | null
   caption: string | null
+  publicId: string | null
+  bytes: number | null
+  width: number | null
+  height: number | null
+  duration: number | null
+  status: string | null
   createdAt: Date | null
 }
 
@@ -39,6 +61,12 @@ export type MediaMaxAggregateOutputType = {
   url: string | null
   type: string | null
   caption: string | null
+  publicId: string | null
+  bytes: number | null
+  width: number | null
+  height: number | null
+  duration: number | null
+  status: string | null
   createdAt: Date | null
 }
 
@@ -48,10 +76,30 @@ export type MediaCountAggregateOutputType = {
   url: number
   type: number
   caption: number
+  publicId: number
+  bytes: number
+  width: number
+  height: number
+  duration: number
+  status: number
   createdAt: number
   _all: number
 }
 
+
+export type MediaAvgAggregateInputType = {
+  bytes?: true
+  width?: true
+  height?: true
+  duration?: true
+}
+
+export type MediaSumAggregateInputType = {
+  bytes?: true
+  width?: true
+  height?: true
+  duration?: true
+}
 
 export type MediaMinAggregateInputType = {
   id?: true
@@ -59,6 +107,12 @@ export type MediaMinAggregateInputType = {
   url?: true
   type?: true
   caption?: true
+  publicId?: true
+  bytes?: true
+  width?: true
+  height?: true
+  duration?: true
+  status?: true
   createdAt?: true
 }
 
@@ -68,6 +122,12 @@ export type MediaMaxAggregateInputType = {
   url?: true
   type?: true
   caption?: true
+  publicId?: true
+  bytes?: true
+  width?: true
+  height?: true
+  duration?: true
+  status?: true
   createdAt?: true
 }
 
@@ -77,6 +137,12 @@ export type MediaCountAggregateInputType = {
   url?: true
   type?: true
   caption?: true
+  publicId?: true
+  bytes?: true
+  width?: true
+  height?: true
+  duration?: true
+  status?: true
   createdAt?: true
   _all?: true
 }
@@ -119,6 +185,18 @@ export type MediaAggregateArgs<ExtArgs extends runtime.Types.Extensions.Internal
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: MediaAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: MediaSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: MediaMinAggregateInputType
@@ -149,6 +227,8 @@ export type MediaGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   _count?: MediaCountAggregateInputType | true
+  _avg?: MediaAvgAggregateInputType
+  _sum?: MediaSumAggregateInputType
   _min?: MediaMinAggregateInputType
   _max?: MediaMaxAggregateInputType
 }
@@ -159,8 +239,16 @@ export type MediaGroupByOutputType = {
   url: string
   type: string
   caption: string | null
+  publicId: string | null
+  bytes: number | null
+  width: number | null
+  height: number | null
+  duration: number | null
+  status: string
   createdAt: Date
   _count: MediaCountAggregateOutputType | null
+  _avg: MediaAvgAggregateOutputType | null
+  _sum: MediaSumAggregateOutputType | null
   _min: MediaMinAggregateOutputType | null
   _max: MediaMaxAggregateOutputType | null
 }
@@ -189,8 +277,15 @@ export type MediaWhereInput = {
   url?: Prisma.StringFilter<"Media"> | string
   type?: Prisma.StringFilter<"Media"> | string
   caption?: Prisma.StringNullableFilter<"Media"> | string | null
+  publicId?: Prisma.StringNullableFilter<"Media"> | string | null
+  bytes?: Prisma.IntNullableFilter<"Media"> | number | null
+  width?: Prisma.IntNullableFilter<"Media"> | number | null
+  height?: Prisma.IntNullableFilter<"Media"> | number | null
+  duration?: Prisma.IntNullableFilter<"Media"> | number | null
+  status?: Prisma.StringFilter<"Media"> | string
   createdAt?: Prisma.DateTimeFilter<"Media"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  post?: Prisma.XOR<Prisma.UserPostNullableScalarRelationFilter, Prisma.UserPostWhereInput> | null
 }
 
 export type MediaOrderByWithRelationInput = {
@@ -199,8 +294,15 @@ export type MediaOrderByWithRelationInput = {
   url?: Prisma.SortOrder
   type?: Prisma.SortOrder
   caption?: Prisma.SortOrderInput | Prisma.SortOrder
+  publicId?: Prisma.SortOrderInput | Prisma.SortOrder
+  bytes?: Prisma.SortOrderInput | Prisma.SortOrder
+  width?: Prisma.SortOrderInput | Prisma.SortOrder
+  height?: Prisma.SortOrderInput | Prisma.SortOrder
+  duration?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  post?: Prisma.UserPostOrderByWithRelationInput
   _relevance?: Prisma.MediaOrderByRelevanceInput
 }
 
@@ -213,8 +315,15 @@ export type MediaWhereUniqueInput = Prisma.AtLeast<{
   url?: Prisma.StringFilter<"Media"> | string
   type?: Prisma.StringFilter<"Media"> | string
   caption?: Prisma.StringNullableFilter<"Media"> | string | null
+  publicId?: Prisma.StringNullableFilter<"Media"> | string | null
+  bytes?: Prisma.IntNullableFilter<"Media"> | number | null
+  width?: Prisma.IntNullableFilter<"Media"> | number | null
+  height?: Prisma.IntNullableFilter<"Media"> | number | null
+  duration?: Prisma.IntNullableFilter<"Media"> | number | null
+  status?: Prisma.StringFilter<"Media"> | string
   createdAt?: Prisma.DateTimeFilter<"Media"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  post?: Prisma.XOR<Prisma.UserPostNullableScalarRelationFilter, Prisma.UserPostWhereInput> | null
 }, "id">
 
 export type MediaOrderByWithAggregationInput = {
@@ -223,10 +332,18 @@ export type MediaOrderByWithAggregationInput = {
   url?: Prisma.SortOrder
   type?: Prisma.SortOrder
   caption?: Prisma.SortOrderInput | Prisma.SortOrder
+  publicId?: Prisma.SortOrderInput | Prisma.SortOrder
+  bytes?: Prisma.SortOrderInput | Prisma.SortOrder
+  width?: Prisma.SortOrderInput | Prisma.SortOrder
+  height?: Prisma.SortOrderInput | Prisma.SortOrder
+  duration?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.MediaCountOrderByAggregateInput
+  _avg?: Prisma.MediaAvgOrderByAggregateInput
   _max?: Prisma.MediaMaxOrderByAggregateInput
   _min?: Prisma.MediaMinOrderByAggregateInput
+  _sum?: Prisma.MediaSumOrderByAggregateInput
 }
 
 export type MediaScalarWhereWithAggregatesInput = {
@@ -238,6 +355,12 @@ export type MediaScalarWhereWithAggregatesInput = {
   url?: Prisma.StringWithAggregatesFilter<"Media"> | string
   type?: Prisma.StringWithAggregatesFilter<"Media"> | string
   caption?: Prisma.StringNullableWithAggregatesFilter<"Media"> | string | null
+  publicId?: Prisma.StringNullableWithAggregatesFilter<"Media"> | string | null
+  bytes?: Prisma.IntNullableWithAggregatesFilter<"Media"> | number | null
+  width?: Prisma.IntNullableWithAggregatesFilter<"Media"> | number | null
+  height?: Prisma.IntNullableWithAggregatesFilter<"Media"> | number | null
+  duration?: Prisma.IntNullableWithAggregatesFilter<"Media"> | number | null
+  status?: Prisma.StringWithAggregatesFilter<"Media"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Media"> | Date | string
 }
 
@@ -246,8 +369,15 @@ export type MediaCreateInput = {
   url: string
   type: string
   caption?: string | null
+  publicId?: string | null
+  bytes?: number | null
+  width?: number | null
+  height?: number | null
+  duration?: number | null
+  status?: string
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutMediaInput
+  post?: Prisma.UserPostCreateNestedOneWithoutMediaInput
 }
 
 export type MediaUncheckedCreateInput = {
@@ -256,7 +386,14 @@ export type MediaUncheckedCreateInput = {
   url: string
   type: string
   caption?: string | null
+  publicId?: string | null
+  bytes?: number | null
+  width?: number | null
+  height?: number | null
+  duration?: number | null
+  status?: string
   createdAt?: Date | string
+  post?: Prisma.UserPostUncheckedCreateNestedOneWithoutMediaInput
 }
 
 export type MediaUpdateInput = {
@@ -264,8 +401,15 @@ export type MediaUpdateInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutMediaNestedInput
+  post?: Prisma.UserPostUpdateOneWithoutMediaNestedInput
 }
 
 export type MediaUncheckedUpdateInput = {
@@ -274,7 +418,14 @@ export type MediaUncheckedUpdateInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  post?: Prisma.UserPostUncheckedUpdateOneWithoutMediaNestedInput
 }
 
 export type MediaCreateManyInput = {
@@ -283,6 +434,12 @@ export type MediaCreateManyInput = {
   url: string
   type: string
   caption?: string | null
+  publicId?: string | null
+  bytes?: number | null
+  width?: number | null
+  height?: number | null
+  duration?: number | null
+  status?: string
   createdAt?: Date | string
 }
 
@@ -291,6 +448,12 @@ export type MediaUpdateManyMutationInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -300,6 +463,12 @@ export type MediaUncheckedUpdateManyInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -311,6 +480,11 @@ export type MediaListRelationFilter = {
 
 export type MediaOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type MediaNullableScalarRelationFilter = {
+  is?: Prisma.MediaWhereInput | null
+  isNot?: Prisma.MediaWhereInput | null
 }
 
 export type MediaOrderByRelevanceInput = {
@@ -325,7 +499,20 @@ export type MediaCountOrderByAggregateInput = {
   url?: Prisma.SortOrder
   type?: Prisma.SortOrder
   caption?: Prisma.SortOrder
+  publicId?: Prisma.SortOrder
+  bytes?: Prisma.SortOrder
+  width?: Prisma.SortOrder
+  height?: Prisma.SortOrder
+  duration?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type MediaAvgOrderByAggregateInput = {
+  bytes?: Prisma.SortOrder
+  width?: Prisma.SortOrder
+  height?: Prisma.SortOrder
+  duration?: Prisma.SortOrder
 }
 
 export type MediaMaxOrderByAggregateInput = {
@@ -334,6 +521,12 @@ export type MediaMaxOrderByAggregateInput = {
   url?: Prisma.SortOrder
   type?: Prisma.SortOrder
   caption?: Prisma.SortOrder
+  publicId?: Prisma.SortOrder
+  bytes?: Prisma.SortOrder
+  width?: Prisma.SortOrder
+  height?: Prisma.SortOrder
+  duration?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -343,7 +536,20 @@ export type MediaMinOrderByAggregateInput = {
   url?: Prisma.SortOrder
   type?: Prisma.SortOrder
   caption?: Prisma.SortOrder
+  publicId?: Prisma.SortOrder
+  bytes?: Prisma.SortOrder
+  width?: Prisma.SortOrder
+  height?: Prisma.SortOrder
+  duration?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type MediaSumOrderByAggregateInput = {
+  bytes?: Prisma.SortOrder
+  width?: Prisma.SortOrder
+  height?: Prisma.SortOrder
+  duration?: Prisma.SortOrder
 }
 
 export type MediaCreateNestedManyWithoutUserInput = {
@@ -388,12 +594,35 @@ export type MediaUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
 }
 
+export type MediaCreateNestedOneWithoutPostInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutPostInput, Prisma.MediaUncheckedCreateWithoutPostInput>
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutPostInput
+  connect?: Prisma.MediaWhereUniqueInput
+}
+
+export type MediaUpdateOneWithoutPostNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutPostInput, Prisma.MediaUncheckedCreateWithoutPostInput>
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutPostInput
+  upsert?: Prisma.MediaUpsertWithoutPostInput
+  disconnect?: Prisma.MediaWhereInput | boolean
+  delete?: Prisma.MediaWhereInput | boolean
+  connect?: Prisma.MediaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutPostInput, Prisma.MediaUpdateWithoutPostInput>, Prisma.MediaUncheckedUpdateWithoutPostInput>
+}
+
 export type MediaCreateWithoutUserInput = {
   id?: string
   url: string
   type: string
   caption?: string | null
+  publicId?: string | null
+  bytes?: number | null
+  width?: number | null
+  height?: number | null
+  duration?: number | null
+  status?: string
   createdAt?: Date | string
+  post?: Prisma.UserPostCreateNestedOneWithoutMediaInput
 }
 
 export type MediaUncheckedCreateWithoutUserInput = {
@@ -401,7 +630,14 @@ export type MediaUncheckedCreateWithoutUserInput = {
   url: string
   type: string
   caption?: string | null
+  publicId?: string | null
+  bytes?: number | null
+  width?: number | null
+  height?: number | null
+  duration?: number | null
+  status?: string
   createdAt?: Date | string
+  post?: Prisma.UserPostUncheckedCreateNestedOneWithoutMediaInput
 }
 
 export type MediaCreateOrConnectWithoutUserInput = {
@@ -439,7 +675,89 @@ export type MediaScalarWhereInput = {
   url?: Prisma.StringFilter<"Media"> | string
   type?: Prisma.StringFilter<"Media"> | string
   caption?: Prisma.StringNullableFilter<"Media"> | string | null
+  publicId?: Prisma.StringNullableFilter<"Media"> | string | null
+  bytes?: Prisma.IntNullableFilter<"Media"> | number | null
+  width?: Prisma.IntNullableFilter<"Media"> | number | null
+  height?: Prisma.IntNullableFilter<"Media"> | number | null
+  duration?: Prisma.IntNullableFilter<"Media"> | number | null
+  status?: Prisma.StringFilter<"Media"> | string
   createdAt?: Prisma.DateTimeFilter<"Media"> | Date | string
+}
+
+export type MediaCreateWithoutPostInput = {
+  id?: string
+  url: string
+  type: string
+  caption?: string | null
+  publicId?: string | null
+  bytes?: number | null
+  width?: number | null
+  height?: number | null
+  duration?: number | null
+  status?: string
+  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutMediaInput
+}
+
+export type MediaUncheckedCreateWithoutPostInput = {
+  id?: string
+  userId: string
+  url: string
+  type: string
+  caption?: string | null
+  publicId?: string | null
+  bytes?: number | null
+  width?: number | null
+  height?: number | null
+  duration?: number | null
+  status?: string
+  createdAt?: Date | string
+}
+
+export type MediaCreateOrConnectWithoutPostInput = {
+  where: Prisma.MediaWhereUniqueInput
+  create: Prisma.XOR<Prisma.MediaCreateWithoutPostInput, Prisma.MediaUncheckedCreateWithoutPostInput>
+}
+
+export type MediaUpsertWithoutPostInput = {
+  update: Prisma.XOR<Prisma.MediaUpdateWithoutPostInput, Prisma.MediaUncheckedUpdateWithoutPostInput>
+  create: Prisma.XOR<Prisma.MediaCreateWithoutPostInput, Prisma.MediaUncheckedCreateWithoutPostInput>
+  where?: Prisma.MediaWhereInput
+}
+
+export type MediaUpdateToOneWithWhereWithoutPostInput = {
+  where?: Prisma.MediaWhereInput
+  data: Prisma.XOR<Prisma.MediaUpdateWithoutPostInput, Prisma.MediaUncheckedUpdateWithoutPostInput>
+}
+
+export type MediaUpdateWithoutPostInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutMediaNestedInput
+}
+
+export type MediaUncheckedUpdateWithoutPostInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type MediaCreateManyUserInput = {
@@ -447,6 +765,12 @@ export type MediaCreateManyUserInput = {
   url: string
   type: string
   caption?: string | null
+  publicId?: string | null
+  bytes?: number | null
+  width?: number | null
+  height?: number | null
+  duration?: number | null
+  status?: string
   createdAt?: Date | string
 }
 
@@ -455,7 +779,14 @@ export type MediaUpdateWithoutUserInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  post?: Prisma.UserPostUpdateOneWithoutMediaNestedInput
 }
 
 export type MediaUncheckedUpdateWithoutUserInput = {
@@ -463,7 +794,14 @@ export type MediaUncheckedUpdateWithoutUserInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  post?: Prisma.UserPostUncheckedUpdateOneWithoutMediaNestedInput
 }
 
 export type MediaUncheckedUpdateManyWithoutUserInput = {
@@ -471,6 +809,12 @@ export type MediaUncheckedUpdateManyWithoutUserInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -482,8 +826,15 @@ export type MediaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   url?: boolean
   type?: boolean
   caption?: boolean
+  publicId?: boolean
+  bytes?: boolean
+  width?: boolean
+  height?: boolean
+  duration?: boolean
+  status?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  post?: boolean | Prisma.Media$postArgs<ExtArgs>
 }, ExtArgs["result"]["media"]>
 
 
@@ -494,18 +845,26 @@ export type MediaSelectScalar = {
   url?: boolean
   type?: boolean
   caption?: boolean
+  publicId?: boolean
+  bytes?: boolean
+  width?: boolean
+  height?: boolean
+  duration?: boolean
+  status?: boolean
   createdAt?: boolean
 }
 
-export type MediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "url" | "type" | "caption" | "createdAt", ExtArgs["result"]["media"]>
+export type MediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "url" | "type" | "caption" | "publicId" | "bytes" | "width" | "height" | "duration" | "status" | "createdAt", ExtArgs["result"]["media"]>
 export type MediaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  post?: boolean | Prisma.Media$postArgs<ExtArgs>
 }
 
 export type $MediaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Media"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    post: Prisma.$UserPostPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -513,6 +872,12 @@ export type $MediaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     url: string
     type: string
     caption: string | null
+    publicId: string | null
+    bytes: number | null
+    width: number | null
+    height: number | null
+    duration: number | null
+    status: string
     createdAt: Date
   }, ExtArgs["result"]["media"]>
   composites: {}
@@ -855,6 +1220,7 @@ readonly fields: MediaFieldRefs;
 export interface Prisma__MediaClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  post<T extends Prisma.Media$postArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$postArgs<ExtArgs>>): Prisma.Prisma__UserPostClient<runtime.Types.Result.GetResult<Prisma.$UserPostPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -889,6 +1255,12 @@ export interface MediaFieldRefs {
   readonly url: Prisma.FieldRef<"Media", 'String'>
   readonly type: Prisma.FieldRef<"Media", 'String'>
   readonly caption: Prisma.FieldRef<"Media", 'String'>
+  readonly publicId: Prisma.FieldRef<"Media", 'String'>
+  readonly bytes: Prisma.FieldRef<"Media", 'Int'>
+  readonly width: Prisma.FieldRef<"Media", 'Int'>
+  readonly height: Prisma.FieldRef<"Media", 'Int'>
+  readonly duration: Prisma.FieldRef<"Media", 'Int'>
+  readonly status: Prisma.FieldRef<"Media", 'String'>
   readonly createdAt: Prisma.FieldRef<"Media", 'DateTime'>
 }
     
@@ -1230,6 +1602,25 @@ export type MediaDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Media to delete.
    */
   limit?: number
+}
+
+/**
+ * Media.post
+ */
+export type Media$postArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserPost
+   */
+  select?: Prisma.UserPostSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserPost
+   */
+  omit?: Prisma.UserPostOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserPostInclude<ExtArgs> | null
+  where?: Prisma.UserPostWhereInput
 }
 
 /**

@@ -451,7 +451,8 @@ export const ModelName = {
   DriverEarning: 'DriverEarning',
   RideRating: 'RideRating',
   RideMessage: 'RideMessage',
-  RideSosEvent: 'RideSosEvent'
+  RideSosEvent: 'RideSosEvent',
+  Report: 'Report'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -467,7 +468,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "hostProfile" | "hostStaff" | "verificationDocument" | "stay" | "stayPhoto" | "stayAmenity" | "stayPolicy" | "stayNearby" | "uniquePropertyDetail" | "wholePropertyDetail" | "roomType" | "roomInventory" | "roomBed" | "flight" | "booking" | "voucher" | "voucherWallet" | "voucherAssignment" | "activity" | "vehicle" | "ownerEarning" | "payoutAccount" | "payout" | "payoutItem" | "moderationLog" | "review" | "comment" | "like" | "follow" | "savedItem" | "cartItem" | "product" | "tripPlan" | "tripPlanItem" | "userPost" | "mediaLike" | "mediaComment" | "userPostLike" | "bankPrivilege" | "driverProfile" | "media" | "vehiclePartner" | "partnerBranch" | "vehiclePartnerDocument" | "vehicleCategory" | "vehiclePhoto" | "vehicleDocument" | "vehicleBlock" | "rentalDetail" | "payment" | "partnerEarning" | "commissionChangeLog" | "platformSetting" | "rideTier" | "driverVehicle" | "driverDocument" | "savedAddress" | "rideJob" | "rideAddon" | "parcelDetail" | "rideStatusLog" | "driverLocation" | "ridePayment" | "driverEarning" | "rideRating" | "rideMessage" | "rideSosEvent"
+    modelProps: "user" | "hostProfile" | "hostStaff" | "verificationDocument" | "stay" | "stayPhoto" | "stayAmenity" | "stayPolicy" | "stayNearby" | "uniquePropertyDetail" | "wholePropertyDetail" | "roomType" | "roomInventory" | "roomBed" | "flight" | "booking" | "voucher" | "voucherWallet" | "voucherAssignment" | "activity" | "vehicle" | "ownerEarning" | "payoutAccount" | "payout" | "payoutItem" | "moderationLog" | "review" | "comment" | "like" | "follow" | "savedItem" | "cartItem" | "product" | "tripPlan" | "tripPlanItem" | "userPost" | "mediaLike" | "mediaComment" | "userPostLike" | "bankPrivilege" | "driverProfile" | "media" | "vehiclePartner" | "partnerBranch" | "vehiclePartnerDocument" | "vehicleCategory" | "vehiclePhoto" | "vehicleDocument" | "vehicleBlock" | "rentalDetail" | "payment" | "partnerEarning" | "commissionChangeLog" | "platformSetting" | "rideTier" | "driverVehicle" | "driverDocument" | "savedAddress" | "rideJob" | "rideAddon" | "parcelDetail" | "rideStatusLog" | "driverLocation" | "ridePayment" | "driverEarning" | "rideRating" | "rideMessage" | "rideSosEvent" | "report"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4959,6 +4960,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Report: {
+      payload: Prisma.$ReportPayload<ExtArgs>
+      fields: Prisma.ReportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
+        }
+        findFirst: {
+          args: Prisma.ReportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
+        }
+        findMany: {
+          args: Prisma.ReportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>[]
+        }
+        create: {
+          args: Prisma.ReportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
+        }
+        createMany: {
+          args: Prisma.ReportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ReportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
+        }
+        update: {
+          args: Prisma.ReportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ReportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
+        }
+        aggregate: {
+          args: Prisma.ReportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReport>
+        }
+        groupBy: {
+          args: Prisma.ReportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -5531,7 +5598,12 @@ export const UserPostScalarFieldEnum = {
   userId: 'userId',
   caption: 'caption',
   mediaUrl: 'mediaUrl',
+  type: 'type',
   likes: 'likes',
+  commentCount: 'commentCount',
+  status: 'status',
+  stayId: 'stayId',
+  mediaId: 'mediaId',
   createdAt: 'createdAt'
 } as const
 
@@ -5553,6 +5625,7 @@ export const MediaCommentScalarFieldEnum = {
   postId: 'postId',
   userId: 'userId',
   text: 'text',
+  status: 'status',
   createdAt: 'createdAt'
 } as const
 
@@ -5609,6 +5682,12 @@ export const MediaScalarFieldEnum = {
   url: 'url',
   type: 'type',
   caption: 'caption',
+  publicId: 'publicId',
+  bytes: 'bytes',
+  width: 'width',
+  height: 'height',
+  duration: 'duration',
+  status: 'status',
   createdAt: 'createdAt'
 } as const
 
@@ -6071,6 +6150,22 @@ export const RideSosEventScalarFieldEnum = {
 export type RideSosEventScalarFieldEnum = (typeof RideSosEventScalarFieldEnum)[keyof typeof RideSosEventScalarFieldEnum]
 
 
+export const ReportScalarFieldEnum = {
+  id: 'id',
+  targetType: 'targetType',
+  targetId: 'targetId',
+  reporterId: 'reporterId',
+  reason: 'reason',
+  detail: 'detail',
+  status: 'status',
+  handledBy: 'handledBy',
+  handledAt: 'handledAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ReportScalarFieldEnum = (typeof ReportScalarFieldEnum)[keyof typeof ReportScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -6522,7 +6617,11 @@ export const UserPostOrderByRelevanceFieldEnum = {
   id: 'id',
   userId: 'userId',
   caption: 'caption',
-  mediaUrl: 'mediaUrl'
+  mediaUrl: 'mediaUrl',
+  type: 'type',
+  status: 'status',
+  stayId: 'stayId',
+  mediaId: 'mediaId'
 } as const
 
 export type UserPostOrderByRelevanceFieldEnum = (typeof UserPostOrderByRelevanceFieldEnum)[keyof typeof UserPostOrderByRelevanceFieldEnum]
@@ -6541,7 +6640,8 @@ export const MediaCommentOrderByRelevanceFieldEnum = {
   id: 'id',
   postId: 'postId',
   userId: 'userId',
-  text: 'text'
+  text: 'text',
+  status: 'status'
 } as const
 
 export type MediaCommentOrderByRelevanceFieldEnum = (typeof MediaCommentOrderByRelevanceFieldEnum)[keyof typeof MediaCommentOrderByRelevanceFieldEnum]
@@ -6583,7 +6683,9 @@ export const MediaOrderByRelevanceFieldEnum = {
   userId: 'userId',
   url: 'url',
   type: 'type',
-  caption: 'caption'
+  caption: 'caption',
+  publicId: 'publicId',
+  status: 'status'
 } as const
 
 export type MediaOrderByRelevanceFieldEnum = (typeof MediaOrderByRelevanceFieldEnum)[keyof typeof MediaOrderByRelevanceFieldEnum]
@@ -6887,6 +6989,20 @@ export const RideSosEventOrderByRelevanceFieldEnum = {
 } as const
 
 export type RideSosEventOrderByRelevanceFieldEnum = (typeof RideSosEventOrderByRelevanceFieldEnum)[keyof typeof RideSosEventOrderByRelevanceFieldEnum]
+
+
+export const ReportOrderByRelevanceFieldEnum = {
+  id: 'id',
+  targetType: 'targetType',
+  targetId: 'targetId',
+  reporterId: 'reporterId',
+  reason: 'reason',
+  detail: 'detail',
+  status: 'status',
+  handledBy: 'handledBy'
+} as const
+
+export type ReportOrderByRelevanceFieldEnum = (typeof ReportOrderByRelevanceFieldEnum)[keyof typeof ReportOrderByRelevanceFieldEnum]
 
 
 
@@ -7279,6 +7395,7 @@ export type GlobalOmitConfig = {
   rideRating?: Prisma.RideRatingOmit
   rideMessage?: Prisma.RideMessageOmit
   rideSosEvent?: Prisma.RideSosEventOmit
+  report?: Prisma.ReportOmit
 }
 
 /* Types for Logging */

@@ -377,3 +377,8 @@ export type RideMessage = Prisma.RideMessageModel
  * 
  */
 export type RideSosEvent = Prisma.RideSosEventModel
+/**
+ * Model Report
+ * 
+ */
+export type Report = Prisma.ReportModel

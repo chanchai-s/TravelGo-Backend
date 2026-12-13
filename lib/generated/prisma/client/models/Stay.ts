@@ -428,6 +428,7 @@ export type StayWhereInput = {
   reviews?: Prisma.ReviewListRelationFilter
   inventories?: Prisma.RoomInventoryListRelationFilter
   nearbyPlaces?: Prisma.StayNearbyListRelationFilter
+  posts?: Prisma.UserPostListRelationFilter
 }
 
 export type StayOrderByWithRelationInput = {
@@ -470,6 +471,7 @@ export type StayOrderByWithRelationInput = {
   reviews?: Prisma.ReviewOrderByRelationAggregateInput
   inventories?: Prisma.RoomInventoryOrderByRelationAggregateInput
   nearbyPlaces?: Prisma.StayNearbyOrderByRelationAggregateInput
+  posts?: Prisma.UserPostOrderByRelationAggregateInput
   _relevance?: Prisma.StayOrderByRelevanceInput
 }
 
@@ -516,6 +518,7 @@ export type StayWhereUniqueInput = Prisma.AtLeast<{
   reviews?: Prisma.ReviewListRelationFilter
   inventories?: Prisma.RoomInventoryListRelationFilter
   nearbyPlaces?: Prisma.StayNearbyListRelationFilter
+  posts?: Prisma.UserPostListRelationFilter
 }, "id" | "draftKey">
 
 export type StayOrderByWithAggregationInput = {
@@ -625,6 +628,7 @@ export type StayCreateInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostCreateNestedManyWithoutStayInput
 }
 
 export type StayUncheckedCreateInput = {
@@ -666,6 +670,7 @@ export type StayUncheckedCreateInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryUncheckedCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostUncheckedCreateNestedManyWithoutStayInput
 }
 
 export type StayUpdateInput = {
@@ -707,6 +712,7 @@ export type StayUpdateInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUpdateManyWithoutStayNestedInput
 }
 
 export type StayUncheckedUpdateInput = {
@@ -748,6 +754,7 @@ export type StayUncheckedUpdateInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUncheckedUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUncheckedUpdateManyWithoutStayNestedInput
 }
 
 export type StayCreateManyInput = {
@@ -1215,6 +1222,22 @@ export type StayUpdateOneWithoutReviewsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StayUpdateToOneWithWhereWithoutReviewsInput, Prisma.StayUpdateWithoutReviewsInput>, Prisma.StayUncheckedUpdateWithoutReviewsInput>
 }
 
+export type StayCreateNestedOneWithoutPostsInput = {
+  create?: Prisma.XOR<Prisma.StayCreateWithoutPostsInput, Prisma.StayUncheckedCreateWithoutPostsInput>
+  connectOrCreate?: Prisma.StayCreateOrConnectWithoutPostsInput
+  connect?: Prisma.StayWhereUniqueInput
+}
+
+export type StayUpdateOneWithoutPostsNestedInput = {
+  create?: Prisma.XOR<Prisma.StayCreateWithoutPostsInput, Prisma.StayUncheckedCreateWithoutPostsInput>
+  connectOrCreate?: Prisma.StayCreateOrConnectWithoutPostsInput
+  upsert?: Prisma.StayUpsertWithoutPostsInput
+  disconnect?: Prisma.StayWhereInput | boolean
+  delete?: Prisma.StayWhereInput | boolean
+  connect?: Prisma.StayWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StayUpdateToOneWithWhereWithoutPostsInput, Prisma.StayUpdateWithoutPostsInput>, Prisma.StayUncheckedUpdateWithoutPostsInput>
+}
+
 export type StayCreateWithoutHostInput = {
   id?: string
   name: string
@@ -1253,6 +1276,7 @@ export type StayCreateWithoutHostInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostCreateNestedManyWithoutStayInput
 }
 
 export type StayUncheckedCreateWithoutHostInput = {
@@ -1293,6 +1317,7 @@ export type StayUncheckedCreateWithoutHostInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryUncheckedCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostUncheckedCreateNestedManyWithoutStayInput
 }
 
 export type StayCreateOrConnectWithoutHostInput = {
@@ -1392,6 +1417,7 @@ export type StayCreateWithoutPhotosInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostCreateNestedManyWithoutStayInput
 }
 
 export type StayUncheckedCreateWithoutPhotosInput = {
@@ -1432,6 +1458,7 @@ export type StayUncheckedCreateWithoutPhotosInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryUncheckedCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostUncheckedCreateNestedManyWithoutStayInput
 }
 
 export type StayCreateOrConnectWithoutPhotosInput = {
@@ -1488,6 +1515,7 @@ export type StayUpdateWithoutPhotosInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUpdateManyWithoutStayNestedInput
 }
 
 export type StayUncheckedUpdateWithoutPhotosInput = {
@@ -1528,6 +1556,7 @@ export type StayUncheckedUpdateWithoutPhotosInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUncheckedUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUncheckedUpdateManyWithoutStayNestedInput
 }
 
 export type StayCreateWithoutAmenitiesInput = {
@@ -1568,6 +1597,7 @@ export type StayCreateWithoutAmenitiesInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostCreateNestedManyWithoutStayInput
 }
 
 export type StayUncheckedCreateWithoutAmenitiesInput = {
@@ -1608,6 +1638,7 @@ export type StayUncheckedCreateWithoutAmenitiesInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryUncheckedCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostUncheckedCreateNestedManyWithoutStayInput
 }
 
 export type StayCreateOrConnectWithoutAmenitiesInput = {
@@ -1664,6 +1695,7 @@ export type StayUpdateWithoutAmenitiesInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUpdateManyWithoutStayNestedInput
 }
 
 export type StayUncheckedUpdateWithoutAmenitiesInput = {
@@ -1704,6 +1736,7 @@ export type StayUncheckedUpdateWithoutAmenitiesInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUncheckedUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUncheckedUpdateManyWithoutStayNestedInput
 }
 
 export type StayCreateWithoutPoliciesInput = {
@@ -1744,6 +1777,7 @@ export type StayCreateWithoutPoliciesInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostCreateNestedManyWithoutStayInput
 }
 
 export type StayUncheckedCreateWithoutPoliciesInput = {
@@ -1784,6 +1818,7 @@ export type StayUncheckedCreateWithoutPoliciesInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryUncheckedCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostUncheckedCreateNestedManyWithoutStayInput
 }
 
 export type StayCreateOrConnectWithoutPoliciesInput = {
@@ -1840,6 +1875,7 @@ export type StayUpdateWithoutPoliciesInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUpdateManyWithoutStayNestedInput
 }
 
 export type StayUncheckedUpdateWithoutPoliciesInput = {
@@ -1880,6 +1916,7 @@ export type StayUncheckedUpdateWithoutPoliciesInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUncheckedUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUncheckedUpdateManyWithoutStayNestedInput
 }
 
 export type StayCreateWithoutNearbyInput = {
@@ -1920,6 +1957,7 @@ export type StayCreateWithoutNearbyInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostCreateNestedManyWithoutStayInput
 }
 
 export type StayUncheckedCreateWithoutNearbyInput = {
@@ -1960,6 +1998,7 @@ export type StayUncheckedCreateWithoutNearbyInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryUncheckedCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostUncheckedCreateNestedManyWithoutStayInput
 }
 
 export type StayCreateOrConnectWithoutNearbyInput = {
@@ -2005,6 +2044,7 @@ export type StayCreateWithoutNearbyPlacesInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutStayInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryCreateNestedManyWithoutStayInput
+  posts?: Prisma.UserPostCreateNestedManyWithoutStayInput
 }
 
 export type StayUncheckedCreateWithoutNearbyPlacesInput = {
@@ -2045,6 +2085,7 @@ export type StayUncheckedCreateWithoutNearbyPlacesInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutStayInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryUncheckedCreateNestedManyWithoutStayInput
+  posts?: Prisma.UserPostUncheckedCreateNestedManyWithoutStayInput
 }
 
 export type StayCreateOrConnectWithoutNearbyPlacesInput = {
@@ -2101,6 +2142,7 @@ export type StayUpdateWithoutNearbyInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUpdateManyWithoutStayNestedInput
 }
 
 export type StayUncheckedUpdateWithoutNearbyInput = {
@@ -2141,6 +2183,7 @@ export type StayUncheckedUpdateWithoutNearbyInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUncheckedUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUncheckedUpdateManyWithoutStayNestedInput
 }
 
 export type StayUpsertWithoutNearbyPlacesInput = {
@@ -2192,6 +2235,7 @@ export type StayUpdateWithoutNearbyPlacesInput = {
   bookings?: Prisma.BookingUpdateManyWithoutStayNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUpdateManyWithoutStayNestedInput
+  posts?: Prisma.UserPostUpdateManyWithoutStayNestedInput
 }
 
 export type StayUncheckedUpdateWithoutNearbyPlacesInput = {
@@ -2232,6 +2276,7 @@ export type StayUncheckedUpdateWithoutNearbyPlacesInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutStayNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUncheckedUpdateManyWithoutStayNestedInput
+  posts?: Prisma.UserPostUncheckedUpdateManyWithoutStayNestedInput
 }
 
 export type StayCreateWithoutUniqueDetailsInput = {
@@ -2272,6 +2317,7 @@ export type StayCreateWithoutUniqueDetailsInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostCreateNestedManyWithoutStayInput
 }
 
 export type StayUncheckedCreateWithoutUniqueDetailsInput = {
@@ -2312,6 +2358,7 @@ export type StayUncheckedCreateWithoutUniqueDetailsInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryUncheckedCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostUncheckedCreateNestedManyWithoutStayInput
 }
 
 export type StayCreateOrConnectWithoutUniqueDetailsInput = {
@@ -2368,6 +2415,7 @@ export type StayUpdateWithoutUniqueDetailsInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUpdateManyWithoutStayNestedInput
 }
 
 export type StayUncheckedUpdateWithoutUniqueDetailsInput = {
@@ -2408,6 +2456,7 @@ export type StayUncheckedUpdateWithoutUniqueDetailsInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUncheckedUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUncheckedUpdateManyWithoutStayNestedInput
 }
 
 export type StayCreateWithoutWholePropertyInput = {
@@ -2448,6 +2497,7 @@ export type StayCreateWithoutWholePropertyInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostCreateNestedManyWithoutStayInput
 }
 
 export type StayUncheckedCreateWithoutWholePropertyInput = {
@@ -2488,6 +2538,7 @@ export type StayUncheckedCreateWithoutWholePropertyInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryUncheckedCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostUncheckedCreateNestedManyWithoutStayInput
 }
 
 export type StayCreateOrConnectWithoutWholePropertyInput = {
@@ -2544,6 +2595,7 @@ export type StayUpdateWithoutWholePropertyInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUpdateManyWithoutStayNestedInput
 }
 
 export type StayUncheckedUpdateWithoutWholePropertyInput = {
@@ -2584,6 +2636,7 @@ export type StayUncheckedUpdateWithoutWholePropertyInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUncheckedUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUncheckedUpdateManyWithoutStayNestedInput
 }
 
 export type StayCreateWithoutRoomTypesInput = {
@@ -2624,6 +2677,7 @@ export type StayCreateWithoutRoomTypesInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostCreateNestedManyWithoutStayInput
 }
 
 export type StayUncheckedCreateWithoutRoomTypesInput = {
@@ -2664,6 +2718,7 @@ export type StayUncheckedCreateWithoutRoomTypesInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryUncheckedCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostUncheckedCreateNestedManyWithoutStayInput
 }
 
 export type StayCreateOrConnectWithoutRoomTypesInput = {
@@ -2720,6 +2775,7 @@ export type StayUpdateWithoutRoomTypesInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUpdateManyWithoutStayNestedInput
 }
 
 export type StayUncheckedUpdateWithoutRoomTypesInput = {
@@ -2760,6 +2816,7 @@ export type StayUncheckedUpdateWithoutRoomTypesInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUncheckedUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUncheckedUpdateManyWithoutStayNestedInput
 }
 
 export type StayCreateWithoutInventoriesInput = {
@@ -2800,6 +2857,7 @@ export type StayCreateWithoutInventoriesInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutStayInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostCreateNestedManyWithoutStayInput
 }
 
 export type StayUncheckedCreateWithoutInventoriesInput = {
@@ -2840,6 +2898,7 @@ export type StayUncheckedCreateWithoutInventoriesInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutStayInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostUncheckedCreateNestedManyWithoutStayInput
 }
 
 export type StayCreateOrConnectWithoutInventoriesInput = {
@@ -2896,6 +2955,7 @@ export type StayUpdateWithoutInventoriesInput = {
   bookings?: Prisma.BookingUpdateManyWithoutStayNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUpdateManyWithoutStayNestedInput
 }
 
 export type StayUncheckedUpdateWithoutInventoriesInput = {
@@ -2936,6 +2996,7 @@ export type StayUncheckedUpdateWithoutInventoriesInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutStayNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUncheckedUpdateManyWithoutStayNestedInput
 }
 
 export type StayCreateWithoutBookingsInput = {
@@ -2976,6 +3037,7 @@ export type StayCreateWithoutBookingsInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostCreateNestedManyWithoutStayInput
 }
 
 export type StayUncheckedCreateWithoutBookingsInput = {
@@ -3016,6 +3078,7 @@ export type StayUncheckedCreateWithoutBookingsInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryUncheckedCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostUncheckedCreateNestedManyWithoutStayInput
 }
 
 export type StayCreateOrConnectWithoutBookingsInput = {
@@ -3072,6 +3135,7 @@ export type StayUpdateWithoutBookingsInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUpdateManyWithoutStayNestedInput
 }
 
 export type StayUncheckedUpdateWithoutBookingsInput = {
@@ -3112,6 +3176,7 @@ export type StayUncheckedUpdateWithoutBookingsInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUncheckedUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUncheckedUpdateManyWithoutStayNestedInput
 }
 
 export type StayCreateWithoutReviewsInput = {
@@ -3152,6 +3217,7 @@ export type StayCreateWithoutReviewsInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostCreateNestedManyWithoutStayInput
 }
 
 export type StayUncheckedCreateWithoutReviewsInput = {
@@ -3192,6 +3258,7 @@ export type StayUncheckedCreateWithoutReviewsInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutStayInput
   inventories?: Prisma.RoomInventoryUncheckedCreateNestedManyWithoutStayInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedCreateNestedManyWithoutStayPlacesInput
+  posts?: Prisma.UserPostUncheckedCreateNestedManyWithoutStayInput
 }
 
 export type StayCreateOrConnectWithoutReviewsInput = {
@@ -3248,6 +3315,7 @@ export type StayUpdateWithoutReviewsInput = {
   bookings?: Prisma.BookingUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUpdateManyWithoutStayNestedInput
 }
 
 export type StayUncheckedUpdateWithoutReviewsInput = {
@@ -3286,6 +3354,187 @@ export type StayUncheckedUpdateWithoutReviewsInput = {
   wholeProperty?: Prisma.WholePropertyDetailUncheckedUpdateOneWithoutStayNestedInput
   roomTypes?: Prisma.RoomTypeUncheckedUpdateManyWithoutStayNestedInput
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutStayNestedInput
+  inventories?: Prisma.RoomInventoryUncheckedUpdateManyWithoutStayNestedInput
+  nearbyPlaces?: Prisma.StayNearbyUncheckedUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUncheckedUpdateManyWithoutStayNestedInput
+}
+
+export type StayCreateWithoutPostsInput = {
+  id?: string
+  name: string
+  propertyType?: $Enums.PropertyType
+  status?: $Enums.PropertyStatus
+  currentStep?: number
+  location: string
+  addressLine?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  tag?: string | null
+  rating?: number | null
+  reviewCount?: number
+  pricePerNight: number
+  imageUrl?: string | null
+  description?: string | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stars?: number | null
+  frontDesk24h?: boolean
+  breakfastIncluded?: boolean
+  reviewedBy?: string | null
+  reviewedAt?: Date | string | null
+  rejectedReason?: string | null
+  draftKey?: string | null
+  host?: Prisma.HostProfileCreateNestedOneWithoutStaysInput
+  photos?: Prisma.StayPhotoCreateNestedManyWithoutStayInput
+  amenities?: Prisma.StayAmenityCreateNestedOneWithoutStayInput
+  policies?: Prisma.StayPolicyCreateNestedOneWithoutStayInput
+  nearby?: Prisma.StayNearbyCreateNestedManyWithoutStayInput
+  uniqueDetails?: Prisma.UniquePropertyDetailCreateNestedOneWithoutStayInput
+  wholeProperty?: Prisma.WholePropertyDetailCreateNestedOneWithoutStayInput
+  roomTypes?: Prisma.RoomTypeCreateNestedManyWithoutStayInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutStayInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutStayInput
+  inventories?: Prisma.RoomInventoryCreateNestedManyWithoutStayInput
+  nearbyPlaces?: Prisma.StayNearbyCreateNestedManyWithoutStayPlacesInput
+}
+
+export type StayUncheckedCreateWithoutPostsInput = {
+  id?: string
+  name: string
+  propertyType?: $Enums.PropertyType
+  status?: $Enums.PropertyStatus
+  currentStep?: number
+  location: string
+  addressLine?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  tag?: string | null
+  rating?: number | null
+  reviewCount?: number
+  pricePerNight: number
+  imageUrl?: string | null
+  description?: string | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stars?: number | null
+  frontDesk24h?: boolean
+  breakfastIncluded?: boolean
+  reviewedBy?: string | null
+  reviewedAt?: Date | string | null
+  rejectedReason?: string | null
+  hostId?: string | null
+  draftKey?: string | null
+  photos?: Prisma.StayPhotoUncheckedCreateNestedManyWithoutStayInput
+  amenities?: Prisma.StayAmenityUncheckedCreateNestedOneWithoutStayInput
+  policies?: Prisma.StayPolicyUncheckedCreateNestedOneWithoutStayInput
+  nearby?: Prisma.StayNearbyUncheckedCreateNestedManyWithoutStayInput
+  uniqueDetails?: Prisma.UniquePropertyDetailUncheckedCreateNestedOneWithoutStayInput
+  wholeProperty?: Prisma.WholePropertyDetailUncheckedCreateNestedOneWithoutStayInput
+  roomTypes?: Prisma.RoomTypeUncheckedCreateNestedManyWithoutStayInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutStayInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutStayInput
+  inventories?: Prisma.RoomInventoryUncheckedCreateNestedManyWithoutStayInput
+  nearbyPlaces?: Prisma.StayNearbyUncheckedCreateNestedManyWithoutStayPlacesInput
+}
+
+export type StayCreateOrConnectWithoutPostsInput = {
+  where: Prisma.StayWhereUniqueInput
+  create: Prisma.XOR<Prisma.StayCreateWithoutPostsInput, Prisma.StayUncheckedCreateWithoutPostsInput>
+}
+
+export type StayUpsertWithoutPostsInput = {
+  update: Prisma.XOR<Prisma.StayUpdateWithoutPostsInput, Prisma.StayUncheckedUpdateWithoutPostsInput>
+  create: Prisma.XOR<Prisma.StayCreateWithoutPostsInput, Prisma.StayUncheckedCreateWithoutPostsInput>
+  where?: Prisma.StayWhereInput
+}
+
+export type StayUpdateToOneWithWhereWithoutPostsInput = {
+  where?: Prisma.StayWhereInput
+  data: Prisma.XOR<Prisma.StayUpdateWithoutPostsInput, Prisma.StayUncheckedUpdateWithoutPostsInput>
+}
+
+export type StayUpdateWithoutPostsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
+  status?: Prisma.EnumPropertyStatusFieldUpdateOperationsInput | $Enums.PropertyStatus
+  currentStep?: Prisma.IntFieldUpdateOperationsInput | number
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  reviewCount?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerNight?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stars?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  frontDesk24h?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  breakfastIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  host?: Prisma.HostProfileUpdateOneWithoutStaysNestedInput
+  photos?: Prisma.StayPhotoUpdateManyWithoutStayNestedInput
+  amenities?: Prisma.StayAmenityUpdateOneWithoutStayNestedInput
+  policies?: Prisma.StayPolicyUpdateOneWithoutStayNestedInput
+  nearby?: Prisma.StayNearbyUpdateManyWithoutStayNestedInput
+  uniqueDetails?: Prisma.UniquePropertyDetailUpdateOneWithoutStayNestedInput
+  wholeProperty?: Prisma.WholePropertyDetailUpdateOneWithoutStayNestedInput
+  roomTypes?: Prisma.RoomTypeUpdateManyWithoutStayNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutStayNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutStayNestedInput
+  inventories?: Prisma.RoomInventoryUpdateManyWithoutStayNestedInput
+  nearbyPlaces?: Prisma.StayNearbyUpdateManyWithoutStayPlacesNestedInput
+}
+
+export type StayUncheckedUpdateWithoutPostsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
+  status?: Prisma.EnumPropertyStatusFieldUpdateOperationsInput | $Enums.PropertyStatus
+  currentStep?: Prisma.IntFieldUpdateOperationsInput | number
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  reviewCount?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerNight?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stars?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  frontDesk24h?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  breakfastIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hostId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photos?: Prisma.StayPhotoUncheckedUpdateManyWithoutStayNestedInput
+  amenities?: Prisma.StayAmenityUncheckedUpdateOneWithoutStayNestedInput
+  policies?: Prisma.StayPolicyUncheckedUpdateOneWithoutStayNestedInput
+  nearby?: Prisma.StayNearbyUncheckedUpdateManyWithoutStayNestedInput
+  uniqueDetails?: Prisma.UniquePropertyDetailUncheckedUpdateOneWithoutStayNestedInput
+  wholeProperty?: Prisma.WholePropertyDetailUncheckedUpdateOneWithoutStayNestedInput
+  roomTypes?: Prisma.RoomTypeUncheckedUpdateManyWithoutStayNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutStayNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUncheckedUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedUpdateManyWithoutStayPlacesNestedInput
 }
@@ -3357,6 +3606,7 @@ export type StayUpdateWithoutHostInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUpdateManyWithoutStayNestedInput
 }
 
 export type StayUncheckedUpdateWithoutHostInput = {
@@ -3397,6 +3647,7 @@ export type StayUncheckedUpdateWithoutHostInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutStayNestedInput
   inventories?: Prisma.RoomInventoryUncheckedUpdateManyWithoutStayNestedInput
   nearbyPlaces?: Prisma.StayNearbyUncheckedUpdateManyWithoutStayPlacesNestedInput
+  posts?: Prisma.UserPostUncheckedUpdateManyWithoutStayNestedInput
 }
 
 export type StayUncheckedUpdateManyWithoutHostInput = {
@@ -3441,6 +3692,7 @@ export type StayCountOutputType = {
   reviews: number
   inventories: number
   nearbyPlaces: number
+  posts: number
 }
 
 export type StayCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3451,6 +3703,7 @@ export type StayCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   reviews?: boolean | StayCountOutputTypeCountReviewsArgs
   inventories?: boolean | StayCountOutputTypeCountInventoriesArgs
   nearbyPlaces?: boolean | StayCountOutputTypeCountNearbyPlacesArgs
+  posts?: boolean | StayCountOutputTypeCountPostsArgs
 }
 
 /**
@@ -3512,6 +3765,13 @@ export type StayCountOutputTypeCountNearbyPlacesArgs<ExtArgs extends runtime.Typ
   where?: Prisma.StayNearbyWhereInput
 }
 
+/**
+ * StayCountOutputType without action
+ */
+export type StayCountOutputTypeCountPostsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserPostWhereInput
+}
+
 
 export type StaySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3553,6 +3813,7 @@ export type StaySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   reviews?: boolean | Prisma.Stay$reviewsArgs<ExtArgs>
   inventories?: boolean | Prisma.Stay$inventoriesArgs<ExtArgs>
   nearbyPlaces?: boolean | Prisma.Stay$nearbyPlacesArgs<ExtArgs>
+  posts?: boolean | Prisma.Stay$postsArgs<ExtArgs>
   _count?: boolean | Prisma.StayCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["stay"]>
 
@@ -3602,6 +3863,7 @@ export type StayInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   reviews?: boolean | Prisma.Stay$reviewsArgs<ExtArgs>
   inventories?: boolean | Prisma.Stay$inventoriesArgs<ExtArgs>
   nearbyPlaces?: boolean | Prisma.Stay$nearbyPlacesArgs<ExtArgs>
+  posts?: boolean | Prisma.Stay$postsArgs<ExtArgs>
   _count?: boolean | Prisma.StayCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -3620,6 +3882,7 @@ export type $StayPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     reviews: Prisma.$ReviewPayload<ExtArgs>[]
     inventories: Prisma.$RoomInventoryPayload<ExtArgs>[]
     nearbyPlaces: Prisma.$StayNearbyPayload<ExtArgs>[]
+    posts: Prisma.$UserPostPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -4001,6 +4264,7 @@ export interface Prisma__StayClient<T, Null = never, ExtArgs extends runtime.Typ
   reviews<T extends Prisma.Stay$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Stay$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inventories<T extends Prisma.Stay$inventoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Stay$inventoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoomInventoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   nearbyPlaces<T extends Prisma.Stay$nearbyPlacesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Stay$nearbyPlacesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StayNearbyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  posts<T extends Prisma.Stay$postsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Stay$postsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4660,6 +4924,30 @@ export type Stay$nearbyPlacesArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.StayNearbyScalarFieldEnum | Prisma.StayNearbyScalarFieldEnum[]
+}
+
+/**
+ * Stay.posts
+ */
+export type Stay$postsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserPost
+   */
+  select?: Prisma.UserPostSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserPost
+   */
+  omit?: Prisma.UserPostOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserPostInclude<ExtArgs> | null
+  where?: Prisma.UserPostWhereInput
+  orderBy?: Prisma.UserPostOrderByWithRelationInput | Prisma.UserPostOrderByWithRelationInput[]
+  cursor?: Prisma.UserPostWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserPostScalarFieldEnum | Prisma.UserPostScalarFieldEnum[]
 }
 
 /**

@@ -239,6 +239,7 @@ export type UserWhereInput = {
   voucherAssignments?: Prisma.VoucherAssignmentListRelationFilter
   hostStaff?: Prisma.HostStaffListRelationFilter
   media?: Prisma.MediaListRelationFilter
+  reports?: Prisma.ReportListRelationFilter
   hostProfile?: Prisma.XOR<Prisma.HostProfileNullableScalarRelationFilter, Prisma.HostProfileWhereInput> | null
   driverProfile?: Prisma.XOR<Prisma.DriverProfileNullableScalarRelationFilter, Prisma.DriverProfileWhereInput> | null
   vehiclePartner?: Prisma.XOR<Prisma.VehiclePartnerNullableScalarRelationFilter, Prisma.VehiclePartnerWhereInput> | null
@@ -277,6 +278,7 @@ export type UserOrderByWithRelationInput = {
   voucherAssignments?: Prisma.VoucherAssignmentOrderByRelationAggregateInput
   hostStaff?: Prisma.HostStaffOrderByRelationAggregateInput
   media?: Prisma.MediaOrderByRelationAggregateInput
+  reports?: Prisma.ReportOrderByRelationAggregateInput
   hostProfile?: Prisma.HostProfileOrderByWithRelationInput
   driverProfile?: Prisma.DriverProfileOrderByWithRelationInput
   vehiclePartner?: Prisma.VehiclePartnerOrderByWithRelationInput
@@ -319,6 +321,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   voucherAssignments?: Prisma.VoucherAssignmentListRelationFilter
   hostStaff?: Prisma.HostStaffListRelationFilter
   media?: Prisma.MediaListRelationFilter
+  reports?: Prisma.ReportListRelationFilter
   hostProfile?: Prisma.XOR<Prisma.HostProfileNullableScalarRelationFilter, Prisma.HostProfileWhereInput> | null
   driverProfile?: Prisma.XOR<Prisma.DriverProfileNullableScalarRelationFilter, Prisma.DriverProfileWhereInput> | null
   vehiclePartner?: Prisma.XOR<Prisma.VehiclePartnerNullableScalarRelationFilter, Prisma.VehiclePartnerWhereInput> | null
@@ -389,6 +392,7 @@ export type UserCreateInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -427,6 +431,7 @@ export type UserUncheckedCreateInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -465,6 +470,7 @@ export type UserUpdateInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -503,6 +509,7 @@ export type UserUncheckedUpdateInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -975,6 +982,20 @@ export type UserUpdateOneWithoutDriverJobsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDriverJobsInput, Prisma.UserUpdateWithoutDriverJobsInput>, Prisma.UserUncheckedUpdateWithoutDriverJobsInput>
 }
 
+export type UserCreateNestedOneWithoutReportsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReportsInput, Prisma.UserUncheckedCreateWithoutReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReportsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReportsInput, Prisma.UserUncheckedCreateWithoutReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReportsInput
+  upsert?: Prisma.UserUpsertWithoutReportsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReportsInput, Prisma.UserUpdateWithoutReportsInput>, Prisma.UserUncheckedUpdateWithoutReportsInput>
+}
+
 export type UserCreateWithoutHostProfileInput = {
   id?: string
   name: string
@@ -1003,6 +1024,7 @@ export type UserCreateWithoutHostProfileInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
   savedAddresses?: Prisma.SavedAddressCreateNestedManyWithoutUserInput
@@ -1040,6 +1062,7 @@ export type UserUncheckedCreateWithoutHostProfileInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
   savedAddresses?: Prisma.SavedAddressUncheckedCreateNestedManyWithoutUserInput
@@ -1093,6 +1116,7 @@ export type UserUpdateWithoutHostProfileInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
   savedAddresses?: Prisma.SavedAddressUpdateManyWithoutUserNestedInput
@@ -1130,6 +1154,7 @@ export type UserUncheckedUpdateWithoutHostProfileInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
   savedAddresses?: Prisma.SavedAddressUncheckedUpdateManyWithoutUserNestedInput
@@ -1166,6 +1191,7 @@ export type UserCreateWithoutHostStaffInput = {
   userPostLikes?: Prisma.UserPostLikeCreateNestedManyWithoutUserInput
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -1203,6 +1229,7 @@ export type UserUncheckedCreateWithoutHostStaffInput = {
   userPostLikes?: Prisma.UserPostLikeUncheckedCreateNestedManyWithoutUserInput
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -1256,6 +1283,7 @@ export type UserUpdateWithoutHostStaffInput = {
   userPostLikes?: Prisma.UserPostLikeUpdateManyWithoutUserNestedInput
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -1293,6 +1321,7 @@ export type UserUncheckedUpdateWithoutHostStaffInput = {
   userPostLikes?: Prisma.UserPostLikeUncheckedUpdateManyWithoutUserNestedInput
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -1330,6 +1359,7 @@ export type UserCreateWithoutBookingsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -1367,6 +1397,7 @@ export type UserUncheckedCreateWithoutBookingsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -1420,6 +1451,7 @@ export type UserUpdateWithoutBookingsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -1457,6 +1489,7 @@ export type UserUncheckedUpdateWithoutBookingsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -1494,6 +1527,7 @@ export type UserCreateWithoutWalletInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -1531,6 +1565,7 @@ export type UserUncheckedCreateWithoutWalletInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -1584,6 +1619,7 @@ export type UserUpdateWithoutWalletInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -1621,6 +1657,7 @@ export type UserUncheckedUpdateWithoutWalletInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -1658,6 +1695,7 @@ export type UserCreateWithoutVoucherAssignmentsInput = {
   userPostLikes?: Prisma.UserPostLikeCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -1695,6 +1733,7 @@ export type UserUncheckedCreateWithoutVoucherAssignmentsInput = {
   userPostLikes?: Prisma.UserPostLikeUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -1748,6 +1787,7 @@ export type UserUpdateWithoutVoucherAssignmentsInput = {
   userPostLikes?: Prisma.UserPostLikeUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -1785,6 +1825,7 @@ export type UserUncheckedUpdateWithoutVoucherAssignmentsInput = {
   userPostLikes?: Prisma.UserPostLikeUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -1822,6 +1863,7 @@ export type UserCreateWithoutReviewsWrittenInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -1859,6 +1901,7 @@ export type UserUncheckedCreateWithoutReviewsWrittenInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -1912,6 +1955,7 @@ export type UserUpdateWithoutReviewsWrittenInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -1949,6 +1993,7 @@ export type UserUncheckedUpdateWithoutReviewsWrittenInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -1986,6 +2031,7 @@ export type UserCreateWithoutCommentsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -2023,6 +2069,7 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -2076,6 +2123,7 @@ export type UserUpdateWithoutCommentsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -2113,6 +2161,7 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -2150,6 +2199,7 @@ export type UserCreateWithoutLikesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -2187,6 +2237,7 @@ export type UserUncheckedCreateWithoutLikesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -2240,6 +2291,7 @@ export type UserUpdateWithoutLikesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -2277,6 +2329,7 @@ export type UserUncheckedUpdateWithoutLikesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -2314,6 +2367,7 @@ export type UserCreateWithoutFollowsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -2351,6 +2405,7 @@ export type UserUncheckedCreateWithoutFollowsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -2393,6 +2448,7 @@ export type UserCreateWithoutFollowingInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -2430,6 +2486,7 @@ export type UserUncheckedCreateWithoutFollowingInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -2483,6 +2540,7 @@ export type UserUpdateWithoutFollowsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -2520,6 +2578,7 @@ export type UserUncheckedUpdateWithoutFollowsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -2568,6 +2627,7 @@ export type UserUpdateWithoutFollowingInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -2605,6 +2665,7 @@ export type UserUncheckedUpdateWithoutFollowingInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -2642,6 +2703,7 @@ export type UserCreateWithoutSavedInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -2679,6 +2741,7 @@ export type UserUncheckedCreateWithoutSavedInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -2732,6 +2795,7 @@ export type UserUpdateWithoutSavedInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -2769,6 +2833,7 @@ export type UserUncheckedUpdateWithoutSavedInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -2806,6 +2871,7 @@ export type UserCreateWithoutCartItemsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -2843,6 +2909,7 @@ export type UserUncheckedCreateWithoutCartItemsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -2896,6 +2963,7 @@ export type UserUpdateWithoutCartItemsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -2933,6 +3001,7 @@ export type UserUncheckedUpdateWithoutCartItemsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -2970,6 +3039,7 @@ export type UserCreateWithoutPlansInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -3007,6 +3077,7 @@ export type UserUncheckedCreateWithoutPlansInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -3060,6 +3131,7 @@ export type UserUpdateWithoutPlansInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -3097,6 +3169,7 @@ export type UserUncheckedUpdateWithoutPlansInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -3134,6 +3207,7 @@ export type UserCreateWithoutUserPostsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -3171,6 +3245,7 @@ export type UserUncheckedCreateWithoutUserPostsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -3224,6 +3299,7 @@ export type UserUpdateWithoutUserPostsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -3261,6 +3337,7 @@ export type UserUncheckedUpdateWithoutUserPostsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -3298,6 +3375,7 @@ export type UserCreateWithoutMediaLikesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -3335,6 +3413,7 @@ export type UserUncheckedCreateWithoutMediaLikesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -3388,6 +3467,7 @@ export type UserUpdateWithoutMediaLikesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -3425,6 +3505,7 @@ export type UserUncheckedUpdateWithoutMediaLikesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -3462,6 +3543,7 @@ export type UserCreateWithoutMediaCommentsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -3499,6 +3581,7 @@ export type UserUncheckedCreateWithoutMediaCommentsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -3552,6 +3635,7 @@ export type UserUpdateWithoutMediaCommentsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -3589,6 +3673,7 @@ export type UserUncheckedUpdateWithoutMediaCommentsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -3626,6 +3711,7 @@ export type UserCreateWithoutUserPostLikesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -3663,6 +3749,7 @@ export type UserUncheckedCreateWithoutUserPostLikesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -3716,6 +3803,7 @@ export type UserUpdateWithoutUserPostLikesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -3753,6 +3841,7 @@ export type UserUncheckedUpdateWithoutUserPostLikesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -3791,6 +3880,7 @@ export type UserCreateWithoutDriverProfileInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
   savedAddresses?: Prisma.SavedAddressCreateNestedManyWithoutUserInput
@@ -3828,6 +3918,7 @@ export type UserUncheckedCreateWithoutDriverProfileInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
   savedAddresses?: Prisma.SavedAddressUncheckedCreateNestedManyWithoutUserInput
@@ -3881,6 +3972,7 @@ export type UserUpdateWithoutDriverProfileInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
   savedAddresses?: Prisma.SavedAddressUpdateManyWithoutUserNestedInput
@@ -3918,6 +4010,7 @@ export type UserUncheckedUpdateWithoutDriverProfileInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
   savedAddresses?: Prisma.SavedAddressUncheckedUpdateManyWithoutUserNestedInput
@@ -3954,6 +4047,7 @@ export type UserCreateWithoutMediaInput = {
   userPostLikes?: Prisma.UserPostLikeCreateNestedManyWithoutUserInput
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -3991,6 +4085,7 @@ export type UserUncheckedCreateWithoutMediaInput = {
   userPostLikes?: Prisma.UserPostLikeUncheckedCreateNestedManyWithoutUserInput
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -4044,6 +4139,7 @@ export type UserUpdateWithoutMediaInput = {
   userPostLikes?: Prisma.UserPostLikeUpdateManyWithoutUserNestedInput
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -4081,6 +4177,7 @@ export type UserUncheckedUpdateWithoutMediaInput = {
   userPostLikes?: Prisma.UserPostLikeUncheckedUpdateManyWithoutUserNestedInput
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -4119,6 +4216,7 @@ export type UserCreateWithoutVehiclePartnerInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   savedAddresses?: Prisma.SavedAddressCreateNestedManyWithoutUserInput
@@ -4156,6 +4254,7 @@ export type UserUncheckedCreateWithoutVehiclePartnerInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   savedAddresses?: Prisma.SavedAddressUncheckedCreateNestedManyWithoutUserInput
@@ -4209,6 +4308,7 @@ export type UserUpdateWithoutVehiclePartnerInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   savedAddresses?: Prisma.SavedAddressUpdateManyWithoutUserNestedInput
@@ -4246,6 +4346,7 @@ export type UserUncheckedUpdateWithoutVehiclePartnerInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   savedAddresses?: Prisma.SavedAddressUncheckedUpdateManyWithoutUserNestedInput
@@ -4283,6 +4384,7 @@ export type UserCreateWithoutDriverVehiclesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -4320,6 +4422,7 @@ export type UserUncheckedCreateWithoutDriverVehiclesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -4373,6 +4476,7 @@ export type UserUpdateWithoutDriverVehiclesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -4410,6 +4514,7 @@ export type UserUncheckedUpdateWithoutDriverVehiclesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -4447,6 +4552,7 @@ export type UserCreateWithoutDriverDocumentsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -4484,6 +4590,7 @@ export type UserUncheckedCreateWithoutDriverDocumentsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -4537,6 +4644,7 @@ export type UserUpdateWithoutDriverDocumentsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -4574,6 +4682,7 @@ export type UserUncheckedUpdateWithoutDriverDocumentsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -4611,6 +4720,7 @@ export type UserCreateWithoutSavedAddressesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -4648,6 +4758,7 @@ export type UserUncheckedCreateWithoutSavedAddressesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -4701,6 +4812,7 @@ export type UserUpdateWithoutSavedAddressesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -4738,6 +4850,7 @@ export type UserUncheckedUpdateWithoutSavedAddressesInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -4775,6 +4888,7 @@ export type UserCreateWithoutRideJobsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -4812,6 +4926,7 @@ export type UserUncheckedCreateWithoutRideJobsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -4854,6 +4969,7 @@ export type UserCreateWithoutDriverJobsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
   media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
@@ -4891,6 +5007,7 @@ export type UserUncheckedCreateWithoutDriverJobsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
   hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutReporterInput
   hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
   driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
@@ -4944,6 +5061,7 @@ export type UserUpdateWithoutRideJobsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -4981,6 +5099,7 @@ export type UserUncheckedUpdateWithoutRideJobsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
@@ -5029,6 +5148,7 @@ export type UserUpdateWithoutDriverJobsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
@@ -5066,11 +5186,180 @@ export type UserUncheckedUpdateWithoutDriverJobsInput = {
   voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
   hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutReporterNestedInput
   hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
   driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
   vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
   savedAddresses?: Prisma.SavedAddressUncheckedUpdateManyWithoutUserNestedInput
   rideJobs?: Prisma.RideJobUncheckedUpdateManyWithoutRiderNestedInput
+  driverVehicles?: Prisma.DriverVehicleUncheckedUpdateManyWithoutUserNestedInput
+  driverDocuments?: Prisma.DriverDocumentUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutReportsInput = {
+  id?: string
+  name: string
+  email: string
+  phone?: string | null
+  password?: string | null
+  role?: $Enums.PlatformRole
+  tier?: string
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bookings?: Prisma.BookingCreateNestedManyWithoutUserInput
+  cartItems?: Prisma.CartItemCreateNestedManyWithoutUserInput
+  saved?: Prisma.SavedItemCreateNestedManyWithoutUserInput
+  wallet?: Prisma.VoucherWalletCreateNestedManyWithoutUserInput
+  plans?: Prisma.TripPlanCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  likes?: Prisma.LikeCreateNestedManyWithoutUserInput
+  follows?: Prisma.FollowCreateNestedManyWithoutFollowerInput
+  following?: Prisma.FollowCreateNestedManyWithoutCreatorInput
+  reviewsWritten?: Prisma.ReviewCreateNestedManyWithoutUserInput
+  mediaLikes?: Prisma.MediaLikeCreateNestedManyWithoutUserInput
+  mediaComments?: Prisma.MediaCommentCreateNestedManyWithoutUserInput
+  userPosts?: Prisma.UserPostCreateNestedManyWithoutUserInput
+  userPostLikes?: Prisma.UserPostLikeCreateNestedManyWithoutUserInput
+  voucherAssignments?: Prisma.VoucherAssignmentCreateNestedManyWithoutUserInput
+  hostStaff?: Prisma.HostStaffCreateNestedManyWithoutUserInput
+  media?: Prisma.MediaCreateNestedManyWithoutUserInput
+  hostProfile?: Prisma.HostProfileCreateNestedOneWithoutUserInput
+  driverProfile?: Prisma.DriverProfileCreateNestedOneWithoutUserInput
+  vehiclePartner?: Prisma.VehiclePartnerCreateNestedOneWithoutUserInput
+  savedAddresses?: Prisma.SavedAddressCreateNestedManyWithoutUserInput
+  rideJobs?: Prisma.RideJobCreateNestedManyWithoutRiderInput
+  driverJobs?: Prisma.RideJobCreateNestedManyWithoutDriverInput
+  driverVehicles?: Prisma.DriverVehicleCreateNestedManyWithoutUserInput
+  driverDocuments?: Prisma.DriverDocumentCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutReportsInput = {
+  id?: string
+  name: string
+  email: string
+  phone?: string | null
+  password?: string | null
+  role?: $Enums.PlatformRole
+  tier?: string
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutUserInput
+  cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutUserInput
+  saved?: Prisma.SavedItemUncheckedCreateNestedManyWithoutUserInput
+  wallet?: Prisma.VoucherWalletUncheckedCreateNestedManyWithoutUserInput
+  plans?: Prisma.TripPlanUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  likes?: Prisma.LikeUncheckedCreateNestedManyWithoutUserInput
+  follows?: Prisma.FollowUncheckedCreateNestedManyWithoutFollowerInput
+  following?: Prisma.FollowUncheckedCreateNestedManyWithoutCreatorInput
+  reviewsWritten?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
+  mediaLikes?: Prisma.MediaLikeUncheckedCreateNestedManyWithoutUserInput
+  mediaComments?: Prisma.MediaCommentUncheckedCreateNestedManyWithoutUserInput
+  userPosts?: Prisma.UserPostUncheckedCreateNestedManyWithoutUserInput
+  userPostLikes?: Prisma.UserPostLikeUncheckedCreateNestedManyWithoutUserInput
+  voucherAssignments?: Prisma.VoucherAssignmentUncheckedCreateNestedManyWithoutUserInput
+  hostStaff?: Prisma.HostStaffUncheckedCreateNestedManyWithoutUserInput
+  media?: Prisma.MediaUncheckedCreateNestedManyWithoutUserInput
+  hostProfile?: Prisma.HostProfileUncheckedCreateNestedOneWithoutUserInput
+  driverProfile?: Prisma.DriverProfileUncheckedCreateNestedOneWithoutUserInput
+  vehiclePartner?: Prisma.VehiclePartnerUncheckedCreateNestedOneWithoutUserInput
+  savedAddresses?: Prisma.SavedAddressUncheckedCreateNestedManyWithoutUserInput
+  rideJobs?: Prisma.RideJobUncheckedCreateNestedManyWithoutRiderInput
+  driverJobs?: Prisma.RideJobUncheckedCreateNestedManyWithoutDriverInput
+  driverVehicles?: Prisma.DriverVehicleUncheckedCreateNestedManyWithoutUserInput
+  driverDocuments?: Prisma.DriverDocumentUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutReportsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReportsInput, Prisma.UserUncheckedCreateWithoutReportsInput>
+}
+
+export type UserUpsertWithoutReportsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReportsInput, Prisma.UserUncheckedUpdateWithoutReportsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReportsInput, Prisma.UserUncheckedCreateWithoutReportsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReportsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReportsInput, Prisma.UserUncheckedUpdateWithoutReportsInput>
+}
+
+export type UserUpdateWithoutReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
+  tier?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookings?: Prisma.BookingUpdateManyWithoutUserNestedInput
+  cartItems?: Prisma.CartItemUpdateManyWithoutUserNestedInput
+  saved?: Prisma.SavedItemUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.VoucherWalletUpdateManyWithoutUserNestedInput
+  plans?: Prisma.TripPlanUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  likes?: Prisma.LikeUpdateManyWithoutUserNestedInput
+  follows?: Prisma.FollowUpdateManyWithoutFollowerNestedInput
+  following?: Prisma.FollowUpdateManyWithoutCreatorNestedInput
+  reviewsWritten?: Prisma.ReviewUpdateManyWithoutUserNestedInput
+  mediaLikes?: Prisma.MediaLikeUpdateManyWithoutUserNestedInput
+  mediaComments?: Prisma.MediaCommentUpdateManyWithoutUserNestedInput
+  userPosts?: Prisma.UserPostUpdateManyWithoutUserNestedInput
+  userPostLikes?: Prisma.UserPostLikeUpdateManyWithoutUserNestedInput
+  voucherAssignments?: Prisma.VoucherAssignmentUpdateManyWithoutUserNestedInput
+  hostStaff?: Prisma.HostStaffUpdateManyWithoutUserNestedInput
+  media?: Prisma.MediaUpdateManyWithoutUserNestedInput
+  hostProfile?: Prisma.HostProfileUpdateOneWithoutUserNestedInput
+  driverProfile?: Prisma.DriverProfileUpdateOneWithoutUserNestedInput
+  vehiclePartner?: Prisma.VehiclePartnerUpdateOneWithoutUserNestedInput
+  savedAddresses?: Prisma.SavedAddressUpdateManyWithoutUserNestedInput
+  rideJobs?: Prisma.RideJobUpdateManyWithoutRiderNestedInput
+  driverJobs?: Prisma.RideJobUpdateManyWithoutDriverNestedInput
+  driverVehicles?: Prisma.DriverVehicleUpdateManyWithoutUserNestedInput
+  driverDocuments?: Prisma.DriverDocumentUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
+  tier?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutUserNestedInput
+  cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutUserNestedInput
+  saved?: Prisma.SavedItemUncheckedUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.VoucherWalletUncheckedUpdateManyWithoutUserNestedInput
+  plans?: Prisma.TripPlanUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  likes?: Prisma.LikeUncheckedUpdateManyWithoutUserNestedInput
+  follows?: Prisma.FollowUncheckedUpdateManyWithoutFollowerNestedInput
+  following?: Prisma.FollowUncheckedUpdateManyWithoutCreatorNestedInput
+  reviewsWritten?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
+  mediaLikes?: Prisma.MediaLikeUncheckedUpdateManyWithoutUserNestedInput
+  mediaComments?: Prisma.MediaCommentUncheckedUpdateManyWithoutUserNestedInput
+  userPosts?: Prisma.UserPostUncheckedUpdateManyWithoutUserNestedInput
+  userPostLikes?: Prisma.UserPostLikeUncheckedUpdateManyWithoutUserNestedInput
+  voucherAssignments?: Prisma.VoucherAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  hostStaff?: Prisma.HostStaffUncheckedUpdateManyWithoutUserNestedInput
+  media?: Prisma.MediaUncheckedUpdateManyWithoutUserNestedInput
+  hostProfile?: Prisma.HostProfileUncheckedUpdateOneWithoutUserNestedInput
+  driverProfile?: Prisma.DriverProfileUncheckedUpdateOneWithoutUserNestedInput
+  vehiclePartner?: Prisma.VehiclePartnerUncheckedUpdateOneWithoutUserNestedInput
+  savedAddresses?: Prisma.SavedAddressUncheckedUpdateManyWithoutUserNestedInput
+  rideJobs?: Prisma.RideJobUncheckedUpdateManyWithoutRiderNestedInput
+  driverJobs?: Prisma.RideJobUncheckedUpdateManyWithoutDriverNestedInput
   driverVehicles?: Prisma.DriverVehicleUncheckedUpdateManyWithoutUserNestedInput
   driverDocuments?: Prisma.DriverDocumentUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -5098,6 +5387,7 @@ export type UserCountOutputType = {
   voucherAssignments: number
   hostStaff: number
   media: number
+  reports: number
   savedAddresses: number
   rideJobs: number
   driverJobs: number
@@ -5123,6 +5413,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   voucherAssignments?: boolean | UserCountOutputTypeCountVoucherAssignmentsArgs
   hostStaff?: boolean | UserCountOutputTypeCountHostStaffArgs
   media?: boolean | UserCountOutputTypeCountMediaArgs
+  reports?: boolean | UserCountOutputTypeCountReportsArgs
   savedAddresses?: boolean | UserCountOutputTypeCountSavedAddressesArgs
   rideJobs?: boolean | UserCountOutputTypeCountRideJobsArgs
   driverJobs?: boolean | UserCountOutputTypeCountDriverJobsArgs
@@ -5262,6 +5553,13 @@ export type UserCountOutputTypeCountMediaArgs<ExtArgs extends runtime.Types.Exte
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReportWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountSavedAddressesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.SavedAddressWhereInput
 }
@@ -5323,6 +5621,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   voucherAssignments?: boolean | Prisma.User$voucherAssignmentsArgs<ExtArgs>
   hostStaff?: boolean | Prisma.User$hostStaffArgs<ExtArgs>
   media?: boolean | Prisma.User$mediaArgs<ExtArgs>
+  reports?: boolean | Prisma.User$reportsArgs<ExtArgs>
   hostProfile?: boolean | Prisma.User$hostProfileArgs<ExtArgs>
   driverProfile?: boolean | Prisma.User$driverProfileArgs<ExtArgs>
   vehiclePartner?: boolean | Prisma.User$vehiclePartnerArgs<ExtArgs>
@@ -5368,6 +5667,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   voucherAssignments?: boolean | Prisma.User$voucherAssignmentsArgs<ExtArgs>
   hostStaff?: boolean | Prisma.User$hostStaffArgs<ExtArgs>
   media?: boolean | Prisma.User$mediaArgs<ExtArgs>
+  reports?: boolean | Prisma.User$reportsArgs<ExtArgs>
   hostProfile?: boolean | Prisma.User$hostProfileArgs<ExtArgs>
   driverProfile?: boolean | Prisma.User$driverProfileArgs<ExtArgs>
   vehiclePartner?: boolean | Prisma.User$vehiclePartnerArgs<ExtArgs>
@@ -5399,6 +5699,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     voucherAssignments: Prisma.$VoucherAssignmentPayload<ExtArgs>[]
     hostStaff: Prisma.$HostStaffPayload<ExtArgs>[]
     media: Prisma.$MediaPayload<ExtArgs>[]
+    reports: Prisma.$ReportPayload<ExtArgs>[]
     hostProfile: Prisma.$HostProfilePayload<ExtArgs> | null
     driverProfile: Prisma.$DriverProfilePayload<ExtArgs> | null
     vehiclePartner: Prisma.$VehiclePartnerPayload<ExtArgs> | null
@@ -5776,6 +6077,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   voucherAssignments<T extends Prisma.User$voucherAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$voucherAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VoucherAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   hostStaff<T extends Prisma.User$hostStaffArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$hostStaffArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HostStaffPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   media<T extends Prisma.User$mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reports<T extends Prisma.User$reportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   hostProfile<T extends Prisma.User$hostProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$hostProfileArgs<ExtArgs>>): Prisma.Prisma__HostProfileClient<runtime.Types.Result.GetResult<Prisma.$HostProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   driverProfile<T extends Prisma.User$driverProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$driverProfileArgs<ExtArgs>>): Prisma.Prisma__DriverProfileClient<runtime.Types.Result.GetResult<Prisma.$DriverProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   vehiclePartner<T extends Prisma.User$vehiclePartnerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$vehiclePartnerArgs<ExtArgs>>): Prisma.Prisma__VehiclePartnerClient<runtime.Types.Result.GetResult<Prisma.$VehiclePartnerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -6571,6 +6873,30 @@ export type User$mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
   take?: number
   skip?: number
   distinct?: Prisma.MediaScalarFieldEnum | Prisma.MediaScalarFieldEnum[]
+}
+
+/**
+ * User.reports
+ */
+export type User$reportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Report
+   */
+  select?: Prisma.ReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Report
+   */
+  omit?: Prisma.ReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportInclude<ExtArgs> | null
+  where?: Prisma.ReportWhereInput
+  orderBy?: Prisma.ReportOrderByWithRelationInput | Prisma.ReportOrderByWithRelationInput[]
+  cursor?: Prisma.ReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportScalarFieldEnum | Prisma.ReportScalarFieldEnum[]
 }
 
 /**

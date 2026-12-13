@@ -1,13 +1,15 @@
 import { Router } from "express";
-import authCheck, { optionalAuth } from "../middleware/error.middleware";
+import authCheck, { requireAdmin } from "../middleware/error.middleware";
 import { rateLimitFor } from "../middleware/rateLimit.middleware";
-import { uploadDoc, uploadFile, uploadImage } from "../controllers/upload.controllers";
+import { getPrivateDoc, uploadDoc, uploadFile, uploadImage } from "../controllers/upload.controllers";
 
 const uploadRouter = Router();
 
-// รูปที่พัก: เปิดให้คนที่ยังไม่ล็อกอินอัปโหลดได้ (ตามโมเดลกรอกก่อน login)
-// เอกสารยืนยันตัวตน: ต้องล็อกอิน
-uploadRouter.post("/image", optionalAuth, rateLimitFor("upload"), uploadImage, uploadFile);
+// รูปที่พัก/UGC: ต้องล็อกอิน (กันการอัปโหลดไม่จำกัดและตรวจเจ้าของได้)
+uploadRouter.post("/image", authCheck, rateLimitFor("upload"), uploadImage, uploadFile);
+// เอกสารยืนยันตัวตน: ต้องล็อกอิน และเก็บนอก public dir
 uploadRouter.post("/doc", authCheck, rateLimitFor("upload"), uploadDoc, uploadFile);
+// ดาวน์โหลดเอกสาร: เฉพาะแอดมิน
+uploadRouter.get("/doc/:name", authCheck, requireAdmin, getPrivateDoc);
 
 export default uploadRouter;

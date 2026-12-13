@@ -29,7 +29,7 @@ import adminRideRoutes from "./routes/adminRide.routes";
 import savedAddressRoutes from "./routes/savedAddress.routes";
 import commerceRoutes from "./routes/commerce.routes";
 import { initRideSocket } from "./lib/rideRealtime";
-import { ensureUploadDir } from "./lib/upload";
+import { ensureUploadDir, ensurePrivateUploadDir } from "./lib/upload";
 import { startDraftCleanup } from "./jobs/draftCleanup";
 import { startUploadCleanup } from "./jobs/uploadCleanup";
 import { startRideExpiry } from "./jobs/rideExpiry";
@@ -100,9 +100,10 @@ app.get("/health/ready", async (_req, res) => {
 app.use("/bookings/stripe/webhook", express.raw({ type: "application/json" }));
 app.use(express.json());
 
-// เสิร์ฟไฟล์ที่อัปโหลด (รูปที่พัก + เอกสารยืนยัน)
+// เสิร์ฟไฟล์ที่อัปโหลด (รูปที่พัก/UGC) — เอกสาร KYC เก็บนอกโฟลเดอร์นี้
 app.use("/uploads", express.static(path.resolve(process.cwd(), "uploads")));
 ensureUploadDir();
+ensurePrivateUploadDir();
 
 app.use("/auth", authRoutes);
 app.use("/google", googleRoutes);
