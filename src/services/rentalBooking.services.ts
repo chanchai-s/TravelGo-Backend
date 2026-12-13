@@ -7,6 +7,15 @@ import {
   quoteRental,
   rentalDays,
 } from "../lib/rentalPricing";
+import { sendMail } from "./mailer";
+import { frontUrl } from "../lib/stripeEventLog";
+import {
+  partnerNewRentalEmail,
+  rentalCancelledEmail,
+  rentalDecisionEmail,
+  rentalPaidEmail,
+  rentalReceivedEmail,
+} from "../lib/emailTemplates";
 
 /**
  * การจองรถเช่า (RentalDetail เกาะกับ Booking)
@@ -67,7 +76,19 @@ export async function createRentalBookingService(userId: string, data: any) {
 
   const vehicle = await prisma.vehicle.findUnique({
     where: { id: vehicleId },
-    include: { partner: { select: { id: true, status: true, autoApprove: true, commissionRate: true } } },
+    include: {
+      partner: {
+        select: {
+          id: true,
+          status: true,
+          autoApprove: true,
+          commissionRate: true,
+          contactEmail: true,
+          companyName: true,
+          user: { select: { email: true, name: true } },
+        },
+      },
+    },
   });
   if (!vehicle || vehicle.status !== "PUBLISHED") {
     throw new Error("รถไม่พร้อมให้จอง");
@@ -148,7 +169,55 @@ export async function createRentalBookingService(userId: string, data: any) {
     return { booking, rental };
   });
 
-  return await getRentalForCustomerService(result.booking.id, userId);
+  const fullBooking = await getRentalForCustomerService(result.booking.id, userId);
+
+  // แจ้งลูกค้า + พาร์ตเนอร์ทางอีเมล (ไม่บล็อกการจองถ้าส่งไม่สำเร็จ)
+  try {
+    const guest = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { email: true, name: true, phone: true },
+    });
+    const vehicleName = fullBooking.rentalDetail?.vehicle.name ?? "รถเช่า";
+    const branchName = fullBooking.rentalDetail?.branch.name ?? "";
+
+    if (guest?.email) {
+      const content = rentalReceivedEmail({
+        guestName: guest.name || "ลูกค้า WanderGo",
+        ref: fullBooking.ref,
+        vehicleName,
+        branchName,
+        pickupAt,
+        dropoffAt,
+        days,
+        totalPrice: quote.rentalTotal,
+        depositAmount: quote.depositAmount,
+        status: autoApprove ? "RESERVED" : "PENDING_PARTNER",
+        myTripsUrl: `${frontUrl()}/th/mytrips`,
+      });
+      void sendMail({ to: guest.email, ...content, tag: "rental-received" });
+    }
+
+    const partnerEmail = vehicle.partner?.contactEmail || vehicle.partner?.user?.email;
+    if (partnerEmail && !autoApprove) {
+      const content = partnerNewRentalEmail({
+        partnerName: vehicle.partner?.companyName || vehicle.partner?.user?.name || "พาร์ตเนอร์",
+        ref: fullBooking.ref,
+        vehicleName,
+        guestName: guest?.name || "ลูกค้า WanderGo",
+        guestPhone: data.driverPhone ? String(data.driverPhone) : guest?.phone ?? null,
+        pickupAt,
+        dropoffAt,
+        days,
+        totalPrice: quote.rentalTotal,
+        partnerUrl: `${frontUrl()}/th/partner/rentals`,
+      });
+      void sendMail({ to: partnerEmail, ...content, tag: "partner-new-rental" });
+    }
+  } catch (error: any) {
+    console.error("[email] ส่งอีเมลรถเช่าไม่สำเร็จ:", error?.message ?? error);
+  }
+
+  return fullBooking;
 }
 
 async function getRentalForCustomerService(bookingId: string, userId: string) {
@@ -184,7 +253,10 @@ async function getRentalForCustomerService(bookingId: string, userId: string) {
 export async function cancelRentalBookingService(bookingId: string, userId: string) {
   const booking = await prisma.booking.findUnique({
     where: { id: bookingId },
-    include: { rentalDetail: true },
+    include: {
+      user: { select: { email: true, name: true } },
+      rentalDetail: { include: { vehicle: { select: { name: true } } } },
+    },
   });
   if (!booking || !booking.rentalDetail) {
     throw new Error("ไม่พบการจอง");
@@ -203,7 +275,7 @@ export async function cancelRentalBookingService(bookingId: string, userId: stri
 
   const paid = rental.status === "PAID";
 
-  return await prisma.$transaction(async (tx) => {
+  const result = await prisma.$transaction(async (tx) => {
     if (paid && rental.depositAmount > 0) {
       // คืนมัดจำ แต่ไม่คืนค่าเช่า (ตามกติกา MVP)
       await tx.rentalDetail.update({
@@ -222,6 +294,24 @@ export async function cancelRentalBookingService(bookingId: string, userId: stri
 
     return { bookingId: booking.id, rentalId: rental.id, paid, depositRefunded: paid };
   });
+
+  try {
+    if (booking.user.email) {
+      const content = rentalCancelledEmail({
+        guestName: booking.user.name || "ลูกค้า WanderGo",
+        ref: booking.ref,
+        vehicleName: booking.rentalDetail.vehicle.name,
+        depositRefunded: paid && rental.depositAmount > 0,
+        depositAmount: rental.depositAmount,
+        myTripsUrl: `${frontUrl()}/th/mytrips`,
+      });
+      void sendMail({ to: booking.user.email, ...content, tag: "rental-cancelled" });
+    }
+  } catch (error: any) {
+    console.error("[email] ส่งอีเมลยกเลิกรถเช่าไม่สำเร็จ:", error?.message ?? error);
+  }
+
+  return result;
 }
 
 // ---------- Partner: รายการจอง ----------
@@ -230,7 +320,16 @@ async function ownedRental(partnerId: string, rentalId: string) {
   const rental = await prisma.rentalDetail.findFirst({
     where: { id: rentalId, vehicle: { partnerId } },
     include: {
-      booking: { select: { id: true, ref: true, userId: true, status: true, totalPrice: true } },
+      booking: {
+        select: {
+          id: true,
+          ref: true,
+          userId: true,
+          status: true,
+          totalPrice: true,
+          user: { select: { email: true, name: true } },
+        },
+      },
       vehicle: { select: { id: true, name: true, licensePlate: true, pricePerDay: true } },
       branch: { select: { id: true, name: true, address: true } },
     },
@@ -335,11 +434,28 @@ export async function approveRentalService(partnerId: string, rentalId: string, 
     throw new Error("รถไม่ว่างแล้วในช่วงเวลานี้ ตีกลับอัตโนมัติ");
   }
 
-  return await prisma.rentalDetail.update({
+  const updated = await prisma.rentalDetail.update({
     where: { id: rental.id },
     data: { status: "RESERVED", approvedAt: new Date(), approvedBy: partnerUserId },
     include: RENTAL_LIST_INCLUDE,
   });
+
+  try {
+    if (rental.booking.user.email) {
+      const content = rentalDecisionEmail({
+        guestName: rental.booking.user.name || "ลูกค้า WanderGo",
+        ref: rental.booking.ref,
+        vehicleName: rental.vehicle.name,
+        approved: true,
+        myTripsUrl: `${frontUrl()}/th/mytrips`,
+      });
+      void sendMail({ to: rental.booking.user.email, ...content, tag: "rental-approved" });
+    }
+  } catch (error: any) {
+    console.error("[email] ส่งอีเมลอนุมัติรถเช่าไม่สำเร็จ:", error?.message ?? error);
+  }
+
+  return updated;
 }
 
 export async function rejectRentalService(partnerId: string, rentalId: string, reason: string) {
@@ -351,15 +467,33 @@ export async function rejectRentalService(partnerId: string, rentalId: string, r
     throw new Error("ต้องใส่เหตุผลที่ตีกลับ");
   }
 
-  return await prisma.$transaction(async (tx) => {
-    const updated = await tx.rentalDetail.update({
+  const updated = await prisma.$transaction(async (tx) => {
+    const result = await tx.rentalDetail.update({
       where: { id: rental.id },
       data: { status: "REJECTED", rejectedReason: reason },
       include: RENTAL_LIST_INCLUDE,
     });
     await tx.booking.update({ where: { id: rental.bookingId }, data: { status: "CANCELLED" } });
-    return updated;
+    return result;
   });
+
+  try {
+    if (rental.booking.user.email) {
+      const content = rentalDecisionEmail({
+        guestName: rental.booking.user.name || "ลูกค้า WanderGo",
+        ref: rental.booking.ref,
+        vehicleName: rental.vehicle.name,
+        approved: false,
+        reason,
+        myTripsUrl: `${frontUrl()}/th/mytrips`,
+      });
+      void sendMail({ to: rental.booking.user.email, ...content, tag: "rental-rejected" });
+    }
+  } catch (error: any) {
+    console.error("[email] ส่งอีเมลตีกลับรถเช่าไม่สำเร็จ:", error?.message ?? error);
+  }
+
+  return updated;
 }
 
 // ---------- Partner: จ่ายเงินที่สาขา / รับรถ / คืนรถ / จบงาน ----------
@@ -388,7 +522,7 @@ export async function payRentalAtBranchService(partnerId: string, rentalId: stri
   const receiptNo = optionalText(data.receiptNo);
   const now = new Date();
 
-  return await prisma.$transaction(async (tx) => {
+  const paidRental = await prisma.$transaction(async (tx) => {
     if (rental.depositAmount > 0) {
       await tx.payment.create({
         data: {
@@ -450,6 +584,27 @@ export async function payRentalAtBranchService(partnerId: string, rentalId: stri
       include: { ...RENTAL_LIST_INCLUDE, payments: true },
     });
   });
+
+  try {
+    if (rental.booking.user.email) {
+      const content = rentalPaidEmail({
+        guestName: rental.booking.user.name || "ลูกค้า WanderGo",
+        ref: rental.booking.ref,
+        vehicleName: rental.vehicle.name,
+        branchName: rental.branch.name,
+        rentalTotal: quote.rentalTotal,
+        vatAmount: quote.vatAmount,
+        depositAmount: rental.depositAmount,
+        paidAt: now,
+        myTripsUrl: `${frontUrl()}/th/mytrips`,
+      });
+      void sendMail({ to: rental.booking.user.email, ...content, tag: "rental-paid" });
+    }
+  } catch (error: any) {
+    console.error("[email] ส่งใบเสร็จรถเช่าไม่สำเร็จ:", error?.message ?? error);
+  }
+
+  return paidRental;
 }
 
 export async function pickupRentalService(partnerId: string, rentalId: string, data: any) {

@@ -2,6 +2,12 @@ import prisma from "../lib/prismaClient";
 import { availabilityForStay, nightsBetween } from "../lib/availability";
 import { getStripe } from "../lib/stripe";
 import { voidEarningForBooking } from "./earning.services";
+import { sendMail } from "./mailer";
+import { frontUrl } from "../lib/stripeEventLog";
+import {
+  bookingReceivedEmail,
+  bookingCancelledEmail,
+} from "../lib/emailTemplates";
 
 // ---------- การจอง ----------
 
@@ -55,7 +61,10 @@ export async function createStayBookingService(userId: string, data: any) {
 
   const stay = await prisma.stay.findUnique({
     where: { id: stayId },
-    include: { roomTypes: true },
+    include: {
+      roomTypes: true,
+      host: { include: { user: { select: { email: true, name: true } } } },
+    },
   });
   if (!stay || stay.status !== "PUBLISHED") {
     throw new Error("ที่พักไม่พร้อมให้จอง");
@@ -119,6 +128,33 @@ export async function createStayBookingService(userId: string, data: any) {
       guests,
     },
   });
+
+  // แจ้งผู้จองทางอีเมล (ไม่บล็อกการจองถ้าส่งไม่สำเร็จ)
+  try {
+    const guest = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { email: true, name: true },
+    });
+    if (guest?.email) {
+      const content = bookingReceivedEmail({
+        guestName: guest.name || "ลูกค้า WanderGo",
+        ref: booking.ref,
+        stayName: stay.name,
+        location: stay.location,
+        checkIn,
+        checkOut,
+        rooms,
+        guests,
+        totalPrice,
+        discountAmount,
+        voucherCode,
+        myTripsUrl: `${frontUrl()}/th/mytrips`,
+      });
+      void sendMail({ to: guest.email, ...content, tag: "booking-received" });
+    }
+  } catch (error: any) {
+    console.error("[email] ส่งอีเมลยืนยันการจองไม่สำเร็จ:", error?.message ?? error);
+  }
 
   return booking;
 }
@@ -231,7 +267,13 @@ export async function createPackageBookingService(userId: string, data: any) {
 
 /** ยกเลิกการจอง (ห้องคืนอัตโนมัติ เพราะห้องว่างคิดจากรายการจองสด) */
 export async function cancelBookingService(bookingId: string, userId: string) {
-  const booking = await prisma.booking.findUnique({ where: { id: bookingId } });
+  const booking = await prisma.booking.findUnique({
+    where: { id: bookingId },
+    include: {
+      user: { select: { email: true, name: true } },
+      stay: { select: { name: true } },
+    },
+  });
   if (!booking) {
     throw new Error("Booking not found");
   }
@@ -293,6 +335,30 @@ export async function cancelBookingService(bookingId: string, userId: string) {
       where: { id: booking.flightId },
       data: { seats: { increment: booking.guests } },
     });
+  }
+
+  // แจ้งผู้จองทางอีเมล (สถานะคืนเงินตามผลจริง)
+  try {
+    if (booking.user.email) {
+      const refundState =
+        cancelled.paymentStatus === "REFUNDED"
+          ? ("REFUNDED" as const)
+          : cancelled.paymentStatus === "REFUND_PENDING"
+            ? ("REFUND_PENDING" as const)
+            : ("NOT_PAID" as const);
+      const refundAmount = Math.round(cancelled.depositAmount || cancelled.totalPrice);
+      const content = bookingCancelledEmail({
+        guestName: booking.user.name || "ลูกค้า WanderGo",
+        ref: cancelled.ref,
+        stayName: booking.stay?.name ?? "การจองของคุณ",
+        refundState,
+        refundAmount,
+        myTripsUrl: `${frontUrl()}/th/mytrips`,
+      });
+      void sendMail({ to: booking.user.email, ...content, tag: "booking-cancelled" });
+    }
+  } catch (error: any) {
+    console.error("[email] ส่งอีเมลยกเลิกการจองไม่สำเร็จ:", error?.message ?? error);
   }
 
   return cancelled;

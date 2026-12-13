@@ -1,6 +1,8 @@
 import prisma from "../lib/prismaClient";
 import { isReadyToPublish, missingToPublish } from "./payout.services";
-import { notifyHost } from "./mailer";
+import { sendMail } from "./mailer";
+import { frontUrl } from "../lib/stripeEventLog";
+import { stayApprovedEmail, stayRejectedEmail } from "../lib/emailTemplates";
 
 // ---------- คิวตรวจประกาศที่พัก ----------
 
@@ -105,7 +107,12 @@ export async function approveStayService(stayId: string, actorId: string) {
     include: { user: true },
   });
   if (host) {
-    await notifyHost(host.user.email, "ประกาศของคุณได้รับอนุมัติแล้ว", `ที่พัก "${stay.name}" ขึ้นเว็บเรียบร้อย`);
+    const content = stayApprovedEmail({
+      hostName: host.user.name || "เจ้าของที่พัก",
+      stayName: stay.name,
+      listingsUrl: `${frontUrl()}/th/host/listings`,
+    });
+    void sendMail({ to: host.user.email, ...content, tag: "stay-approved" });
   }
 
   return stay;
@@ -127,11 +134,13 @@ export async function rejectStayService(stayId: string, actorId: string, reason:
     include: { user: true },
   });
   if (host) {
-    await notifyHost(
-      host.user.email,
-      "ประกาศของคุณถูกตีกลับ",
-      `ที่พัก "${stay.name}" ถูกตีกลับ: ${reason}`,
-    );
+    const content = stayRejectedEmail({
+      hostName: host.user.name || "เจ้าของที่พัก",
+      stayName: stay.name,
+      reason,
+      listingsUrl: `${frontUrl()}/th/host/listings`,
+    });
+    void sendMail({ to: host.user.email, ...content, tag: "stay-rejected" });
   }
 
   return stay;

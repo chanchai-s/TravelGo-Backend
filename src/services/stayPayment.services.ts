@@ -6,7 +6,12 @@ import {
   type PaymentLocale,
 } from "../lib/stripeEventLog";
 import type Stripe from "stripe";
-import { createEarningForBooking } from "./earning.services";
+import { createEarningForBooking, splitMoney } from "./earning.services";
+import { sendMail } from "./mailer";
+import {
+  paymentReceiptEmail,
+  hostNewBookingEmail,
+} from "../lib/emailTemplates";
 
 export type { PaymentLocale };
 
@@ -130,14 +135,88 @@ export async function handleStayPaymentEvent(event: Stripe.Event) {
     if (updated.count > 0) {
       const paidBooking = await prisma.booking.findUnique({
         where: { id: bookingId },
-        select: { stayId: true, totalPrice: true },
+        include: {
+          user: { select: { email: true, name: true } },
+          stay: {
+            select: {
+              id: true,
+              name: true,
+              host: {
+                select: { user: { select: { email: true, name: true } } },
+              },
+            },
+          },
+        },
       });
+
       if (paidBooking?.stayId) {
         await createEarningForBooking(
           bookingId,
           paidBooking.stayId,
           paidBooking.totalPrice,
         );
+      }
+
+      if (paidBooking) {
+        const amountPaid = Math.round(
+          paidBooking.depositAmount || paidBooking.totalPrice,
+        );
+
+        // ใบเสร็จ/ยืนยันการชำระเงินถึงผู้จอง
+        try {
+          if (paidBooking.user.email) {
+            const content = paymentReceiptEmail({
+              guestName: paidBooking.user.name || "ลูกค้า WanderGo",
+              ref: paidBooking.ref,
+              stayName: paidBooking.stay?.name ?? "การจองที่พัก",
+              checkIn: paidBooking.checkIn,
+              checkOut: paidBooking.checkOut,
+              rooms: paidBooking.rooms,
+              guests: paidBooking.guests,
+              totalPrice: paidBooking.totalPrice,
+              amountPaid,
+              balanceAmount: Math.max(0, paidBooking.totalPrice - amountPaid),
+              paidAt: paidBooking.paidAt ?? new Date(),
+              myTripsUrl: `${frontUrl()}/th/mytrips`,
+            });
+            void sendMail({
+              to: paidBooking.user.email,
+              ...content,
+              tag: "payment-receipt",
+            });
+          }
+        } catch (error: any) {
+          console.error("[email] ส่งใบเสร็จไม่สำเร็จ:", error?.message ?? error);
+        }
+
+        // แจ้งเจ้าของที่พักว่ามีจองใหม่ที่ชำระเงินแล้ว
+        try {
+          const hostUser = paidBooking.stay?.host?.user;
+          if (hostUser?.email && paidBooking.stay) {
+            const money = splitMoney(paidBooking.totalPrice);
+            const content = hostNewBookingEmail({
+              hostName: hostUser.name || "เจ้าของที่พัก",
+              stayName: paidBooking.stay.name,
+              ref: paidBooking.ref,
+              guestName: paidBooking.user.name || "ลูกค้า WanderGo",
+              checkIn: paidBooking.checkIn,
+              checkOut: paidBooking.checkOut,
+              rooms: paidBooking.rooms,
+              guests: paidBooking.guests,
+              gross: money.gross,
+              commission: money.commission,
+              net: money.net,
+              hostUrl: `${frontUrl()}/th/host/dashboard`,
+            });
+            void sendMail({
+              to: hostUser.email,
+              ...content,
+              tag: "host-new-booking",
+            });
+          }
+        } catch (error: any) {
+          console.error("[email] แจ้งเจ้าของที่พักไม่สำเร็จ:", error?.message ?? error);
+        }
       }
     }
   }

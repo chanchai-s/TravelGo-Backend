@@ -6,13 +6,17 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js",
-    "seed": "tsx prisma/seed.ts"
+    "start": "node dist/src/server.js",
+    "seed": "tsx prisma/seed.ts",
+    "mail:test": "tsx scripts/send-test-email.ts",
+    "email:preview": "tsx scripts/preview-emails.ts",
+    "db:stats": "tsx scripts/db-stats.ts",
+    "cleanup:test": "tsx scripts/cleanup-test-data.ts",
+    "smoke": "node scripts/smoke.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module",
   "dependencies": {
     "@prisma/adapter-mariadb": "^7.10.0",
     "axios": "^1.20.0",
